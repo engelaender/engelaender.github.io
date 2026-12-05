@@ -208,6 +208,14 @@ p,li,.bubble,.fb,.how{text-wrap:pretty}.nobr{white-space:nowrap}#fb,#next,#typei
 .vteaser .vcards{transform-box:fill-box;transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){.vteaser:hover .vcards,.vteaser:focus-visible .vcards{animation:vpeek .6s ease-out}}
 @keyframes vpeek{40%{transform:translateY(-5px)}}
+
+.room{grid-template-columns:auto minmax(0,1fr)!important;align-items:center;box-shadow:5px 5px 0 color-mix(in srgb,var(--rc) 70%,transparent);border-left:7px solid var(--rc)}
+.room .portal{width:52px;flex:none;display:block}.room .portal svg{display:block;width:52px;height:auto}
+.room.locked{box-shadow:5px 5px 0 color-mix(in srgb,var(--soft) 35%,transparent);border-left-color:color-mix(in srgb,var(--rc) 45%,var(--soft))}
+.room.done{box-shadow:5px 5px 0 var(--rc)}
+.room.next{box-shadow:5px 5px 0 var(--mustard)}
+@media (prefers-reduced-motion:no-preference){.room:not(.locked):hover .portal svg,.room:not(.locked):focus-visible .portal svg{animation:pnud .5s ease-out}}
+@keyframes pnud{40%{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
@@ -481,6 +489,9 @@ const LUPE={};
 function artBlock(r,small){const A=r.art;if(!A)return"";const F=!small&&A.img&&LUPE[A.img];const im=A.img?`<img src="${IMG[A.img]}" alt="${esc(A.a)}: ${esc(A.t)}, ${esc(A.y)}" loading="lazy">`:"";const pic=A.img?(F?`<div class="kb" style="--fx:${F[0]};--fy:${F[1]}">${im}<span class="lupe-t" aria-hidden="true">${F[2]}</span></div>`:im):drawing(A.svg);
  const gl=small||!r.id?"":S.found[r.id]?`<span class="glint got ${GLINT[r.id]}" role="img" aria-label="Schlüsselloch gefunden">${SEALSVG}</span>`:`<button class="glint ${GLINT[r.id]}" id="glint" aria-label="Etwas glimmt am Rahmen">${SEALSVG}</button>`;
  return `<figure style="margin:0"><div class="frame"${small?' style="max-width:520px"':""}>${pic}${gl}</div><figcaption class="label"><i>${esc(A.t)}</i> · ${esc(A.a)}, ${esc(A.y)}${A.img?" · Wikimedia Commons, gemeinfrei":""}${small?"":`<br>${esc(A.info)}`}</figcaption></figure>`}
+function portal(r,i){const lt=["foyer","display","cube"].includes(r.id),ink=lt?"#2e2229":"#fff8ee",on=D(r.id),op=OPEN(r.id);
+ const ic=STI[r.id].replace('stroke="currentColor"',`stroke="${ink}"`).replace('<svg ','<svg x="13" y="17" width="34" height="34" ');
+ return `<span class="portal" aria-hidden="true"><svg viewBox="0 0 60 76"><path d="M4 74V30a26 26 0 0 1 52 0v44z" fill="#e8b84a" stroke="#2e2229" stroke-width="2"/><path d="M9 74V31a21 21 0 0 1 42 0v43z" fill="${RC[r.id]}" stroke="#2e2229" stroke-width="1.5"/>${op?ic:""}<rect x="17" y="56" width="26" height="13" rx="2.5" fill="#fff8ee" stroke="#2e2229" stroke-width="1.5"/><text x="30" y="66.2" text-anchor="middle" font-size="10" font-family="Playfair Display,Georgia,serif" font-weight="700" fill="#2e2229">${ROMAN[i]}</text>${op?"":`<path d="M9.8 55V31a20.2 20.2 0 0 1 40.4 0v24z" fill="#7a2e3a"/><path d="M30 11v44M19 15q3 20 0 40M41 15q-3 20 0 40" stroke="#5a1f2a" stroke-width="1.3" fill="none"/><rect x="23" y="42" width="14" height="11" rx="2" fill="#e8b84a" stroke="#2e2229" stroke-width="1.5"/><path d="M26 42v-3a4 4 0 0 1 8 0v3" stroke="#2e2229" stroke-width="1.6" fill="none"/>`}${on?`<g transform="translate(47 12) rotate(-12)"><circle r="11" fill="#fff8ee" stroke="#8c3442" stroke-width="2"/><circle r="8.2" fill="none" stroke="#8c3442" stroke-width="1" stroke-dasharray="2 1.6"/><path d="M-4.4 .2l3 3 6-6.4" stroke="#8c3442" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`:""}</svg></span>`}
 function home(keep){VIEW="home";EXAMQ=null;if(hs()&&hs().gm){HB++;try{history.back()}catch(e){HB--}}
  const n=nDone(),next=ROOMS.find(r=>!D(r.id));
  const f=nFound(),hush=f===7?" <i>Das runde Fenster im Giebel steht jetzt offen …</i>":n>0&&f===0?" <i>Psst: An manchen Goldrahmen sitzt ein winziges Schlüsselloch.</i>":f?` <i>Psst: ${f} von 7 Schlüssellöchern. Oben im Giebel wartet das verschlossene Fenster.</i>`:"";
@@ -492,7 +503,7 @@ function home(keep){VIEW="home";EXAMQ=null;if(hs()&&hs().gm){HB++;try{history.ba
  <div class="bubble" role="status">${STORE?"":"<i>Achtung: Dieser Browser speichert gerade nichts, vielleicht bist Du im privaten Modus. Dein Fortschritt geht beim Schließen verloren.</i><br>"}${bye?"Au revoir! Bis zum nächsten Besuch. Dein Stempelbuch hebe ich hier für Dich auf.":tip}</div>
  ${sbook()}
  ${vocTeaser()}
- <div class="rooms">${ROOMS.map((r,i)=>`<button class="room ${D(r.id)?"done":""} ${OPEN(r.id)?"":"locked"}${ENTERED&&r===next?" next":""}" data-r="${r.id}"${OPEN(r.id)?"":` aria-disabled="true"`}><span class="num">${ROMAN[i]}</span><span><small>Saal ${ROMAN[i]}${D(r.id)?` · geschafft, ${S.done[r.id]} von ${r.q.length} auf Anhieb`:OPEN(r.id)?` · ${r.q.length} Aufgaben${ENTERED&&r===next?` · <span class="nx">als Nächstes</span>`:""}`:" · öffnet nach Saal "+ROMAN[i-1]}${OPEN(r.id)&&S.cur&&S.cur.id===r.id?` · <span class="nx">weiter bei Aufgabe ${S.cur.i+1}</span>`:""}</small><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></button>`).join("")}</div>
+ <div class="rooms">${ROOMS.map((r,i)=>`<button style="--rc:${RC[r.id]}" class="room ${D(r.id)?"done":""} ${OPEN(r.id)?"":"locked"}${ENTERED&&r===next?" next":""}" data-r="${r.id}"${OPEN(r.id)?"":` aria-disabled="true"`}>${portal(r,i)}<span><small>Saal ${ROMAN[i]}${D(r.id)?` · geschafft, ${S.done[r.id]} von ${r.q.length} auf Anhieb`:OPEN(r.id)?` · ${r.q.length} Aufgaben${ENTERED&&r===next?` · <span class="nx">als Nächstes</span>`:""}`:" · öffnet nach Saal "+ROMAN[i-1]}${OPEN(r.id)&&S.cur&&S.cur.id===r.id?` · <span class="nx">weiter bei Aufgabe ${S.cur.i+1}</span>`:""}</small><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></button>`).join("")}</div>
  <div class="row"><button class="btn" id="exam">${n===7?"Zur Kurator*innen-Prüfung":"Prüfung (ab 7 von 7 Sälen)"}</button>${nFound()===7?`<button class="btn ghost" id="arch">Das Archiv im Giebel</button>`:""}${S.dip?`<button class="btn ghost" id="dipl">Mein Diplom</button>`:""}${n?`<button class="btn ghost" id="reset">Stempelbuch zurücksetzen</button>`:""}${ENTERED?`<button class="btn ghost" id="exit">Ausgang</button>`:""}</div><div id="confirm"></div>`;
  BYE=false;if(bye){const sh=app.querySelector("#shell");if(sh&&sh.classList.contains("open")){void sh.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.remove("open")))}const bd=app.querySelector(".bigdoor");if(bd)bd.focus({preventScroll:true})}
  app.querySelectorAll("#exit,#exit2").forEach(ex=>ex.onclick=()=>{ENTERED=false;BYE=true;try{if(CANSPEAK)speechSynthesis.cancel()}catch(e){}home()});
