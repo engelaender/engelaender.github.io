@@ -242,15 +242,15 @@ transit(){const cx=200,cy=150;let o=`<rect width="400" height="300" fill="${C.de
 storm(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+ground;
  o+=`<g fill="${C.cloud}"><ellipse cx="200" cy="40" rx="120" ry="30"/><ellipse cx="150" cy="30" rx="60" ry="26"/><ellipse cx="250" cy="28" rx="66" ry="28"/></g>`;
  o+=`<g stroke="${C.water}" stroke-width="2" opacity=".7">`;for(let i=0;i<16;i++)o+=`<path d="M${90+i*14} ${70+(i%3)*6}l-6 ${18+(i%2)*8}"/>`;o+=`</g>`;
- o+=house(120,62,{found:'FUNDAMENT · SONNE'});
+ o+=house(120,62,{found:'DEIN KERN · SONNE'});
  o+=`<polygon points="214,50 190,120 206,120 186,200 236,108 216,108 236,50" fill="${C.sun}" transform="translate(-6 40) scale(1 1.05)"/>`;
- return svg('0 0 400 300',o,'Ein Haus im Sturm: der Blitz trifft das Fundament mit der Aufschrift Sonne')},
+ return svg('0 0 400 300',o,'Ein Haus im Sturm: der Blitz trifft das Fundament mit der Aufschrift Dein Kern Sonne')},
 
 calm(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,170,45,18)+ground;
  o+=`<path d="M338 34a20 20 0 1 0 16 32a16 16 0 1 1 -16 -32z" fill="${C.cream}"/>`;
- o+=house(120,62,{win:[C.deep,C.sun,C.deep,C.sun],lab:['','7','','11'],found:'FUNDAMENT FREI'});
+ o+=house(120,62,{win:[C.deep,C.sun,C.deep,C.sun],lab:['','7','','11'],found:'KERN FREI'});
  o+=`<g stroke="${C.cream}" stroke-width="3" opacity=".8"><path d="M296 110V262M318 110V262M296 140h22M296 175h22M296 210h22M296 245h22"/></g>`;
- return svg('0 0 400 300',o,'Ein Haus in ruhiger Nacht: das Fundament ist frei, zwei Zimmer mit den Nummern 7 und 11 sind erleuchtet, daneben ein Gerüst')},
+ return svg('0 0 400 300',o,'Ein Haus in ruhiger Nacht: das Fundament mit der Aufschrift Kern frei, zwei Fenster mit den Nummern 7 und 11 sind erleuchtet für die betroffenen Häuser')},
 
 uranus(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,180,45,19)+ground;
  o+=`<circle cx="320" cy="72" r="26" fill="${C.teal}"/><ellipse cx="320" cy="72" rx="7" ry="40" fill="none" stroke="${C.cream}" stroke-width="3"/>`;
@@ -382,23 +382,23 @@ const SCREENS=[
 <div class="note">Beispiel: Saturn lief von 2023 bis Anfang 2026 durch die Fische – über G.s Sonne und gegenüber Deiner.</div>`},
 
 {art:'storm',html:`<p class="eyebrow">Rückblick 2023 bis Anfang 2026</p><h2>Im Kern getroffen</h2>
-<p>Stell Dir ein Horoskop als Haus vor. Ein harter Aspekt zur <b>Sonne</b> ist Wetter, das aufs <b>Fundament</b> trifft. Ein Planet in einem <b>Haus</b> ist Arbeit in einem einzelnen Zimmer.</p>
+<p>Ein laufender Planet kann Dich auf zwei Arten betreffen:</p><ul><li><b>Er trifft Deine Sonne</b> (Konjunktion, Quadrat, Opposition): Dann geht es um <em>Dich selbst</em>, um Deine Kraft, Dein Lebensgefühl, wer Du bist. Das spürt man in allen Bereichen zugleich. Darum der Blitz im Bild.</li><li><b>Er wandert nur durch ein Haus</b>, ohne einen Geburtsplaneten eng zu treffen: Dann färbt er <em>einen Lebensbereich</em>, etwa Partnerschaft oder Arbeit. Das ist spürbar, aber es erschüttert Dich nicht im Kern.</li></ul><p>Eselsbrücke: <b>Aspekt zur Sonne = es geht um mich.</b> <b>Planet im Haus = es geht um ein Thema in meinem Leben.</b></p>
 <h3>Bei Dir</h3><ul><li><b>Neptun gegenüber Deiner Sonne</b> – genau im April und September 2023 und Februar 2024: Orientierung verlieren, Sehnsucht, Erschöpfung.</li><li><b>Saturn gegenüber Deiner Sonne</b> – genau im April und Oktober 2025 und Januar 2026: Prüfung, Druck, Verantwortung.</li><li><b>Pluto auf Deinem Geburts-Saturn</b> (2024): ein tiefer Umbau von Pflicht und Verantwortung.</li></ul>
 <p>Weil Neptun lange im Orbis blieb, wirkten 2025 beide zugleich. Eine Opposition wird immer über das Gegenüber erlebt, also über die Partnerschaft – und sie kam aus Deinem 6. Haus: Arbeit, Alltag, Kraft.</p>
 <h3>Bei G.</h3><ul><li><b>Saturn auf ihrer Sonne</b> – genau im Februar 2024: eine Reifeprüfung im Kern.</li><li><b>Saturn-Rückkehr</b> – genau im April 2026: Saturn kehrt nach etwa 29 Jahren an seinen Geburtsplatz zurück. Das klassische Erwachsenwerden: Was will ich wirklich mit meinem Leben?</li></ul>
 <div class="note">Ihr habt Euch mitten in dieser Zeit kennengelernt. Eure Beziehung ist unter Sturm gewachsen.</div>`},
 
 {art:'calm',html:`<p class="eyebrow">Erste Hälfte 2027</p><h2>Ruhiger bei Dir, Aufbruch bei G.</h2>
-<p><b>Bei Dir</b> bildet keiner der schweren Planeten einen engen Aspekt zur Sonne. Das <b>Fundament ist frei</b>, gearbeitet wird in Zimmern.</p>
+<p><b>Bei Dir</b> bildet keiner der schweren Planeten einen engen Aspekt zur Sonne. Dein <b>Kern ist frei</b>. Die Planeten färben einzelne Lebensbereiche.</p>
 <p><b>Bei G.</b> ist 2027 bewegter: Jupiter läuft über ihren Aszendenten, und ab März steht Pluto auf ihrem Geburts-Uranus.</p>
 <table><tr><th></th><th>2023 – Anf. 2026</th><th>1. Hälfte 2027</th></tr>
-<tr><td><b>Mika</b></td><td>Neptun, dann Saturn gegenüber der Sonne<br><span class="chip c-hard">Kern</span></td><td>Saturn im 7. Haus, Uranus im 8., Jupiter im 11.<br><span class="chip c-calm">Zimmer</span></td></tr>
+<tr><td><b>Mika</b></td><td>Neptun, dann Saturn gegenüber der Sonne<br><span class="chip c-hard">Kern</span></td><td>Saturn im 7. Haus, Uranus im 8., Jupiter im 11.<br><span class="chip c-calm">Lebensbereiche</span></td></tr>
 <tr><td><b>G.</b></td><td>Saturn auf der Sonne, Saturn-Rückkehr<br><span class="chip c-hard">Kern</span></td><td>Jupiter über den AC, Pluto auf Uranus<br><span class="chip c-easy">Aufbruch</span></td></tr></table>
-<h3>Dein Zimmer 7 – Partnerschaft</h3><p>Saturn ist im April 2026 über Deinen Deszendenten gegangen und bleibt bis April 2028 im Haus der Partnerschaft. Er fragt nach Verbindlichkeit, klaren Formen und ehrlichen Absprachen. Gut tun: ein Rahmen, Ehrlichkeit, Langsamkeit.</p><h3>Dein Zimmer 8 – Intimität</h3><p>Bis April 2027 wirbelt Uranus durch Dein Haus der Nähe und Sexualität: Überraschungen, Neugier, Unruhe. Danach zieht er weiter.</p>
-<h3>Dein Zimmer 11 – Gemeinschaft</h3><p>Jupiter stärkt Freundschaften, Gruppen und Netzwerke. Das passt zu Eurem Jahresmotto „Gemeinschaft“.</p>
+<h3>Dein 7. Haus – Partnerschaft</h3><p>Saturn ist im April 2026 über Deinen Deszendenten gegangen und bleibt bis April 2028 im Haus der Partnerschaft. Er fragt nach Verbindlichkeit, klaren Formen und ehrlichen Absprachen. Gut tun: ein Rahmen, Ehrlichkeit, Langsamkeit.</p><h3>Dein 8. Haus – Intimität</h3><p>Bis April 2027 wirbelt Uranus durch Dein Haus der Nähe und Sexualität: Überraschungen, Neugier, Unruhe. Danach zieht er weiter.</p>
+<h3>Dein 11. Haus – Gemeinschaft</h3><p>Jupiter stärkt Freundschaften, Gruppen und Netzwerke. Das passt zu Eurem Jahresmotto „Gemeinschaft“.</p>
 <h3>Bei G.</h3><p><b>Jupiter über ihrem Aszendenten</b> (Februar und Juni 2027): Sie blüht auf, strahlt, will mehr vom Leben. <b>Pluto auf ihrem Uranus</b> (März 2027 bis November 2028): Ein tiefer Drang nach Freiheit und Eigenständigkeit wird wach, vor allem im Alltag und in der Arbeit.</p>
 <h3>Ein Impuls im Februar</h3><p>Die Sonnenfinsternis am 6. Februar 2027 im Wassermann fällt in Dein 5. Haus (Liebe, Kreativität, Kinder) und in G.s 6. Haus (Alltag, Arbeit). Die totale Finsternis am 2. August trifft Dein 10. Haus (Beruf, Rolle).</p>
-<div class="note">Kurz gesagt: Dein Fundament ist frei, Du arbeitest an Partnerschaft und Gemeinschaft. G. ist im Aufbruch. Für Euch als Paar heißt das: Sie wird mehr Raum wollen, während Du nach Form suchst.</div>`},
+<div class="note">Kurz gesagt: Dein Kern ist frei, es geht um Partnerschaft und Gemeinschaft. G. ist im Aufbruch. Für Euch als Paar heißt das: Sie wird mehr Raum wollen, während Du nach Form suchst.</div>`},
 
 {art:'uranus',html:`<p class="eyebrow">Ausblick August 2027 bis Mai 2028</p><h2>G.s Uranus-Thema</h2>
 <p><b>Uranus</b> ist der Planet des Erwachens: Freiheit, Eigenständigkeit, Plötzliches, alles Neue. Wo er hinkommt, wird es unruhig, und was eng ist, will aufgebrochen werden.</p>
