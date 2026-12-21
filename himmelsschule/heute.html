@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Euer Himmel · Himmelsschule</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Himmelsschule">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141d4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="astronomy.min.js"></script>
+<style>
+:root{--cream:#fbeee0;--rose:#f2a7a0;--peach:#f7c59f;--sun:#ffcc3d;--ultra:#24348a;--night:#141d4a;--deep:#0c1233;--earth:#9cc59a;--terra:#e8826a;--water:#a9beeb;--air:#f5d877;--fire:#f0a58f;
+--head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--cream);font:16px/1.55 var(--body)}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#app{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#frame{min-height:calc(100vh - 20px);border-radius:6px;overflow:hidden;background:var(--night);box-shadow:0 0 0 2px #e8d5c0}
+#top{background:var(--deep);height:180px;position:relative;overflow:hidden}
+#top svg{position:absolute;inset:0;width:100%;height:100%}
+main{padding:16px 18px 28px}.in{max-width:640px;margin:0 auto}
+.eyebrow{font:700 12px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin:0 0 6px}
+h1,h2{font-family:var(--head);font-weight:400;color:var(--sun);margin:0 0 10px;line-height:.95}
+h1{font-size:46px}h2{font-size:34px;margin-top:18px}
+h3{font:700 14px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--peach);margin:16px 0 6px}
+p{margin:0 0 10px}b{color:var(--sun)}em{color:var(--peach)}
+.datebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.datebar button,.datebar input{background:var(--deep);color:var(--cream);border:2px solid rgba(251,238,224,.4);border-radius:30px;padding:6px 14px}
+.datebar .today{background:var(--sun);color:var(--night);border-color:var(--sun);font-weight:700}
+.tabs{display:flex;gap:6px;margin:10px 0 4px}
+.tabs button{flex:1;background:var(--deep);color:var(--cream);border:2px solid rgba(251,238,224,.3);border-radius:12px;padding:8px 6px;font-family:var(--head);font-size:22px;letter-spacing:.03em}
+.tabs button.on{background:var(--sun);color:var(--night);border-color:var(--sun)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+.week button{background:var(--deep);border:2px solid transparent;border-radius:10px;color:var(--cream);padding:6px 2px;text-align:center;font-size:12px;line-height:1.2}
+.week button.on{border-color:var(--sun)}
+.week .w{font-size:22px;display:block}
+.card{background:var(--ultra);border-radius:12px;padding:12px 14px;margin:8px 0}
+.card .h{font-family:var(--head);font-size:24px;color:var(--sun);line-height:1.05;margin-bottom:4px}
+.tag{display:inline-block;font:700 11px/1 var(--body);padding:4px 7px;border-radius:20px;color:var(--night);margin-left:6px;vertical-align:middle;letter-spacing:.04em}
+.t-easy{background:var(--earth)}.t-hard{background:var(--terra)}.t-mix{background:var(--water)}
+.sky{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:6px 0 10px}
+.sky div{background:var(--deep);border-radius:8px;padding:6px 9px;font-size:14px}
+.sky div b{font-size:16px}
+.note{background:rgba(251,238,224,.08);border-left:4px solid var(--sun);padding:10px 14px;border-radius:4px;margin:12px 0}
+.weather{font-family:var(--head);font-size:30px;color:var(--sun)}
+small{color:var(--peach)}
+a{color:var(--sun)}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot a{border:2px solid var(--cream);color:var(--cream);text-decoration:none;border-radius:30px;padding:6px 16px;font-family:var(--head);font-size:20px}
+</style>
+</head>
+<body>
+<div id="app"><div id="frame"><div id="top"></div><main><div class="in" id="main"></div></main></div></div>
+<script>
+/* ===== Geburtshoroskope (ekliptikale Längen, Grad) ===== */
+const PEOPLE={
+ mika:{name:'Mika',pts:{Sonne:176.7,Mond:313.5,Merkur:165.4,Venus:141.9,Mars:192.3,Jupiter:151.7,Saturn:300.4,AC:187.5,MC:99.9},
+  cusps:[187.5,212.1,243.0,279.9,315.7,344.8,7.5,32.1,63.0,99.9,135.7,164.8]},
+ greta:{name:'G.',pts:{Sonne:339.1,Mond:216.2,Merkur:329.1,Venus:330.6,Mars:182.9,Jupiter:308.5,Saturn:6.4,AC:143.0,MC:39.0},
+  cusps:[143,162,186,219,259,295,323,342,6,39,79,115]}};
+/* Eure gemeinsamen Punkte (Synastrie) */
+const BOND=[{lon:177.7,name:'Mikas Sonne & G.s Mondknoten',txt:'Euer Schicksalspunkt: Begegnung und gemeinsame Richtung'},
+ {lon:142.5,name:'Mikas Venus & G.s Aszendent',txt:'Eure Anziehung: sich sehen und begehren'},
+ {lon:7.0,name:'G.s Saturn & Mikas Deszendent',txt:'Eure Verbindlichkeit: miteinander reifen'}];
+
+/* ===== Bedeutungen ===== */
+const SIGNS=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
+const GLYPH=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const ELEM=['Feuer','Erde','Luft','Wasser'];
+const MOONSIGN=['mutig, spontan, ungeduldig','gemütlich, sinnlich, genussvoll','neugierig, gesprächig, zerstreut','weich, fürsorglich, häuslich','warm, verspielt, will strahlen','ordnend, praktisch, genau','harmoniebedürftig, gesellig, ästhetisch','tief, intensiv, ehrlich','abenteuerlustig, optimistisch, frei','konzentriert, ernst, zielstrebig','eigenwillig, freundschaftlich, originell','verträumt, einfühlsam, durchlässig'];
+const HOUSE=['Dich selbst, Dein Auftreten und Deinen Körper','Geld, Besitz und Deinen Selbstwert','Gespräche, Nachrichten und kurze Wege','Zuhause, Familie und Rückzug','Liebe, Spiel, Kreativität und Freude','Alltag, Arbeit und Deine Kraft','Partnerschaft und das Gegenüber','Nähe, Intimität und Geteiltes','Lernen, Reisen und große Fragen','Beruf, Rolle und Deinen Weg','Freunde, Gemeinschaft und Zukunftspläne','Ruhe, Innenschau und Träume'];
+const MOONHOUSE=['Du stehst heute selbst im Mittelpunkt. Achte auf Deinen Körper und zeig Dich.','Gönn Dir etwas Gutes und schau, was Dir wirklich Wert gibt.','Ein guter Tag für Gespräche, Nachrichten und kleine Wege.','Zuhause tanken: kochen, aufräumen, gemütlich sein.','Spiel, Liebe und Kreativität haben heute Vorfahrt.','Ordnung im Alltag tut gut. Erledige eins nach dem anderen.','Das Gegenüber ist wichtig: Zeit zu zweit, zuhören, verhandeln.','Ein Tag für Tiefe, Ehrlichkeit und Nähe.','Weite tut gut: lernen, lesen, raus, Pläne schmieden.','Deine Rolle und Deine Ziele stehen im Licht.','Freunde, Gruppe, Netzwerk: Gemeinschaft nährt Dich.','Rückzug erlaubt: träumen, schlafen, nach innen hören.'];
+const PL={Sonne:'die Sonne',Mond:'der Mond',Merkur:'Merkur',Venus:'Venus',Mars:'Mars',Jupiter:'Jupiter',Saturn:'Saturn',Uranus:'Uranus',Neptun:'Neptun',Pluto:'Pluto'};
+const GOOD={Sonne:'Energie und Sichtbarkeit',Mond:'gute Stimmung und Verbundenheit',Merkur:'klare Gespräche und gute Ideen',Venus:'Zärtlichkeit, Schönes und Versöhnung',Mars:'Schwung, Mut und Lust',Jupiter:'Zuversicht, Glück und Großzügigkeit',Saturn:'Festigkeit, Verlässlichkeit und Ordnung',Uranus:'frische Ideen und befreiende Überraschungen',Neptun:'Fantasie, Musik, Kunst und Mitgefühl',Pluto:'Tiefe, Ehrlichkeit und innere Kraft'};
+const HARD={Sonne:'Reibung ums Ego',Mond:'Launen und Empfindlichkeit',Merkur:'Missverständnisse, also lieber zweimal nachfragen',Venus:'Empfindlichkeit in Liebe oder Geld',Mars:'Gereiztheit und Ungeduld',Jupiter:'die Neigung zu übertreiben',Saturn:'Druck, Pflicht und Müdigkeit',Uranus:'Unruhe und plötzliche Wendungen',Neptun:'Unschärfe und Tagträume',Pluto:'Machtfragen und starke Gefühle'};
+const TIPHARD={Sonne:'Lass anderen auch Raum.',Mond:'Sei sanft mit Dir.',Merkur:'Wichtiges schriftlich festhalten.',Venus:'Nicht alles persönlich nehmen.',Mars:'Bewegung statt Streit.',Jupiter:'Maß halten.',Saturn:'Pausen einplanen, eins nach dem anderen.',Uranus:'Flexibel bleiben, nichts erzwingen.',Neptun:'Nichts Wichtiges unterschreiben, viel trinken, früh schlafen.',Pluto:'Ehrlich sein, ohne zu drängen.'};
+const POINT={Sonne:'Deinen Kern',Mond:'Dein Gefühl',Merkur:'Dein Denken',Venus:'Deine Liebe',Mars:'Deinen Antrieb',Jupiter:'Dein Vertrauen',Saturn:'Deine Struktur',AC:'Dein Auftreten',MC:'Deinen Lebensweg'};
+const ASP=[[0,'☌','Konjunktion','mix'],[60,'⚹','Sextil','easy'],[90,'□','Quadrat','hard'],[120,'△','Trigon','easy'],[180,'☍','Opposition','hard']];
+const VERB={0:'trifft',60:'unterstützt',90:'reibt sich an',120:'beschenkt',180:'spiegelt'};
+const ORB={Mond:4,Sonne:1.5,Merkur:1.5,Venus:1.5,Mars:1.5,Jupiter:1.5,Saturn:1.5,Uranus:1.2,Neptun:1.2,Pluto:1.2};
+const BODIES=[['Sonne','Sun'],['Mond','Moon'],['Merkur','Mercury'],['Venus','Venus'],['Mars','Mars'],['Jupiter','Jupiter'],['Saturn','Saturn'],['Uranus','Uranus'],['Neptun','Neptune'],['Pluto','Pluto']];
+const SLOW=['Jupiter','Saturn','Uranus','Neptun','Pluto'];
+
+/* ===== Rechnen ===== */
+const norm=x=>((x%360)+360)%360;
+function lon(b,d){return b=='Moon'?A.EclipticGeoMoon(d).lon:A.Ecliptic(A.GeoVector(A.Body[b],d,true)).elon}
+const A=window.Astronomy;
+function sky(d){const o={};const d2=new Date(d.getTime()+864e5);for(const[n,b]of BODIES){const l=norm(lon(b,d)),l2=norm(lon(b,d2));o[n]={lon:l,rx:n!='Sonne'&&n!='Mond'&&(((l2-l+540)%360)-180)<0}}return o}
+const sign=l=>Math.floor(norm(l)/30);
+const deg=l=>Math.floor(norm(l)%30);
+function house(l,c){for(let k=0;k<12;k++){const a=c[k],b=c[(k+1)%12];const span=norm(b-a),off=norm(l-a);if(off<span)return k+1}return 1}
+function aspects(S,S2,p){const out=[];for(const[n]of BODIES){for(const[pt,pl]of Object.entries(p.pts)){
+ if(n=='Mond'&&(pt=='MC'))continue;
+ const dist=Math.abs(((S[n].lon-pl+540)%360)-180);
+ for(const[a,g,name,q]of ASP){const orb=Math.abs(dist-a);if(orb<=ORB[n]){
+  const dist2=Math.abs(((S2[n].lon-pl+540)%360)-180),orb2=Math.abs(dist2-a);
+  out.push({tp:n,pt,a,g,name,q:q=='mix'?(['Saturn','Pluto','Neptun','Uranus','Mars'].includes(n)?'hard':'easy'):q,orb,app:orb2<orb,h:house(S[n].lon,p.cusps)})}}}}
+ return out.sort((x,y)=>(SLOW.includes(y.tp)-SLOW.includes(x.tp))||x.orb-y.orb)}
+function moonPhase(d){const p=A.MoonPhase(d);const names=[[22.5,'🌑','Neumond: Neues säen'],[67.5,'🌒','zunehmende Sichel: anfangen'],[112.5,'🌓','erstes Viertel: dranbleiben'],[157.5,'🌔','zunehmend: wachsen lassen'],[202.5,'🌕','Vollmond: Gefühle sind voll da'],[247.5,'🌖','abnehmend: teilen, danken'],[292.5,'🌗','letztes Viertel: loslassen'],[337.5,'🌘','abnehmende Sichel: ausruhen'],[361,'🌑','Neumond: Neues säen']];return names.find(x=>p<x[0])}
+function weather(as){let s=0;for(const x of as){const w=SLOW.includes(x.tp)?.5:x.tp=='Mond'?1:1.5;s+=x.q=='easy'?w:-w}return s>2?['☀','sonnig']:s>0.5?['🌤','heiter']:s>-0.5?['⛅','gemischt']:s>-2?['🌥','wolkig']:['🌧','bewegt']}
+
+/* ===== Texte ===== */
+function line(x,you=true){const g=x.q=='easy';
+ const head=`${x.tp} ${x.g} ${x.pt=='AC'||x.pt=='MC'?x.pt:x.pt}`;
+ const body=`${PL[x.tp][0].toUpperCase()+PL[x.tp].slice(1)} ${VERB[x.a]} ${POINT[x.pt]}${x.tp!='Mond'?', aus dem Bereich '+HOUSE[x.h-1]:''}. ${g?'Das bringt '+GOOD[x.tp]+'.':'Achte auf '+HARD[x.tp]+'. '+TIPHARD[x.tp]}`;
+ return `<div class="card"><div class="h">${head}<span class="tag t-${x.q}">${g?'leicht':'fordernd'}</span></div><p style="margin:0">${body}</p><small>${x.name} · Orbis ${x.orb.toFixed(1)}° · ${x.app?'wird stärker':'klingt ab'}</small></div>`}
+
+/* ===== Anzeige ===== */
+let tab='wir';let D=startDate();
+function startDate(){const h=location.hash.match(/(\d{4})-(\d\d)-(\d\d)/);const t=h?new Date(+h[1],h[2]-1,+h[3],12):new Date();t.setHours(12,0,0,0);return t}
+const fmt=d=>d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+
+function topArt(S){const m=sign(S.Mond.lon),ph=moonPhase(D);let st='';for(let k=0;k<40;k++){st+=`<circle cx="${(k*97)%400}" cy="${(k*53)%180}" r="${k%5?1:1.8}" fill="#fbeee0" opacity="${.3+(k%4)/6}"/>`}
+ return `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mond im ${SIGNS[m]}"><rect width="400" height="180" fill="#0c1233"/>${st}
+ <circle cx="200" cy="250" r="160" fill="#f2a7a0" opacity=".22"/><circle cx="200" cy="250" r="120" fill="#f7c59f" opacity=".3"/><circle cx="200" cy="250" r="86" fill="#ffcc3d"/>
+ <path d="M0 150 Q100 128 200 148 T400 142 V180 H0Z" fill="#2f7d4f"/>
+ <text x="70" y="78" font-size="46" text-anchor="middle">${ph[1]}</text><text x="70" y="106" text-anchor="middle" font-family="Karla,sans-serif" font-size="12" fill="#f7c59f" letter-spacing="2">MOND</text>
+ <text x="330" y="84" font-size="52" text-anchor="middle" fill="#ffcc3d" font-family="serif">${GLYPH[m]}</text><text x="330" y="106" text-anchor="middle" font-family="Karla,sans-serif" font-size="12" fill="#f7c59f" letter-spacing="2">${SIGNS[m].toUpperCase()}</text>
+ <text x="200" y="60" text-anchor="middle" font-family="'Bebas Neue',Impact" font-size="38" fill="#ffcc3d">EUER HIMMEL</text></svg>`}
+
+function personView(key,S,S2){const p=PEOPLE[key],as=aspects(S,S2,p),mh=house(S.Mond.lon,p.cusps),w=weather(as);
+ const slow=as.filter(x=>SLOW.includes(x.tp)),fast=as.filter(x=>!SLOW.includes(x.tp));
+ return `<h2>${p.name} · Tageshoroskop</h2><p class="weather">${w[0]} ${w[1]}</p>
+ <div class="card"><div class="h">Mond im ${mh}. Haus</div><p style="margin:0">${MOONHOUSE[mh-1]}</p><small>Er berührt heute ${HOUSE[mh-1]}.</small></div>
+ <h3>Was heute wirkt</h3>${fast.length?fast.map(x=>line(x)).join(''):'<p>Ein ruhiger Tag ohne enge Tagesaspekte. Gut, um einfach da zu sein.</p>'}
+ <h3>Großwetterlage</h3>${slow.length?slow.map(x=>line(x)).join(''):'<p>Gerade kein langsamer Planet in engem Kontakt. Der Hintergrund ist ruhig.</p>'}`}
+
+function pairView(S,S2){const am=aspects(S,S2,PEOPLE.mika),ag=aspects(S,S2,PEOPLE.greta),wm=weather(am),wg=weather(ag),w=weather(am.concat(ag));
+ const hm=house(S.Mond.lon,PEOPLE.mika.cusps),hg=house(S.Mond.lon,PEOPLE.greta.cusps);
+ const love=am.concat(ag.map(x=>Object.assign({},x,{who:'G.'}))).filter(x=>['Venus','Mars','Mond'].includes(x.pt)&&x.tp!='Mond');
+ const bonds=[];for(const[n]of BODIES){for(const b of BOND){const dist=Math.abs(((S[n].lon-b.lon+540)%360)-180);for(const[a,g,name,q]of ASP){if(Math.abs(dist-a)<=Math.min(ORB[n],2)){bonds.push({n,g,name,q,b,qq:q=='mix'?(['Saturn','Pluto','Neptun','Uranus','Mars'].includes(n)?'hard':'easy'):q})}}}}
+ const me=sign(S.Mond.lon)%4;const elemTip=['Etwas zusammen unternehmen: raus, bewegen, lachen.','Zusammen kochen, genießen, kuscheln.','Reden, spielen, Ideen spinnen, Freunde treffen.','Nähe und Gefühl: ehrlich miteinander sein, zuhören, Musik.'][me];
+ return `<h2>Ihr zwei · Paarhoroskop</h2><p class="weather">${w[0]} Paarwetter: ${w[1]}</p>
+ <div class="card"><div class="h">Der Mond verbindet Euch</div><p>Für Mika steht er im <b>${hm}. Haus</b>: ${MOONHOUSE[hm-1].replace(/\bDu\b/g,'Er').replace(/\bDich\b/g,'sich').replace(/\bDir\b/g,'ihm').replace(/\bDein(e|en|em|er)?\b/g,(m,s)=>'Sein'+(s||''))}</p><p style="margin:0">Für G. im <b>${hg}. Haus</b>: ${MOONHOUSE[hg-1]}</p></div>
+ <div class="card"><div class="h">Euer Tipp für heute</div><p style="margin:0">Mond im ${ELEM[me]}zeichen ${SIGNS[sign(S.Mond.lon)]}: ${elemTip}</p></div>
+ <h3>Eure Verbindungspunkte</h3>${bonds.length?bonds.map(x=>`<div class="card"><div class="h">${x.n} ${x.g} Euer Punkt<span class="tag t-${x.qq}">${x.name}</span></div><p style="margin:0">${PL[x.n][0].toUpperCase()+PL[x.n].slice(1)} berührt <b>${x.b.name}</b>. ${x.b.txt}. ${x.qq=='hard'?'Gut, behutsam miteinander zu sein.':'Ein schöner Moment, das zu feiern.'}</p></div>`).join(''):'<p>Heute keine engen Kontakte zu Euren gemeinsamen Punkten.</p>'}
+ <h3>Liebe und Lust</h3>${love.length?love.map(x=>`<p>${x.who?'<b>G.</b>':'<b>Mika</b>'}: ${x.tp} ${x.g} ${x.pt} – ${x.q=='easy'?GOOD[x.tp]:HARD[x.tp]}.</p>`).join(''):'<p>Kein enger Planetenkontakt zu Venus, Mars oder Mond. Eure Liebe läuft im eigenen Rhythmus.</p>'}
+ <h3>Kurz für jeden</h3><p><b>Mika</b>: ${wm[0]} ${wm[1]} · <b>G.</b>: ${wg[0]} ${wg[1]}</p>`}
+
+function render(){const S=sky(D),S2=sky(addDays(D,1));history.replaceState(null,'','#'+iso(D));
+ document.getElementById('top').innerHTML=topArt(S);
+ const ph=moonPhase(D);const rx=BODIES.filter(([n])=>S[n].rx).map(([n])=>n);
+ let wk='';for(let k=-3;k<=3;k++){const d=addDays(D,k),s=sky(d),s2=sky(addDays(d,1));const as=tab=='wir'?aspects(s,s2,PEOPLE.mika).concat(aspects(s,s2,PEOPLE.greta)):aspects(s,s2,PEOPLE[tab]);
+  wk+=`<button class="${k==0?'on':''}" onclick="D=addDays(D,${k});render()"><span class="w">${weather(as)[0]}</span>${d.toLocaleDateString('de-DE',{weekday:'short'})}<br>${d.getDate()}.${d.getMonth()+1}.</button>`}
+ document.getElementById('main').innerHTML=`<p class="eyebrow">Himmelsschule · Tageshoroskop</p><h1>${fmt(D)}</h1>
+ <div class="datebar"><button onclick="D=addDays(D,-1);render()" aria-label="Vortag">‹</button><button class="today" onclick="D=startToday();render()">Heute</button><button onclick="D=addDays(D,1);render()" aria-label="Nächster Tag">›</button>
+ <input type="date" value="${iso(D)}" min="1900-01-01" max="2100-12-31" onchange="if(this.value){const[a,b,c]=this.value.split('-');D=new Date(+a,b-1,+c,12);render()}"></div>
+ <div class="tabs"><button class="${tab=='wir'?'on':''}" onclick="tab='wir';render()">Wir</button><button class="${tab=='mika'?'on':''}" onclick="tab='mika';render()">Mika</button><button class="${tab=='greta'?'on':''}" onclick="tab='greta';render()">G.</button></div>
+ <div class="week">${wk}</div>
+ <h3>Der Himmel heute</h3><p>${ph[1]} ${ph[2]}. Der Mond ist ${MOONSIGN[sign(S.Mond.lon)]}.${rx.length?' Rückläufig: '+rx.join(', ')+'.':''}</p>
+ <div class="sky">${BODIES.map(([n])=>`<div>${n}<br><b>${deg(S[n].lon)}° ${GLYPH[sign(S[n].lon)]} ${SIGNS[sign(S[n].lon)]}</b>${S[n].rx?' ℞':''}</div>`).join('')}</div>
+ ${tab=='wir'?pairView(S,S2):personView(tab,S,S2)}
+ <div class="note">Die Planetenstände werden für jeden Tag zwischen 1900 und 2100 genau berechnet (12 Uhr mittags). Gelesen wird nach Euren Geburtshoroskopen.</div>
+ <div class="foot"><a href="./">‹ Zur Reise</a><a href="lernen.html">Deuten lernen</a></div>`;scrollTo(0,0)}
+function startToday(){const t=new Date();t.setHours(12,0,0,0);return t}
+render();
+</script>
+</body>
+</html>

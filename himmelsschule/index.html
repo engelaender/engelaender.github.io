@@ -170,14 +170,14 @@ planets(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,30
 
 elements(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,30,9);
  // Feuer
- o+=`<path d="M70 150 C40 120 62 95 72 70 C80 95 100 104 92 130 C104 122 106 110 104 104 C118 128 104 156 70 150Z" fill="${C.fire}"/><path d="M76 146 C64 132 72 120 76 108 C84 124 92 134 76 146Z" fill="${C.sun}"/>`;
+ o+=`<g transform="translate(-10 0)"><path d="M70 150 C40 120 62 95 72 70 C80 95 100 104 92 130 C104 122 106 110 104 104 C118 128 104 156 70 150Z" fill="${C.fire}"/><path d="M76 146 C64 132 72 120 76 108 C84 124 92 134 76 146Z" fill="${C.sun}"/></g>`;
  // Erde
- o+=`<polygon points="140,150 175,85 210,150" fill="${C.earth}"/><polygon points="175,85 210,150 188,150" fill="${C.green}"/><polygon points="166,102 175,85 184,102" fill="${C.cream}"/>`;
+ o+=`<g transform="translate(-21 0)"><polygon points="140,150 175,85 210,150" fill="${C.earth}"/><polygon points="175,85 210,150 188,150" fill="${C.green}"/><polygon points="166,102 175,85 184,102" fill="${C.cream}"/></g>`;
  // Luft
- o+=`<g fill="none" stroke="${C.air}" stroke-width="6" stroke-linecap="round"><path d="M240 100 h46 a12 12 0 1 0 -12 -12"/><path d="M240 120 h62 a14 14 0 1 1 -14 14"/><path d="M250 140 h28"/></g>`;
+ o+=`<g transform="translate(-32 0)" fill="none" stroke="${C.air}" stroke-width="6" stroke-linecap="round"><path d="M240 100 h46 a12 12 0 1 0 -12 -12"/><path d="M240 120 h62 a14 14 0 1 1 -14 14"/><path d="M250 140 h28"/></g>`;
  // Wasser
- o+=`<g fill="none" stroke="${C.water}" stroke-width="6" stroke-linecap="round"><path d="M320 100 q10 -10 20 0 t20 0 t20 0"/><path d="M320 122 q10 -10 20 0 t20 0 t20 0"/><path d="M320 144 q10 -10 20 0 t20 0 t20 0"/></g>`;
- o+=T(76,180,24,'FEUER',C.fire)+T(175,180,24,'ERDE',C.earth)+T(272,180,24,'LUFT',C.air)+T(350,180,24,'WASSER',C.water);
+ o+=`<g transform="translate(-12 0)" fill="none" stroke="${C.water}" stroke-width="6" stroke-linecap="round"><path d="M320 100 q10 -10 20 0 t20 0 t20 0"/><path d="M320 122 q10 -10 20 0 t20 0 t20 0"/><path d="M320 144 q10 -10 20 0 t20 0 t20 0"/></g>`;
+ o+=T(62,180,24,'FEUER',C.fire)+T(154,180,24,'ERDE',C.earth)+T(246,180,24,'LUFT',C.air)+T(338,180,24,'WASSER',C.water);
  o+=`<rect x="20" y="214" width="360" height="56" rx="28" fill="${C.ultra}"/>`+T(200,233,18,'VERÄNDERLICH:',C.peach)+T(200,254,18,'ZWILLINGE · JUNGFRAU · SCHÜTZE · FISCHE',C.sun);
  return svg('0 0 400 300',o,'Die vier Elemente als Symbole: Flamme, Berg, Wind, Wellen; darunter die veränderlichen Zeichen')},
 
@@ -188,9 +188,11 @@ asc(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,200,40
  o+=`<circle cx="52" cy="200" r="26" fill="${C.sun}"/>`;
  o+=`<rect y="200" width="400" height="100" fill="${C.green2}"/><path d="M0 200 H400" stroke="${C.peach}" stroke-width="3"/>`;
  o+=`<path d="M86 120 A120 120 0 0 1 150 86" fill="none" stroke="${C.cream}" stroke-width="3" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.cream}"/></marker></defs>`;
- o+=T(44,226,22,'OSTEN')+T(356,226,22,'WESTEN')+T(60,258,26,'AC · JUNGFRAU',C.sun,'h','start')+T(200,150,18,'TIERKREIS',C.peach);
+ o+=T(44,226,22,'OSTEN')+T(356,226,22,'WESTEN')+T(60,258,22,'AC · AUFGANG',C.sun,'h','start')+T(200,150,18,'TIERKREIS',C.peach);
+ // Figur von hinten, Blick nach Süden
+ o+=`<g transform="translate(230 246)"><circle cx="0" cy="-22" r="9" fill="${C.peach}"/><path d="M-12 10 Q-12 -12 0 -12 Q12 -12 12 10Z" fill="${C.rose}"/></g>`+T(230,282,14,'Du von hinten · Blick nach Süden',C.cream,'t');
  o+=T(110,170,15,'steigt auf',C.cream,'t');
- return svg('0 0 400 300',o,'Horizont mit Tierkreisband; im Osten geht die Jungfrau auf, das ist der Aszendent')},
+ return svg('0 0 400 300',o,'Horizont mit Tierkreisband; eine Person von hinten blickt nach Süden, links im Osten steigt der Aszendent auf, rechts im Westen gehen die Zeichen unter')},
 
 houses(){const cx=210,cy=210,ro=196,ri=86;let o=`<rect width="420" height="420" fill="${C.deep}"/>`+stars(420,420,25,6);
  for(let k=0;k<12;k++){const a1=180+30*k;o+=`<path d="${wedge(cx,cy,ri,ro,a1,a1+30)}" fill="${k%2?C.peach:C.rose}" stroke="${C.deep}" stroke-width="2"/>`;
@@ -283,9 +285,10 @@ read(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,3
 
 /* ---------- Inhalte ---------- */
 const SCREENS=[
-{art:'cover',html:`<p class="eyebrow">Eine kleine Himmelsschule für Mika</p><h1>Reise durch den Himmel</h1>
+{art:'cover',html:`<p class="eyebrow">Eine kleine Himmelsschule für Mika und G.</p><h1>Reise durch den Himmel</h1>
 <p class="lead">Tierkreis, Häuser, Aspekte – und was die Planeten gerade mit Dir und G. vorhaben.</p>
-<p>Achtzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten.</p>`},
+<p>Achtzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten. Die Reise ist aus Mikas Blick erzählt, G.s Himmel ist in jeder Station dabei.</p>
+<div class="formula"><a href="heute.html" style="background:var(--sun);color:var(--night);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">☽ Euer Himmel heute</a><a href="lernen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✎ Deuten lernen</a></div>`},
 
 {art:'history',html:`<p class="eyebrow">Woher das kommt</p><h2>2.500 Jahre Himmelsbeobachtung</h2>
 <div class="stop"><span class="k">Babylon</span><span>Um 500 v. Chr. teilen die Babylonier den Weg der Sonne in zwölf gleiche Abschnitte zu je 30°. Der Tierkreis entsteht.</span></div>
@@ -320,14 +323,20 @@ const SCREENS=[
 <tr><th>Kardinal<br><small>beginnt</small></th><td>Widder</td><td>Steinbock</td><td>Waage</td><td>Krebs</td></tr>
 <tr><th>Fix<br><small>hält fest</small></th><td>Löwe</td><td>Stier</td><td>Wassermann</td><td>Skorpion</td></tr>
 <tr><th>Veränderlich<br><small>passt sich an</small></th><td>Schütze</td><td><b>Jungfrau</b><br><small>Mika</small></td><td>Zwillinge</td><td><b>Fische</b><br><small>G.</small></td></tr></table>
+<h3>Was die Qualitäten bedeuten</h3>
+<p>Die Qualitäten kommen aus den <b>Jahreszeiten</b>. Jede Jahreszeit hat drei Zeichen: einen Anfang, eine Mitte und ein Ende.</p>
+<ul><li><b>Kardinal</b> = der Anfang einer Jahreszeit. Widder beginnt mit dem Frühling, Krebs mit dem Sommer, Waage mit dem Herbst, Steinbock mit dem Winter. Kardinale Zeichen <em>stoßen etwas an</em>, ergreifen die Initiative und wollen loslegen.</li>
+<li><b>Fix</b> = die Mitte, wenn die Jahreszeit voll da ist, etwa der Hochsommer im Löwen. Fixe Zeichen <em>halten fest und bleiben dran</em>: treu, ausdauernd, manchmal stur.</li>
+<li><b>Veränderlich</b> (auch „beweglich“) = das Ende, der Übergang, wenn eine Jahreszeit schon in die nächste kippt, wie der Spätsommer in der Jungfrau oder der ausklingende Winter in den Fischen. Veränderliche Zeichen <em>passen sich an, vermitteln und lassen los</em>: flexibel, vielseitig, manchmal unentschlossen.</li></ul>
+<p>Ein Bild dafür: <b>Kardinal</b> pflanzt den Baum, <b>Fix</b> lässt ihn wachsen, <b>Veränderlich</b> erntet und bereitet den nächsten Anfang vor.</p>
 <p>Zeichen der gleichen Qualität bilden ein Kreuz: Sie stehen zueinander im <b>Quadrat</b> (90°) oder in <b>Opposition</b> (180°).</p>
-<div class="note">Jungfrau und Fische sind beide veränderlich. Deshalb trifft Uranus, der gerade durch die Zwillinge läuft, Euch beide.</div>`},
+<div class="note">Ihr seid beide veränderlich: zwei, die sich anpassen und aufeinander zugehen können, aber auch zwei, die sich manchmal schwer festlegen. Und weil Ihr beide im veränderlichen Kreuz steht, trifft Uranus, der gerade durch die Zwillinge läuft, Euch beide.</div>`},
 
 {art:'asc',html:`<p class="eyebrow">Der Startpunkt</p><h2>Der Aszendent</h2>
 <p>Der Aszendent (AC) ist das Zeichen, das im Moment der Geburt am <b>östlichen Horizont</b> aufging.</p>
 <p>Weil die Erde sich dreht, steigt etwa alle zwei Stunden ein neues Zeichen auf. Deshalb braucht man für ihn die <b>Geburtszeit</b> und den <b>Geburtsort</b>.</p>
-<p>Er beschreibt, wie man auf die Welt zugeht – und er legt fest, wo das <b>1. Haus</b> beginnt. Im Horoskop liegt er links, denn so sieht man den Himmel mit Blick nach Süden: Osten links.</p>
-<div class="note"><b>Du:</b> geboren um 7:55 Uhr, eine knappe Stunde nach Sonnenaufgang. Dein Aszendent ist <b>Waage</b> (7,5°): Du gehst freundlich, ausgleichend und beziehungsorientiert auf die Welt zu. Deine Jungfrau-Sonne steht kurz über dem Horizont im 12. Haus – ein stiller, nach innen gewandter Kern hinter einem offenen Auftreten.<br><b>G.:</b> Aszendent Löwe – sie tritt warm, strahlend und gesehen werden wollend auf, mit einer Fische-Seele darunter.</div>`},
+<p>Er beschreibt, wie man auf die Welt zugeht – und er legt fest, wo das <b>1. Haus</b> beginnt. Im Horoskop liegt er links. Das wirkt erst verdreht, weil auf Landkarten Osten rechts ist. Aber eine Karte schaut von oben auf die Erde, das Horoskop dagegen <b>von der Erde hinauf in den Himmel</b>: Stell Dich hin und schau nach <b>Süden</b>, wo die Sonne mittags steht. Dann geht sie links im Osten auf und rechts im Westen unter. Genau so ist das Horoskop gezeichnet.</p>
+<div class="note"><b>Du:</b> geboren eine knappe Stunde nach Sonnenaufgang. Dein Aszendent ist <b>Waage</b> (7,5°): Du gehst freundlich, ausgleichend und beziehungsorientiert auf die Welt zu. Deine Jungfrau-Sonne steht kurz über dem Horizont im 12. Haus – ein stiller, nach innen gewandter Kern hinter einem offenen Auftreten.<br><b>G.:</b> Aszendent Löwe – sie tritt warm, strahlend und gesehen werden wollend auf, mit einer Fische-Seele darunter.</div>`},
 
 {art:'houses',html:`<p class="eyebrow">Wo im Leben?</p><h2>Die zwölf Häuser</h2>
 <p>Die Häuser teilen das Horoskop in zwölf Lebensbereiche. Sie beginnen am Aszendenten und laufen gegen den Uhrzeigersinn. Die Zeichen sagen, <em>wie</em> etwas ist – die Häuser, <em>wo</em> es sich zeigt.</p>
@@ -412,7 +421,9 @@ const SCREENS=[
 <tr><td><b>Aug. 2027 – Aug. 2028</b></td><td>Jupiter-Rückkehr (Aug. 2027), Jupiter über die Sonne (Dez. 2027 – Aug. 2028) <span class="chip c-easy">leicht</span></td><td>Uranus-Quadrat zur Sonne (Aug. 2027 – Mai 2028), Jupiter gegenüber (Sept. 2027) <span class="chip c-hard">bewegt</span></td></tr>
 <tr><td><b>Juli 2027 – März 2028</b></td><td>Saturn-Quincunx zur Sonne: nachjustieren <span class="chip c-calm">mild</span></td><td>Pluto auf Uranus bis Nov. 2028</td></tr>
 <tr><td><b>Mai 2030</b></td><td>Saturn-Trigon zur Sonne <span class="chip c-stable">stabil</span></td><td>–</td></tr>
-<tr><td><b>Aug. 2031 – Juni 2032</b></td><td>Uranus-Quadrat zur Sonne <span class="chip c-hard">bewegt</span></td><td>–</td></tr></table>`},
+<tr><td><b>Aug. 2030 – Mitte 2031</b></td><td>Saturn-Trigon zum AC, Uranus-Sextil und Jupiter-Trigon zur Venus <span class="chip c-easy">Rückenwind</span></td><td>–</td></tr>
+<tr><td><b>Apr. 2031 – Dez. 2032</b></td><td>Pluto auf dem Mond, Uranus-Quadrat zur Sonne (Aug. 2031 – Juni 2032) <span class="chip c-hard">Umbruch</span></td><td>–</td></tr>
+<tr><td><b>2032 – Jan. 2033</b></td><td>Jupiter-Trigon zur Sonne, Jupiter auf dem Mond <span class="chip c-easy">Aufatmen</span></td><td>–</td></tr></table>`},
 
 {art:'read',html:`<p class="eyebrow">Zum Mitnehmen</p><h2>So liest Du einen Satz am Himmel</h2>
 <div class="formula"><span>Planet</span><i>+</i><span>Haus</span><i>+</i><span>Aspekt</span><i>=</i><span>Satz</span></div>
@@ -420,6 +431,7 @@ const SCREENS=[
 <li><b>Jupiter</b> (Wachstum) in <b>Konjunktion</b> mit Deiner Sonne (Kern) → ein Aufbruchsjahr.</li>
 <li><b>Uranus</b> (Freiheit) im <b>Quadrat</b> (Reibung) zu G.s Sonne, aus dem <b>10. Haus</b> (Lebensweg) → Bewegung im Beruf und in der Lebensrichtung.</li></ul>
 <h3>Nächste Schritte</h3><p>Mit G.s Geburtsort werden auch ihre Häuser auf ein Grad genau. Dann können wir auch Mond, Venus und Mars ausführlich lesen.</p>
+<div class="formula"><a href="heute.html" style="background:var(--sun);color:var(--night);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">☽ Euer Himmel heute</a><a href="lernen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✎ Deuten lernen</a></div>
 <div class="note">Gute Reise durch den Himmel ✦</div>`}
 ];
 

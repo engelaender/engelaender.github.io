@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Deuten lernen · Himmelsschule</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Himmelsschule">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141d4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbeee0;--rose:#f2a7a0;--peach:#f7c59f;--sun:#ffcc3d;--ultra:#24348a;--night:#141d4a;--deep:#0c1233;--earth:#9cc59a;--terra:#e8826a;--water:#a9beeb;
+--head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--cream);font:16px/1.55 var(--body)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#app{min-height:100%;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#frame{min-height:calc(100vh - 20px);border-radius:6px;overflow:hidden;background:var(--night);box-shadow:0 0 0 2px #e8d5c0;display:flex;flex-direction:column}
+#top{background:var(--deep);height:170px;position:relative;overflow:hidden;flex:none}
+#top svg{position:absolute;inset:0;width:100%;height:100%}
+#main{flex:1;padding:20px 20px 28px}
+.in{max-width:620px;margin:0 auto;animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.eyebrow{font:700 12px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin:0 0 6px}
+h1,h2{font-family:var(--head);font-weight:400;color:var(--sun);margin:0 0 12px;line-height:.95}
+h1{font-size:50px}h2{font-size:40px}
+h3{font:700 15px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--peach);margin:18px 0 6px}
+p{margin:0 0 12px}b{color:var(--sun)}em{color:var(--peach)}
+.note{background:rgba(251,238,224,.08);border-left:4px solid var(--sun);padding:10px 14px;border-radius:4px;margin:14px 0}
+.levels{display:grid;gap:10px;margin:14px 0}
+.lv{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--ultra);border:2px solid transparent;border-radius:12px;padding:10px 12px;color:var(--cream)}
+.lv .g{font-size:30px;width:52px;height:52px;border-radius:50%;background:var(--deep);display:grid;place-items:center;color:var(--sun)}
+.lv .t{font-family:var(--head);font-size:24px;line-height:1;color:var(--sun)}
+.lv small{display:block;color:var(--peach)}
+.lv .st{font-size:18px;letter-spacing:2px;color:var(--sun);white-space:nowrap}
+.lv.locked{opacity:.4;cursor:default}
+.lv:not(.locked):hover{border-color:var(--sun)}
+.bar{height:8px;background:rgba(251,238,224,.15);border-radius:8px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .4s}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:left;background:var(--deep);color:var(--cream);border:2px solid rgba(251,238,224,.25);border-radius:10px;padding:11px 14px;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--sun)}
+.opt.ok{background:var(--earth);color:var(--night);border-color:var(--earth);font-weight:700}
+.opt.no{background:var(--terra);color:var(--night);border-color:var(--terra)}
+.opt:disabled{cursor:default}
+.fb{margin:6px 0 12px;padding:10px 14px;border-radius:8px;background:rgba(251,238,224,.08)}
+.btn{background:var(--sun);color:var(--night);border:0;border-radius:30px;padding:8px 20px;font-family:var(--head);font-size:22px;letter-spacing:.04em}
+.btn.ghost{background:none;color:var(--cream);border:2px solid var(--cream)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.lesson li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{background:var(--deep);border:2px solid rgba(251,238,224,.3);color:var(--cream);border-radius:20px;padding:6px 12px;font-size:15px}
+.chip.on{background:var(--sun);color:var(--night);border-color:var(--sun);font-weight:700}
+.card{background:var(--ultra);border-radius:12px;padding:14px 16px;margin:10px 0}
+.card .big{font-family:var(--head);font-size:30px;color:var(--sun);line-height:1.05}
+.score{font-family:var(--head);font-size:64px;color:var(--sun);line-height:1;text-align:center;margin:10px 0}
+a{color:var(--sun)}
+</style>
+</head>
+<body>
+<div id="app"><div id="frame"><div id="top"></div><main id="main"></main></div></div>
+<script>
+/* ---------- Speicher (pro Gerät) ---------- */
+const KEY='himmelsschule_lernen_v1';
+let S={stars:{},werk:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- Bausteine ---------- */
+const PLANETS=[
+['☉','Sonne','Kern, Ich, Lebenskraft'],['☽','Mond','Gefühl, Bedürfnis, Zuhause'],['☿','Merkur','Denken, Sprechen'],
+['♀','Venus','Liebe, Genuss, Werte'],['♂','Mars','Antrieb, Lust, Mut'],['♃','Jupiter','Wachstum, Glück, Weite'],
+['♄','Saturn','Prüfung, Struktur, Reife'],['♅','Uranus','Freiheit, Umbruch, Überraschung'],['♆','Neptun','Sehnsucht, Auflösung, Intuition'],['♇','Pluto','Tiefe, Macht, Verwandlung']];
+const SIGNS=[
+['♈','Widder','Feuer','direkt, mutig, ungeduldig'],['♉','Stier','Erde','ruhig, sinnlich, beständig'],['♊','Zwillinge','Luft','neugierig, beweglich, gesprächig'],
+['♋','Krebs','Wasser','fürsorglich, empfindsam, schützend'],['♌','Löwe','Feuer','strahlend, großzügig, stolz'],['♍','Jungfrau','Erde','genau, hilfsbereit, ordnend'],
+['♎','Waage','Luft','ausgleichend, charmant, fair'],['♏','Skorpion','Wasser','tief, intensiv, leidenschaftlich'],['♐','Schütze','Feuer','frei, optimistisch, suchend'],
+['♑','Steinbock','Erde','ehrgeizig, verlässlich, ernst'],['♒','Wassermann','Luft','eigenständig, originell, distanziert'],['♓','Fische','Wasser','einfühlsam, träumerisch, hingebungsvoll']];
+const HOUSES=['Ich, Auftreten, Körper','Geld, Besitz, Selbstwert','Kommunikation, Geschwister, Nähe','Zuhause, Familie, Wurzeln','Liebe, Kreativität, Kinder, Spiel','Alltag, Arbeit, Gesundheit',
+'Partnerschaft, das Gegenüber','Intimität, Sexualität, Geteiltes, Krisen','Sinn, Reisen, Lernen, Weltbild','Beruf, Rolle, Lebensweg','Freunde, Gemeinschaft, Zukunft','Innenschau, Rückzug, Unbewusstes'];
+const ASPECTS=[['☌','Konjunktion','0°','verschmelzen, verstärken'],['⚹','Sextil','60°','Chance, leichte Hilfe'],['□','Quadrat','90°','Reibung, Druck, Wachstum durch Spannung'],
+['△','Trigon','120°','Fluss, Leichtigkeit, Glück'],['☍','Opposition','180°','Spiegel, Gegenüber, Ausgleich finden']];
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+
+/* Fragen-Generator: richtige Antwort + 3 falsche aus derselben Liste */
+function fromList(list,qf,af,n=5){return pick(list,n).map(x=>{const wrong=pick(list.filter(y=>y!==x),3);return{q:qf(x),a:af(x),w:wrong.map(af)}})}
+
+/* ---------- Stufen ---------- */
+const LEVELS=[
+{g:'♃',t:'Planeten',s:'Wer handelt?',lesson:`<p>Jeder Planet ist eine <b>Kraft</b> oder ein Darsteller auf der Bühne. Bei jeder Deutung fragst Du zuerst: <em>Wer</em> tut hier etwas?</p>
+<ul class="lesson">${PLANETS.map(p=>`<li><b>${p[0]} ${p[1]}</b>: ${p[2]}</li>`).join('')}</ul>
+<div class="note">Merksatz: Sonne bis Mars sind <b>persönlich</b> (schnell, Du selbst). Jupiter und Saturn sind <b>gesellschaftlich</b>. Uranus, Neptun und Pluto sind <b>langsam</b> und bringen die großen Lebensphasen.</div>`,
+make:()=>fromList(PLANETS,p=>`Wofür steht <b>${p[0]} ${p[1]}</b>?`,p=>p[2]).concat([
+{q:'Welcher Planet steht für <b>Prüfung und Reife</b>?',a:'♄ Saturn',w:['♃ Jupiter','♀ Venus','☿ Merkur']},
+{q:'Welche Planeten gelten als <b>langsam</b> und prägen ganze Lebensphasen?',a:'Uranus, Neptun, Pluto',w:['Sonne, Mond, Merkur','Venus, Mars, Jupiter','Merkur, Venus, Saturn']}])},
+{g:'♍',t:'Zeichen',s:'Wie wirkt es?',lesson:`<p>Das Zeichen ist das <b>Kostüm</b>, also die Art und Weise. Venus im Skorpion liebt anders als Venus in den Zwillingen.</p>
+<ul class="lesson">${SIGNS.map(s=>`<li><b>${s[0]} ${s[1]}</b> (${s[2]}): ${s[3]}</li>`).join('')}</ul>
+<div class="note">Elemente: <b>Feuer</b> handelt, <b>Erde</b> baut, <b>Luft</b> denkt und verbindet, <b>Wasser</b> fühlt.</div>`,
+make:()=>fromList(SIGNS,s=>`Welche Eigenschaften passen zu <b>${s[0]} ${s[1]}</b>?`,s=>s[3],4).concat(
+fromList(SIGNS,s=>`Zu welchem Element gehört <b>${s[1]}</b>?`,s=>s[2],2).map(x=>({q:x.q,a:x.a,w:['Feuer','Erde','Luft','Wasser'].filter(e=>e!==x.a)}))).concat([
+{q:'Mikas Sonne steht in der Jungfrau, G.s in den Fischen. Wie liegen die beiden Zeichen?',a:'Genau gegenüber: Erde und Wasser ergänzen sich',w:['Direkt nebeneinander','Im Quadrat, also in Reibung','Im selben Element']}])},
+{g:'⌂',t:'Häuser',s:'Wo im Leben?',lesson:`<p>Die zwölf Häuser sind die <b>Bühnenbilder</b>, also die Lebensbereiche. Sie hängen von der Geburtszeit ab und beginnen am Aszendenten.</p>
+<ul class="lesson">${HOUSES.map((h,k)=>`<li><b>${k+1}. Haus</b>: ${h}</li>`).join('')}</ul>
+<div class="note">Die vier Ecken: <b>AC</b> (1. Haus, Ich), <b>IC</b> (4., Wurzeln), <b>DC</b> (7., Du), <b>MC</b> (10., Lebensweg).</div>`,
+make:()=>fromList(HOUSES.map((h,k)=>[k+1,h]),x=>`Wofür steht das <b>${x[0]}. Haus</b>?`,x=>x[1],5).concat([
+{q:'Welches Haus beginnt am <b>Deszendenten</b>?',a:'7. Haus: Partnerschaft',w:['1. Haus: Ich','4. Haus: Zuhause','10. Haus: Beruf']},
+{q:'Ein Planet läuft durch Dein <b>8. Haus</b>. Welche Themen werden berührt?',a:'Nähe, Sexualität, Geteiltes',w:['Beruf und Rolle','Geschwister und Gespräche','Freunde und Gemeinschaft']}])},
+{g:'□',t:'Aspekte',s:'Wie verbunden?',lesson:`<p>Aspekte sind die <b>Winkel</b> zwischen zwei Planeten, also wie sie miteinander sprechen.</p>
+<ul class="lesson">${ASPECTS.map(a=>`<li><b>${a[0]} ${a[1]}</b> (${a[2]}): ${a[3]}</li>`).join('')}</ul>
+<div class="note">Faustregel: <b>Quadrat und Opposition</b> fordern, <b>Trigon und Sextil</b> schenken, die <b>Konjunktion</b> verstärkt, was die Planeten ohnehin sind.</div>`,
+make:()=>fromList(ASPECTS,a=>`Was bedeutet ein <b>${a[0]} ${a[1]}</b>?`,a=>a[3],4).concat(
+fromList(ASPECTS,a=>`Wie groß ist der Winkel beim <b>${a[1]}</b>?`,a=>a[2],2)).concat([
+{q:'Welcher Aspekt gilt als der leichteste, glücklichste?',a:'△ Trigon',w:['□ Quadrat','☍ Opposition','☌ Konjunktion']}])},
+{g:'⟳',t:'Transite',s:'Wann passiert es?',lesson:`<p>Die Planeten wandern weiter. Trifft ein laufender Planet einen Punkt Deines Geburtshoroskops, heißt das <b>Transit</b>. So liest man <em>Zeiten</em>.</p>
+<ul class="lesson"><li><b>Langsame Planeten</b> (Saturn, Uranus, Neptun, Pluto) wirken monatelang bis Jahre.</li>
+<li>Wegen der <b>Rückläufigkeit</b> trifft ein Planet einen Punkt oft <b>dreimal</b>: hin, zurück, wieder hin. Darum stehen in Deinem Kalender „(1/3)“, „(2/3)“, „(3/3)“.</li>
+<li>Der <b>erste Durchgang</b> weckt das Thema, der <b>mittlere</b> ist die Auseinandersetzung, der <b>letzte</b> bringt den Abschluss.</li>
+<li><b>Jupiter</b> kehrt alle 12 Jahre zurück, <b>Saturn</b> alle 29,5 Jahre.</li></ul>`,
+make:()=>[
+{q:'Warum trifft ein langsamer Planet einen Punkt oft <b>dreimal</b>?',a:'Weil er scheinbar rückläufig wird',w:['Weil das Horoskop dreimal gezeichnet wird','Weil es drei Häuser gibt','Weil sich der Geburtsort ändert']},
+{q:'Was bringt meist der <b>letzte</b> Durchgang?',a:'Den Abschluss, das Thema setzt sich',w:['Den ersten Anstoß','Gar nichts mehr','Den Beginn eines Streits']},
+{q:'Wie oft kehrt <b>Saturn</b> an seinen Geburtsort zurück?',a:'Etwa alle 29,5 Jahre',w:['Jedes Jahr','Alle 12 Jahre','Alle 84 Jahre']},
+{q:'Mikas <b>Jupiter-Rückkehr</b> ist im August 2027. Was heißt das?',a:'Ein neuer 12-Jahres-Zyklus von Wachstum beginnt',w:['Eine schwere Prüfung','Ein Umzug ist Pflicht','Saturn verlässt Dein Horoskop']},
+{q:'Welcher Transit wirkt <b>am längsten</b>?',a:'Pluto auf dem Geburtsmond',w:['Mond auf Deiner Sonne','Merkur im Quadrat zur Venus','Mars auf Deinem Aszendenten']}]},
+{g:'✎',t:'Deuten',s:'Planet + Aspekt + Punkt + Haus',lesson:`<p>Jetzt setzt Du alles zusammen. Die Formel:</p>
+<div class="card"><div class="big">Wer · wie · mit wem · wo</div><p style="margin:6px 0 0">Planet (Kraft) · Aspekt (Art der Verbindung) · Punkt (was berührt wird) · Haus (Lebensbereich)</p></div>
+<p><b>Beispiel:</b> Saturn (Prüfung) im Quadrat (Reibung) zur Sonne (Kern), im 7. Haus (Partnerschaft) → <em>In der Beziehung wirst Du gefordert, Dich klar zu zeigen und Verantwortung zu übernehmen.</em></p>
+<div class="note">Gute Deutungen sind <b>Fragen ans Leben</b>, keine Urteile: „Wo will hier etwas wachsen?“</div>`,
+make:()=>[
+{q:'<b>Jupiter △ Venus</b>. Welche Deutung passt?',a:'Zeit von Wärme, Genuss und Zuneigung',w:['Eine harte Trennungsprüfung','Streit mit Kolleg*innen','Rückzug und Einsamkeit']},
+{q:'<b>Uranus □ Sonne</b>. Welche Deutung passt?',a:'Drang, sich neu zu erfinden und auszubrechen',w:['Ruhe und Gemütlichkeit','Mehr Geld ohne Mühe','Tiefe Müdigkeit']},
+{q:'<b>Pluto ☌ Mond im 4. Haus</b>. Was wird berührt?',a:'Gefühle, Familie und Herkunft verwandeln sich tief',w:['Der Beruf wird leichter','Ein Flirt im Urlaub','Die Gesundheit der Zähne']},
+{q:'<b>Saturn im 7. Haus</b>. Welche Deutung passt?',a:'Die Beziehung braucht klare, verbindliche Formen',w:['Viele neue Freundschaften','Glück beim Lotto','Kreative Blockade beim Malen']},
+{q:'<b>Neptun ⚹ Mond</b>. Was ist eine gute Nutzung?',a:'Musik, Zeichnen, Intuition, Mitgefühl',w:['Verträge ohne Prüfung unterschreiben','Harte Diäten','Alles kontrollieren']},
+{q:'<b>Saturn △ Sonne</b>. Welches Gefühl passt?',a:'Angekommen, gefestigt, Dinge setzen sich',w:['Chaos und Aufbruch','Verwirrung','Wut und Streit']}]},
+{g:'✦',t:'Euer Himmel',s:'Lest Eure eigenen Horoskope',lesson:`<p>Zum Abschluss Eure beiden Himmel:</p>
+<h3>Mika</h3><ul class="lesson"><li><b>Sonne</b> Jungfrau im <b>12. Haus</b>, <b>Aszendent</b> Waage</li><li><b>Mond</b> Wassermann im <b>4. Haus</b></li><li><b>Venus</b> Löwe im <b>11. Haus</b>, <b>Mars</b> Waage im <b>1. Haus</b></li></ul>
+<h3>G.</h3><ul class="lesson"><li><b>Sonne</b> Fische im <b>7. Haus</b>, <b>Aszendent</b> Löwe</li><li><b>Mond</b> Skorpion im <b>3. Haus</b></li><li><b>Venus</b> Fische, <b>Mars</b> Waage, <b>Saturn</b> Widder</li></ul>
+<h3>Zusammen</h3><ul class="lesson"><li>G.s Mondknoten auf Mikas Sonne</li><li>Mikas Venus auf G.s Aszendent</li><li>G.s Saturn auf Mikas Deszendent</li></ul>`,
+make:()=>[
+{q:'Was zeigt Mikas <b>Aszendent Waage</b>?',a:'Er tritt freundlich, ausgleichend und beziehungsorientiert auf',w:['Er tritt laut und kämpferisch auf','Er wirkt kühl und abweisend','Er zeigt sich nur ungern']},
+{q:'Mikas Sonne steht im <b>12. Haus</b>. Was heißt das?',a:'Ein stiller, nach innen gewandter Kern',w:['Er steht gern auf der Bühne','Geld ist Dein Lebensthema','Du bist ständig unterwegs']},
+{q:'Mikas <b>Mond im Wassermann im 4. Haus</b>. Was braucht sein Gefühl?',a:'Ein Zuhause mit Freiraum und Eigenständigkeit',w:['Ständige Nähe ohne Pause','Viel Lärm und Party','Strenge Regeln']},
+{q:'Mikas <b>Venus im Löwen im 11. Haus</b>. Wie liebt er?',a:'Warm, großzügig, mit Freude an Gemeinschaft',w:['Heimlich und zurückhaltend','Rein vernünftig','Nur aus Pflicht']},
+{q:'G.s Saturn steht auf Mikas <b>Deszendenten</b>. Was bedeutet das?',a:'Eine ernste, verbindliche Beziehung, in der man reift',w:['Eine flüchtige Begegnung','Streit ums Geld','Gar nichts Besonderes']},
+{q:'G. hat den <b>Aszendenten Löwe</b>. Wie tritt sie auf?',a:'Warm, strahlend, gern gesehen',w:['Scheu und unsichtbar','Kühl und sachlich','Hektisch und zerstreut']},
+{q:'G.s <b>Sonne in den Fischen im 7. Haus</b>. Was ist ihr Kern?',a:'Einfühlsam, hingebungsvoll, im Du lebendig',w:['Ehrgeizig und karrierefixiert','Streng und kontrollierend','Am liebsten allein']},
+{q:'G.s <b>Mond im Skorpion</b>. Was braucht ihr Gefühl?',a:'Tiefe, Ehrlichkeit und Intensität',w:['Oberflächlichen Small Talk','Viel Abstand','Strenge Routinen']},
+{q:'Mikas Venus liegt auf G.s <b>Aszendenten</b>. Was zeigt das?',a:'Mika findet schön, wie G. in die Welt tritt: starke Anziehung',w:['Ein Konflikt ums Geld','Ein gemeinsamer Beruf','Eine Geschwisterbeziehung']}]}
+];
+
+/* ---------- Bilder ---------- */
+function topArt(g,title){let st='';for(let k=0;k<40;k++){const x=(k*97)%400,y=(k*53)%170,r=k%5?1:1.8;st+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fbeee0" opacity="${.3+(k%4)/6}"/>`}
+return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
+<rect width="400" height="170" fill="#0c1233"/>${st}
+<circle cx="200" cy="230" r="150" fill="#f2a7a0" opacity=".25"/><circle cx="200" cy="230" r="115" fill="#f7c59f" opacity=".35"/><circle cx="200" cy="230" r="80" fill="#ffcc3d"/>
+<rect x="0" y="140" width="400" height="30" fill="#1f5c3a"/><path d="M0 140 Q100 118 200 138 T400 132 V170 H0Z" fill="#2f7d4f"/>
+<circle cx="200" cy="72" r="38" fill="#24348a" stroke="#ffcc3d" stroke-width="3"/>
+<text x="200" y="86" text-anchor="middle" font-size="40" fill="#ffcc3d" font-family="serif">${g}</text></svg>`}
+
+/* ---------- Ansichten ---------- */
+const main=document.getElementById('main'),top_=document.getElementById('top');
+const total=()=>LEVELS.reduce((s,_,k)=>s+(S.stars[k]||0),0);
+function unlocked(k){return k==0||(S.stars[k-1]||0)>=1}
+function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+
+function home(){top_.innerHTML=topArt('✦','Himmelsschule');
+ const max=LEVELS.length*3;
+ main.innerHTML=`<div class="in"><p class="eyebrow">Himmelsschule für Mika und G. · Lernpfad</p><h1>Deuten lernen</h1>
+ <p>Sieben Stufen, vom ersten Planeten bis zu Euren eigenen Himmeln. Jede*r lernt auf dem eigenen Handy, der Fortschritt bleibt auf dem Gerät. Jede Stufe: kurz lesen, dann ein kleines Quiz. Ab 1 Stern öffnet sich die nächste Stufe.</p>
+ <div class="bar"><i style="width:${total()/max*100}%"></i></div><p style="margin-top:-10px;color:var(--peach)">${total()} von ${max} Sternen</p>
+ <div class="levels">${LEVELS.map((L,k)=>`<button class="lv ${unlocked(k)?'':'locked'}" ${unlocked(k)?`onclick="lesson(${k})"`:'disabled'}>
+ <span class="g">${unlocked(k)?L.g:'🔒'}</span><span><span class="t">${k+1}. ${L.t}</span><small>${L.s}</small></span><span class="st">${stars(S.stars[k]||0)}</span></button>`).join('')}
+ <button class="lv" onclick="werk()"><span class="g">⚗</span><span><span class="t">Deutungs-Werkstatt</span><small>Freies Spiel: Baue eigene Himmelssätze</small></span><span class="st">${S.werk||0} ✎</span></button></div>
+ <div class="row"><a class="btn ghost" href="./" style="text-decoration:none">‹ Zur Reise</a><a class="btn" href="heute.html" style="text-decoration:none">Euer Himmel heute ›</a></div></div>`;
+ scrollTo(0,0)}
+
+function lesson(k){const L=LEVELS[k];top_.innerHTML=topArt(L.g,L.t);
+ main.innerHTML=`<div class="in"><p class="eyebrow">Stufe ${k+1} · ${L.s}</p><h2>${L.t}</h2>${L.lesson}
+ <div class="row"><button class="btn" onclick="quiz(${k})">Quiz starten ›</button><button class="btn ghost" onclick="home()">Übersicht</button></div></div>`;scrollTo(0,0)}
+
+let Q=[],qi=0,ok=0,cur=0;
+function quiz(k){cur=k;Q=shuffle(LEVELS[k].make()).slice(0,6);qi=0;ok=0;ask()}
+function ask(){const q=Q[qi],opts=shuffle([q.a,...q.w]);
+ main.innerHTML=`<div class="in"><p class="eyebrow">Stufe ${cur+1} · Frage ${qi+1} von ${Q.length}</p>
+ <div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><h3 style="margin-top:0;text-transform:none;letter-spacing:0;font-size:19px;color:var(--cream)">${q.q}</h3>
+ <div class="opts">${opts.map((o,j)=>`<button class="opt" data-o="${encodeURIComponent(o)}">${o}</button>`).join('')}</div><div id="after"></div></div>`;
+ main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b))}
+function answer(b){const q=Q[qi],right=decodeURIComponent(b.dataset.o)===q.a;if(right)ok++;
+ main.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(decodeURIComponent(x.dataset.o)===q.a)x.classList.add('ok')});if(!right)b.classList.add('no');
+ document.getElementById('after').innerHTML=`<div class="fb">${right?'✦ Richtig!':'Fast. Richtig ist: <b>'+q.a+'</b>'}</div>
+ <div class="row"><button class="btn" id="nx">${qi<Q.length-1?'Weiter ›':'Auswertung ›'}</button></div>`;
+ document.getElementById('nx').onclick=()=>{qi++;qi<Q.length?ask():result()}}
+function result(){const p=ok/Q.length,n=p>=.99?3:p>=.66?2:p>=.34?1:0;S.stars[cur]=Math.max(S.stars[cur]||0,n);save();
+ const msg=n==3?'Meisterhaft! Der Himmel ist Dir vertraut.':n==2?'Sehr gut! Noch einmal, und es sitzt.':n==1?'Geschafft, die nächste Stufe ist offen.':'Lies die Karte noch einmal, dann klappt es.';
+ main.innerHTML=`<div class="in"><p class="eyebrow">Stufe ${cur+1} · ${LEVELS[cur].t}</p><h2>Auswertung</h2>
+ <div class="score">${stars(n)}</div><p style="text-align:center">${ok} von ${Q.length} richtig. ${msg}</p>
+ <div class="row" style="justify-content:center"><button class="btn" onclick="quiz(${cur})">Nochmal</button>
+ ${cur<LEVELS.length-1&&unlocked(cur+1)?`<button class="btn" onclick="lesson(${cur+1})">Nächste Stufe ›</button>`:''}<button class="btn ghost" onclick="home()">Übersicht</button></div></div>`}
+
+/* ---------- Werkstatt ---------- */
+const W={p:null,a:null,t:null,h:null};
+const POINTS=[['☉','Sonne','Deinen Kern'],['☽','Mond','Dein Gefühl'],['♀','Venus','Deine Liebe'],['♂','Mars','Deinen Antrieb'],['AC','Aszendent','Dein Auftreten'],['MC','MC','Deinen Lebensweg']];
+const TPL={'☌':'verschmilzt mit','⚹':'öffnet eine Tür zu','□':'reibt sich an','△':'fließt leicht zu','☍':'spiegelt'};
+function randomCard(){W.p=pick([5,6,7,8,9],1)[0];W.a=pick(ASPECTS,1)[0][0];W.t=pick(POINTS,1)[0][1];W.h=1+(Math.random()*12|0);drawW()}
+function werk(){top_.innerHTML=topArt('⚗','Werkstatt');if(W.p==null){W.p=6;W.a='□';W.t='Sonne';W.h=7}drawW()}
+function drawW(){const P=PLANETS[W.p],A=ASPECTS.find(a=>a[0]==W.a),T=POINTS.find(t=>t[1]==W.t);
+ main.innerHTML=`<div class="in"><p class="eyebrow">Deutungs-Werkstatt</p><h2>Baue einen Himmelssatz</h2>
+ <h3>1 · Wer? Planet</h3><div class="chips">${PLANETS.slice(3).map((p,j)=>`<button class="chip ${W.p==j+3?'on':''}" onclick="W.p=${j+3};drawW()">${p[0]} ${p[1]}</button>`).join('')}</div>
+ <h3>2 · Wie? Aspekt</h3><div class="chips">${ASPECTS.map(a=>`<button class="chip ${W.a==a[0]?'on':''}" onclick="W.a='${a[0]}';drawW()">${a[0]} ${a[1]}</button>`).join('')}</div>
+ <h3>3 · Mit wem? Punkt</h3><div class="chips">${POINTS.map(t=>`<button class="chip ${W.t==t[1]?'on':''}" onclick="W.t='${t[1]}';drawW()">${t[0]} ${t[1]}</button>`).join('')}</div>
+ <h3>4 · Wo? Haus</h3><div class="chips">${HOUSES.map((h,k)=>`<button class="chip ${W.h==k+1?'on':''}" onclick="W.h=${k+1};drawW()">${k+1}</button>`).join('')}</div>
+ <div class="card"><div class="big">${P[0]} ${P[1]} ${A[0]} ${T[1]} · ${W.h}. Haus</div>
+ <p style="margin:8px 0 4px"><b>${P[1]}</b> (${P[2]}) ${TPL[A[0]]} <b>${T[2]}</b>, im Bereich <em>${HOUSES[W.h-1]}</em>.</p>
+ <p style="margin:0;color:var(--peach)">Aspekt-Qualität: ${A[3]}.</p></div>
+ <div class="note"><b>Deine Übung:</b> Sag den Satz in eigenen Worten. Frage Dich: Wo im Leben will hier etwas wachsen, und was wäre ein guter Umgang damit?</div>
+ <div class="row"><button class="btn" onclick="S.werk=(S.werk||0)+1;save();randomCard()">🎲 Zufallskarte</button><button class="btn ghost" onclick="home()">Übersicht</button></div></div>`}
+
+home();
+</script>
+</body>
+</html>

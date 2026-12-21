@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Himmel zum Anfassen · Himmelsschule</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Himmelsschule">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141d4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbeee0;--rose:#f2a7a0;--peach:#f7c59f;--sun:#ffcc3d;--ultra:#24348a;--night:#141d4a;--deep:#0c1233;--earth:#9cc59a;--terra:#e8826a;--water:#a9beeb;--air:#f5d877;--fire:#f0a58f;
+--head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--cream);font:16px/1.55 var(--body)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#app{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#frame{border-radius:6px;overflow:hidden;background:var(--night);box-shadow:0 0 0 2px #e8d5c0;min-height:calc(100vh - 20px)}
+.stage{background:var(--deep);position:relative}
+.stage svg{display:block;width:100%;height:auto;max-height:52vh;margin:0 auto;touch-action:none}
+main{padding:18px 18px 26px}.in{max-width:640px;margin:0 auto}
+.eyebrow{font:700 12px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin:0 0 6px}
+h1,h2{font-family:var(--head);font-weight:400;color:var(--sun);margin:0 0 10px;line-height:.95}
+h1{font-size:48px}h2{font-size:38px}
+h3{font:700 14px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--peach);margin:16px 0 6px}
+p{margin:0 0 10px}b{color:var(--sun)}em{color:var(--peach)}
+.then,.now{border-radius:10px;padding:10px 14px;margin:10px 0}
+.then{background:rgba(255,204,61,.12);border-left:4px solid var(--sun)}
+.now{background:rgba(156,197,154,.14);border-left:4px solid var(--earth)}
+.then b,.now b{display:block;font-family:var(--head);font-weight:400;font-size:22px;letter-spacing:.03em}
+.now b{color:var(--earth)}
+.ctrl{background:var(--ultra);border-radius:12px;padding:12px 14px;margin:10px 0}
+.ctrl label{display:block;font-weight:700;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--sun);height:30px}
+.read{font-family:var(--head);font-size:26px;color:var(--sun);line-height:1.1;margin-top:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{background:var(--deep);color:var(--cream);border:2px solid rgba(251,238,224,.35);border-radius:20px;padding:6px 12px}
+.seg button.on{background:var(--sun);color:var(--night);border-color:var(--sun);font-weight:700}
+.list{display:grid;gap:8px;margin:12px 0}
+.st{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;text-align:left;background:var(--ultra);border:2px solid transparent;border-radius:12px;padding:10px 12px;color:var(--cream)}
+.st:hover{border-color:var(--sun)}
+.st .g{font-size:26px;width:48px;height:48px;border-radius:50%;background:var(--deep);display:grid;place-items:center;color:var(--sun)}
+.st .t{font-family:var(--head);font-size:24px;line-height:1;color:var(--sun)}
+.st small{display:block;color:var(--peach)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.nav button,.nav a{background:var(--sun);color:var(--night);border:0;border-radius:30px;padding:7px 18px;font-family:var(--head);font-size:22px;text-decoration:none}
+.nav .ghost{background:none;color:var(--cream);border:2px solid var(--cream)}
+.task{background:rgba(251,238,224,.08);border-radius:10px;padding:10px 14px;margin:10px 0}
+.task.done{background:rgba(156,197,154,.2)}
+</style>
+</head>
+<body>
+<div id="app"><div id="frame"><div class="stage" id="stage"></div><main><div class="in" id="main"></div></main></div></div>
+<script>
+const C={sun:'#ffcc3d',cream:'#fbeee0',rose:'#f2a7a0',peach:'#f7c59f',ultra:'#24348a',night:'#141d4a',deep:'#0c1233',earth:'#9cc59a',terra:'#e8826a',water:'#a9beeb',air:'#f5d877',fire:'#f0a58f',green:'#2f7d4f'};
+const SIGNS=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
+const GL=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const EL=[C.fire,C.earth,C.air,C.water];
+const rad=d=>d*Math.PI/180;
+/* Winkel: 0° Widder links (Osten), gegen den Uhrzeigersinn wie im Horoskop */
+const P=(cx,cy,r,a)=>[cx-r*Math.cos(rad(a)),cy+r*Math.sin(rad(a))];
+function arc(cx,cy,r1,r2,a1,a2,fill,op=1){const[x1,y1]=P(cx,cy,r2,a1),[x2,y2]=P(cx,cy,r2,a2),[x3,y3]=P(cx,cy,r1,a2),[x4,y4]=P(cx,cy,r1,a1);const l=(a2-a1)>180?1:0;
+ return `<path d="M${x1} ${y1} A${r2} ${r2} 0 ${l} 0 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 ${l} 1 ${x4} ${y4}Z" fill="${fill}" opacity="${op}" stroke="${C.deep}" stroke-width="1.5"/>`}
+function stars(w,h,n=40){let s='';for(let k=0;k<n;k++)s+=`<circle cx="${(k*97)%w}" cy="${(k*53)%h}" r="${k%5?1:1.7}" fill="${C.cream}" opacity="${.25+(k%4)/6}"/>`;return s}
+function wheel(cx,cy,r1,r2,rot=0,labels=true){let o='';for(let k=0;k<12;k++){const a=k*30+rot;o+=arc(cx,cy,r1,r2,a,a+30,EL[k%4],.9);
+ if(labels){const[x,y]=P(cx,cy,(r1+r2)/2,a+15);o+=`<text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" fill="${C.night}" font-family="serif">${GL[k]}</text>`}}return o}
+const stage=document.getElementById('stage'),main=document.getElementById('main');
+const T=(x,y,s,t,c=C.cream,a='middle',f="'Bebas Neue',Impact")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="${c}" font-family="${f}">${t}</text>`;
+let raf=null;function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
+
+/* ================= Übersicht ================= */
+const ST=[
+['☉','Ein Grad pro Tag?','Wie die Babylonier den Kreis teilten',babylon],
+['✶','Zeichen oder Sternbild?','Der Himmel hat sich verschoben',precession],
+['⟲','Der Aszendent','Welches Zeichen steigt gerade auf?',ascendant],
+['⌂','Die Häuser','Wo steht die Sonne um welche Uhrzeit?',houses],
+['△','Aspekte','Zieh zwei Planeten und miss den Winkel',aspects],
+['℞','Rückläufig','Warum Planeten scheinbar umkehren',retro]];
+function home(){stop();
+ stage.innerHTML=`<svg viewBox="0 0 400 220">${stars(400,220)}${wheel(200,250,120,175,0,true)}<circle cx="200" cy="250" r="118" fill="${C.ultra}"/>
+ <path d="M0 190 Q100 170 200 188 T400 182 V220 H0Z" fill="${C.green}"/>${T(200,60,40,'HIMMEL ZUM ANFASSEN',C.sun)}${T(200,88,14,'SECHS SPIELSTATIONEN',C.peach,'middle','Karla,sans-serif')}</svg>`;
+ main.innerHTML=`<p class="eyebrow">Himmelsschule für Mika und G.</p><h1>Himmel zum Anfassen</h1>
+ <p>Hier spielt Ihr die Ideen selbst durch: erst so, wie man es damals dachte, dann <b>richtiggestellt</b>, so wie wir es heute wissen.</p>
+ <div class="list">${ST.map((s,k)=>`<button class="st" onclick="go(${k})"><span class="g">${s[0]}</span><span><span class="t">${k+1}. ${s[1]}</span><small>${s[2]}</small></span></button>`).join('')}</div>
+ <div class="nav"><a class="ghost" href="./">‹ Zur Reise</a><a href="lernen.html">Deuten lernen</a><a href="heute.html">Euer Himmel heute</a></div>`;scrollTo(0,0);location.hash=''}
+function go(k){stop();location.hash='s'+(k+1);ST[k][3]();scrollTo(0,0)}
+function navs(k){return `<div class="nav">${k>0?`<button class="ghost" onclick="go(${k-1})">‹ Zurück</button>`:''}<button class="ghost" onclick="home()">Übersicht</button>${k<ST.length-1?`<button onclick="go(${k+1})">Nächste Station ›</button>`:''}</div>`}
+
+/* ================= 1 Babylon ================= */
+function babylon(){let day=0,mode='beide';
+ main.innerHTML=`<p class="eyebrow">Station 1 · Babylon, um 500 v. Chr.</p><h2>Ein Grad pro Tag?</h2>
+ <div class="then"><b>So dachte man damals</b>Die Babylonier rechneten im <em>Sechziger-System</em> (davon kommen auch unsere 60 Minuten). Ihr Verwaltungsjahr hatte schematisch <b style="display:inline;font:inherit;color:var(--sun)">12 Monate zu je 30 Tagen = 360 Tage</b>. Wenn die Sonne in einem Jahr einmal um den Himmel läuft, wandert sie also <em>einen Schritt pro Tag</em>. So wurde der Kreis in 360 Schritte geteilt, unsere <b style="display:inline;font:inherit;color:var(--sun)">Grad</b>, und in 12 Zeichen zu je 30°, eins pro Monat.</div>
+ <div class="ctrl"><label for="d">Schieb die Tage durchs Jahr</label><input id="d" type="range" min="0" max="365" step="1" value="0">
+ <div class="seg" id="m"><button data-m="damals">Damals</button><button data-m="beide" class="on">Beide</button><button data-m="heute">Wirklich</button></div><div class="read" id="r"></div></div>
+ <div class="task" id="t1">🎯 <b style="display:inline;font:inherit">Aufgabe:</b> Schieb auf Tag 360. Wo steht die „babylonische“ Sonne, wo die wirkliche?</div>
+ <div class="now"><b>Richtigstellung</b>Das Sonnenjahr dauert in Wahrheit <em>365,24 Tage</em>. Die Sonne wandert also nur <em>0,986° pro Tag</em>, und nach 360 Tagen fehlen ihr noch gut 5°. Das wussten die Babylonier sehr genau: Ihr echter Kalender folgte dem Mond und bekam alle paar Jahre einen <em>Schaltmonat</em>. Die 360 blieben trotzdem, weil sie sich so schön teilen lassen: durch 2, 3, 4, 5, 6, 8, 9, 10, 12, 15 … Die Zeichen sind bis heute gleich groß, 30° jedes.</div>${navs(0)}`;
+ const d=document.getElementById('d');
+ function draw(){const bab=(day%360)*1,real=day*360/365.2422;const cx=200,cy=200;
+  let o=`<svg viewBox="0 0 400 400" role="img" aria-label="Tierkreis mit Sonne an Tag ${day}">${stars(400,400)}${wheel(cx,cy,120,170)}
+  <circle cx="${cx}" cy="${cy}" r="118" fill="${C.ultra}"/>`;
+  for(let k=0;k<360;k+=10){const[x1,y1]=P(cx,cy,170,k),[x2,y2]=P(cx,cy,k%30?176:184,k);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.cream}" stroke-width="${k%30?1:2}"/>`}
+  o+=`<circle cx="${cx}" cy="${cy}" r="26" fill="${C.green}"/>${T(cx,cy+6,16,'ERDE',C.cream)}`;
+  if(mode!='heute'){const[x,y]=P(cx,cy,95,bab);o+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${C.sun}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="14" fill="${C.sun}"/>${T(x,y+5,13,'B',C.night)}`}
+  if(mode!='damals'){const[x,y]=P(cx,cy,70,real);o+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${C.earth}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="12" fill="${C.earth}"/>${T(x,y+5,12,'W',C.night)}`}
+  o+=T(200,30,24,`TAG ${day}`,C.sun)+`</svg>`;stage.innerHTML=o;
+  const z=s=>SIGNS[Math.floor((s%360)/30)];
+  document.getElementById('r').innerHTML=mode=='damals'?`Damals: ${bab.toFixed(0)}° · im ${z(bab)}`:mode=='heute'?`Wirklich: ${real.toFixed(1)}° · im ${z(real)}`:`B ${bab.toFixed(0)}° · W ${real.toFixed(1)}° · Abstand ${Math.abs(((bab-real+540)%360)-180).toFixed(1)}°`;
+  if(day>=360)document.getElementById('t1').classList.add('done'),document.getElementById('t1').innerHTML='✦ Richtig beobachtet: Die babylonische Sonne ist schon wieder am Start, die wirkliche braucht noch gut 5 Tage. Darum Schaltmonate!'}
+ d.oninput=()=>{day=+d.value;draw()};
+ document.querySelectorAll('#m button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#m button').forEach(x=>x.classList.toggle('on',x==b));draw()});draw()}
+
+/* ================= 2 Präzession ================= */
+function precession(){let year=-500;
+ const CON=[['Widder',25],['Stier',36],['Zwillinge',28],['Krebs',20],['Löwe',36],['Jungfrau',44],['Waage',23],['Skorpion',7],['Schlangenträger',18],['Schütze',33],['Steinbock',28],['Wassermann',24],['Fische',38]];
+ main.innerHTML=`<p class="eyebrow">Station 2 · Hipparch, um 130 v. Chr.</p><h2>Zeichen oder Sternbild?</h2>
+ <div class="then"><b>So dachte man damals</b>Für die Babylonier waren die Zeichen an die <em>Sterne</em> gebunden: Das Zeichen Widder war dort, wo die Sterne des Widders stehen. Der Himmel galt als unveränderlich.</div>
+ <div class="ctrl"><label for="y">Schieb durch die Jahrhunderte</label><input id="y" type="range" min="-500" max="2600" step="10" value="-500"><div class="read" id="r"></div></div>
+ <div class="task" id="t2">🎯 <b style="display:inline;font:inherit">Aufgabe:</b> Schieb ins Jahr 2026. Wie weit sind Zeichen (innen) und Sternbilder (außen) auseinander?</div>
+ <div class="now"><b>Richtigstellung</b>Die Erdachse taumelt langsam wie ein Kreisel, einmal in rund <em>25.800 Jahren</em>. Dadurch rutscht der Frühlingspunkt, der Beginn des Widders, alle 72 Jahre um 1° rückwärts durch die Sterne. Das hat <em>Hipparch</em> entdeckt. Die westliche Astrologie hängt die Zeichen seit <em>Ptolemäus</em> an die Jahreszeiten, nicht an die Sterne: Widder beginnt immer zum Frühlingsanfang. Heute liegen Zeichen und Sternbilder gut <em>24°</em> auseinander. Außerdem sind die echten Sternbilder <em>ungleich groß</em>, und die Sonne läuft auch durch ein dreizehntes, den <em>Schlangenträger</em>.</div>${navs(1)}`;
+ const y=document.getElementById('y');
+ function draw(){const off=(year-285)/71.6;const cx=200,cy=200;
+  let o=`<svg viewBox="0 0 400 400" role="img" aria-label="Zeichen innen, Sternbilder außen, Verschiebung ${off.toFixed(0)} Grad">${stars(400,400)}`;
+  let a=-off;CON.forEach((c,k)=>{o+=arc(cx,cy,150,185,a,a+c[1],k%2?'#3a4aa0':'#2c3a8c',1);const[x,y]=P(cx,cy,167,a+c[1]/2);if(c[1]>15)o+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="${C.cream}" font-family="Karla,sans-serif">${c[0]=='Schlangenträger'?'Schl.':c[0].slice(0,4)}</text>`;a+=c[1]});
+  o+=wheel(cx,cy,95,145)+`<circle cx="${cx}" cy="${cy}" r="93" fill="${C.ultra}"/>`;
+  const[fx,fy]=P(cx,cy,190,0);o+=`<line x1="${cx}" y1="${cy}" x2="${fx-8}" y2="${fy}" stroke="${C.sun}" stroke-width="2"/>${T(cx-60,cy-16,15,'FRÜHLINGSPUNKT',C.sun)}`;
+  const[sx,sy]=P(cx,cy,190,-off);o+=`<line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="${C.rose}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  o+=T(cx,cy+40,14,'STERN-WIDDER',C.rose)+T(200,30,26,year<0?`${-year} V. CHR.`:`${year} N. CHR.`,C.sun)+`</svg>`;stage.innerHTML=o;
+  document.getElementById('r').textContent=`Verschiebung: ${off.toFixed(1)}°${Math.abs(off)<2?' – fast deckungsgleich':''}`;
+  if(year>=2000&&year<=2050){const t=document.getElementById('t2');t.classList.add('done');t.innerHTML='✦ Genau: rund 24°. Wer laut Zeichen Jungfrau ist, hat die Sonne heute meist vor den Sternen des Löwen oder am Anfang der Jungfrau stehen.'}}
+ y.oninput=()=>{year=+y.value;draw()};draw()}
+
+/* ================= 3 Aszendent ================= */
+function ascendant(){let h=6;
+ main.innerHTML=`<p class="eyebrow">Station 3 · Alexandria, um 100 v. Chr.</p><h2>Der Aszendent</h2>
+ <div class="then"><b>Die Idee</b>Die Erde dreht sich einmal am Tag. Darum zieht der ganze Tierkreis wie ein Rad über den Himmel. Am <em>Osthorizont</em> (links) steigt immer gerade ein Zeichen auf: der <b style="display:inline;font:inherit;color:var(--sun)">Aszendent</b>. In etwa zwei Stunden ist das nächste dran.</div>
+ <div class="ctrl"><label for="h">Uhrzeit an einem Herbstanfang</label><input id="h" type="range" min="0" max="24" step="0.25" value="6"><div class="read" id="r"></div></div>
+ <div class="task" id="t3">🎯 <b style="display:inline;font:inherit">Aufgabe:</b> Finde die Uhrzeit, zu der die Sonne genau am Osthorizont steht. Welches Zeichen steigt dann auf?</div>
+ <div class="now"><b>Richtigstellung</b>Das Modell hier ist vereinfacht: Jedes Zeichen braucht genau zwei Stunden. In Wirklichkeit steigen die Zeichen in unseren Breiten <em>unterschiedlich schnell</em> auf, weil die Ekliptik schräg zum Äquator liegt: Waage oder Skorpion brauchen in Berlin fast drei Stunden, Fische oder Widder unter einer Stunde. Darum ist die genaue Geburtsminute so wichtig.</div>${navs(2)}`;
+ const s=document.getElementById('h');
+ function draw(){const sun=180;/* Herbstanfang: Sonne 0° Waage */const asc=(sun+(h-6)*15+360)%360;const rot=-asc;const cx=200,cy=210;
+  const sky=h>6&&h<18?'#2b3f9a':C.deep;
+  let o=`<svg viewBox="0 0 400 400" role="img" aria-label="Aszendent ${SIGNS[Math.floor(asc/30)]}"><rect width="400" height="400" fill="${sky}"/>${stars(400,210,30)}`;
+  o+=`<g>${wheel(cx,cy,110,160,rot)}</g><circle cx="${cx}" cy="${cy}" r="108" fill="${C.ultra}" opacity=".9"/>`;
+  const[sx,sy]=P(cx,cy,135,sun+rot);o+=`<circle cx="${sx}" cy="${sy}" r="16" fill="${C.sun}" stroke="${C.night}" stroke-width="3"/>`;
+  o+=`<rect x="0" y="${cy}" width="400" height="${400-cy}" fill="${C.green}" opacity=".93"/><line x1="10" y1="${cy}" x2="390" y2="${cy}" stroke="${C.cream}" stroke-width="2"/>`;
+  o+=T(30,cy-10,16,'OST ↑',C.sun,'start')+T(370,cy-10,16,'↓ WEST',C.peach,'end')+T(200,cy+150,14,'HORIZONT · BLICK NACH SÜDEN',C.cream);
+  o+=`<path d="M16 ${cy} l14 -10 v20z" fill="${C.sun}"/>`+T(200,32,26,`${String(Math.floor(h)%24).padStart(2,'0')}:${String(Math.round((h%1)*60)).padStart(2,'0')} UHR`,C.sun)+`</svg>`;stage.innerHTML=o;
+  document.getElementById('r').textContent=`Aszendent: ${GL[Math.floor(asc/30)]} ${SIGNS[Math.floor(asc/30)]}`;
+  if(Math.abs(h-6)<0.3){const t=document.getElementById('t3');t.classList.add('done');t.innerHTML='✦ Um 6 Uhr geht die Sonne auf, und ihr eigenes Zeichen steigt auf. Wer bei Sonnenaufgang geboren ist, hat Sonnenzeichen und Aszendent oft gleich oder benachbart.'}}
+ s.oninput=()=>{h=+s.value;draw()};draw()}
+
+/* ================= 4 Häuser ================= */
+function houses(){let h=8;
+ const HN=['Ich','Besitz','Gespräch','Zuhause','Liebe, Spiel','Alltag','Partnerschaft','Intimität','Weite','Beruf','Freunde','Rückzug'];
+ main.innerHTML=`<p class="eyebrow">Station 4 · Die zwölf Bühnen</p><h2>Die Häuser</h2>
+ <div class="then"><b>Die Idee</b>Die Häuser stehen <em>fest</em> zum Horizont: Das 1. Haus beginnt am Aszendenten im Osten und liegt gleich darunter. Gezählt wird gegen den Uhrzeigersinn, unter dem Horizont entlang. Ganz oben ist das 10. Haus, am Westhorizont beginnt das 7. Haus. Der Himmel dreht sich durch diese Häuser hindurch.</div>
+ <div class="ctrl"><label for="h">Uhrzeit</label><input id="h" type="range" min="0" max="24" step="0.25" value="8"><div class="read" id="r"></div></div>
+ <div class="task" id="t4">🎯 <b style="display:inline;font:inherit">Aufgabe:</b> In welchem Haus steht die Sonne kurz nach Sonnenaufgang? Und mittags?</div>
+ <div class="now"><b>Richtigstellung</b>Hier sind alle Häuser gleich groß, also <em>äquale Häuser</em>. Die meisten Astrolog*innen nutzen <em>Placidus</em>: Dort werden die Häuser nach der Zeit eingeteilt und sind darum unterschiedlich groß. Das Prinzip bleibt gleich. Es überrascht oft: Kurz nach Sonnenaufgang steht die Sonne im <em>12.</em> Haus, denn sie ist gerade über den Horizont gestiegen, und das 12. Haus liegt direkt über dem Aszendenten.</div>${navs(3)}`;
+ const s=document.getElementById('h');
+ function draw(){const rel=((-(h-6)*15)%360+360)%360;/* 0 = Osthorizont, wächst unter dem Horizont entlang */
+  const hs=Math.floor(rel/30)+1;const cx=200,cy=200;
+  let o=`<svg viewBox="0 0 400 400" role="img" aria-label="Sonne im ${hs}. Haus">${stars(400,400)}`;
+  for(let k=0;k<12;k++){const a=k*30;o+=arc(cx,cy,60,170,a,a+30,k==hs-1?C.sun:(k<6?'#1d2a6e':'#2c3a8c'),k==hs-1?.85:1);
+   const[x,y]=P(cx,cy,140,a+15);o+=T(x,y+8,22,k+1,k==hs-1?C.night:C.sun);const[x2,y2]=P(cx,cy,98,a+15);o+=`<text x="${x2}" y="${y2+4}" text-anchor="middle" font-size="10" fill="${k==hs-1?C.night:C.peach}" font-family="Karla,sans-serif">${HN[k]}</text>`}
+  o+=`<line x1="20" y1="${cy}" x2="380" y2="${cy}" stroke="${C.cream}" stroke-width="2.5"/>`+T(22,cy-8,15,'AC · OST',C.sun,'start')+T(378,cy-8,15,'DC · WEST',C.peach,'end')+T(cx,22,15,'MC · OBEN · BLICK NACH SÜDEN',C.peach);
+  const[sx,sy]=P(cx,cy,188,rel);o+=`<circle cx="${sx}" cy="${sy}" r="13" fill="${C.sun}" stroke="${C.night}" stroke-width="3"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="56" fill="${C.ultra}"/>`+T(cx,cy+10,30,`${String(Math.floor(h)%24).padStart(2,'0')}:${String(Math.round((h%1)*60)).padStart(2,'0')}`,C.sun)+`</svg>`;stage.innerHTML=o;
+  document.getElementById('r').textContent=`Sonne im ${hs}. Haus · ${HN[hs-1]}`;
+  if(hs==12){const t=document.getElementById('t4');t.classList.add('done');t.innerHTML='✦ Genau: kurz nach Sonnenaufgang im 12. Haus, mittags im 10., abends beim Untergang am Eingang des 7. Hauses.'}}
+ s.oninput=()=>{h=+s.value;draw()};draw()}
+
+/* ================= 5 Aspekte ================= */
+function aspects(){let a1=20,a2=110,drag=null;const AS=[[0,'Konjunktion','verschmelzen',C.sun],[60,'Sextil','Chance',C.earth],[90,'Quadrat','Reibung',C.terra],[120,'Trigon','Fluss',C.earth],[150,'Quincunx','nachjustieren',C.rose],[180,'Opposition','Spiegel',C.terra]];
+ const found=new Set();
+ main.innerHTML=`<p class="eyebrow">Station 5 · Ptolemäus, 2. Jh. n. Chr.</p><h2>Aspekte</h2>
+ <div class="then"><b>Die Idee</b>Planeten „sprechen“ miteinander über ihren <em>Winkel</em>. Die alten Aspekte kommen aus der Geometrie: Teilt man den Kreis durch 2, 3, 4 oder 6, entstehen Opposition, Trigon, Quadrat und Sextil. Ziehe die beiden Planeten auf dem Ring.</div>
+ <div class="ctrl"><div class="read" id="r"></div><small id="f"></small></div>
+ <div class="task" id="t5">🎯 <b style="display:inline;font:inherit">Aufgabe:</b> Finde alle sechs Aspekte. Gefunden: <span id="c">0</span>/6</div>
+ <div class="now"><b>Richtigstellung</b>Ein Aspekt muss nicht exakt sein, er hat einen Spielraum, den <em>Orbis</em>, meist bis zu 6–8°. Je enger, desto stärker. Der Quincunx (150°) kam erst später dazu. Und: Die Planeten selbst „wissen“ nichts voneinander. Aspekte sind eine Bildsprache, keine Kraft im physikalischen Sinn.</div>${navs(4)}`;
+ const cx=200,cy=200,R=150;
+ function draw(){let o=`<svg id="sv" viewBox="0 0 400 400" role="img" aria-label="Zwei Planeten auf dem Tierkreis">${stars(400,400)}${wheel(cx,cy,165,195,0,false)}<circle cx="${cx}" cy="${cy}" r="163" fill="${C.ultra}"/>`;
+  const d=Math.abs(((a2-a1+540)%360)-180);const hit=AS.find(x=>Math.abs(d-x[0])<=6);
+  const[x1,y1]=P(cx,cy,R,a1),[x2,y2]=P(cx,cy,R,a2);
+  o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${hit?hit[3]:C.cream}" stroke-width="${hit?4:1.5}" ${hit?'':'stroke-dasharray="5 5"'}/>`;
+  o+=`<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${C.cream}" opacity=".3"/><line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${C.cream}" opacity=".3"/>`;
+  o+=`<g data-p="1" style="cursor:grab"><circle cx="${x1}" cy="${y1}" r="22" fill="${C.rose}"/>${T(x1,y1+9,26,'♀',C.night,'middle','serif')}</g><g data-p="2" style="cursor:grab"><circle cx="${x2}" cy="${y2}" r="22" fill="${C.terra}"/>${T(x2,y2+9,26,'♂',C.night,'middle','serif')}</g>`;
+  o+=T(cx,cy-4,44,`${d.toFixed(0)}°`,C.sun)+T(cx,cy+24,16,hit?hit[1].toUpperCase():'KEIN ASPEKT',hit?C.sun:C.peach)+`</svg>`;stage.innerHTML=o;
+  document.getElementById('r').textContent=hit?`${hit[1]} (${hit[0]}°): ${hit[2]}`:`${d.toFixed(0)}° – kein klassischer Aspekt`;
+  document.getElementById('f').textContent=hit?`Orbis ${Math.abs(d-hit[0]).toFixed(1)}°`:'Tipp: Ziehe einen Planeten weiter.';
+  if(hit){found.add(hit[1]);document.getElementById('c').textContent=found.size;if(found.size==6){const t=document.getElementById('t5');t.classList.add('done');t.innerHTML='✦ Alle sechs gefunden! Du kannst jetzt jedes Horoskop nach Aspekten absuchen.'}}
+  bind()}
+ function ang(ev){const sv=document.getElementById('sv'),r=sv.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width*400-cx,y=(ev.clientY-r.top)/r.height*400-cy;return (Math.atan2(y,-x)*180/Math.PI+360)%360}
+ function bind(){const sv=document.getElementById('sv');sv.querySelectorAll('[data-p]').forEach(g=>g.addEventListener('pointerdown',e=>{drag=+g.dataset.p;e.preventDefault()}));}
+ stage.onpointermove=e=>{if(!drag)return;const a=ang(e);if(drag==1)a1=a;else a2=a;draw()};
+ stage.onpointerup=stage.onpointerleave=()=>drag=null;
+ stage.onpointerdown=e=>{if(drag)return;if(!e.target.closest('[data-p]')){const a=ang(e);const d1=Math.abs(((a-a1+540)%360)-180),d2=Math.abs(((a-a2+540)%360)-180);drag=d1<d2?1:2;if(drag==1)a1=a;else a2=a;draw()}};
+ draw()}
+
+/* ================= 6 Rückläufig ================= */
+function retro(){let t=0,play=true,trail=[];
+ main.innerHTML=`<p class="eyebrow">Station 6 · Vom Erdmittelpunkt zur Sonne</p><h2>Rückläufig</h2>
+ <div class="then"><b>So dachte man damals</b>Die Erde stand im Mittelpunkt. Damit Mars ab und zu rückwärts laufen konnte, erfand man <em>Epizyklen</em>: kleine Kreise auf großen Kreisen. Astrologisch gilt ein rückläufiger Planet bis heute als „nach innen gewandt“: Themen kommen zurück und wollen überdacht werden.</div>
+ <div class="ctrl"><div class="seg"><button id="pp" class="on">⏸ Pause</button><button id="rs">↺ Neu</button></div><div class="read" id="r"></div></div>
+ <div class="task" id="t6">🎯 <b style="display:inline;font:inherit">Aufgabe:</b> Beobachte, wann die Erde (grün) den Mars (rot) überholt. Was macht Mars dann oben am Sternenband?</div>
+ <div class="now"><b>Richtigstellung</b>Seit <em>Kopernikus</em> (1543) wissen wir: Alle Planeten kreisen um die Sonne, und keiner läuft je wirklich rückwärts. Die Erde ist innen schneller. Wenn sie den Mars überholt, sieht es von hier so aus, als bleibe er stehen und laufe zurück, wie ein langsameres Auto, das man auf der Autobahn überholt. Darum treffen langsame Planeten einen Punkt oft <em>dreimal</em>.</div>${navs(5)}`;
+ document.getElementById('pp').onclick=e=>{play=!play;e.target.textContent=play?'⏸ Pause':'▶ Weiter';if(play)loop()};
+ document.getElementById('rs').onclick=()=>{t=0;trail=[];if(!play){play=true;document.getElementById('pp').textContent='⏸ Pause'};loop()};
+ function frame(){const cx=200,cy=250,re=60,rm=110;const ae=t*2*Math.PI,am=t*2*Math.PI/1.88;
+  const ex=cx+re*Math.cos(ae),ey=cy-re*Math.sin(ae),mx=cx+rm*Math.cos(am),my=cy-rm*Math.sin(am);
+  const look=Math.atan2(-(my-ey),mx-ex);let deg=(look*180/Math.PI+360)%360;
+  trail.push(deg);if(trail.length>420)trail.shift();
+  const back=trail.length>2&&((((trail[trail.length-1]-trail[trail.length-3])+540)%360)-180)<0;
+  let o=`<svg viewBox="0 0 400 400" role="img" aria-label="Erde überholt Mars">${stars(400,400,30)}<rect x="0" y="0" width="400" height="80" fill="#1d2a6e"/>${T(200,20,13,'STERNENBAND: SO SIEHT MAN MARS VON DER ERDE AUS','#f7c59f','middle','Karla,sans-serif')}`;
+  /* Band: Winkel auf x abbilden, relativ zum aktuellen Wert */
+  const base=trail[trail.length-1];trail.forEach((v,k)=>{const dx=(((v-base+540)%360)-180)*4;const x=200+dx;if(x>0&&x<400)o+=`<circle cx="${x}" cy="${36+k*0}" r="${k==trail.length-1?7:2}" fill="${C.terra}" opacity="${.2+.8*k/trail.length}"/>`});
+  o+=T(200,66,18,back?'◀ RÜCKLÄUFIG':'DIREKT ▶',back?C.sun:C.cream);
+  o+=`<circle cx="${cx}" cy="${cy}" r="${re}" fill="none" stroke="${C.earth}" opacity=".4"/><circle cx="${cx}" cy="${cy}" r="${rm}" fill="none" stroke="${C.terra}" opacity=".4"/>
+  <circle cx="${cx}" cy="${cy}" r="20" fill="${C.sun}"/>`;
+  const fx=ex+(mx-ex)*3,fy=ey+(my-ey)*3;o+=`<line x1="${ex}" y1="${ey}" x2="${fx}" y2="${fy}" stroke="${C.cream}" stroke-dasharray="4 4" opacity=".6"/>`;
+  o+=`<circle cx="${ex}" cy="${ey}" r="10" fill="${C.green}" stroke="${C.cream}" stroke-width="2"/><circle cx="${mx}" cy="${my}" r="9" fill="${C.terra}"/>`;
+  o+=`</svg>`;stage.innerHTML=o;document.getElementById('r').textContent=back?'Mars scheint rückwärts zu laufen':'Mars läuft vorwärts';
+  if(back){const k=document.getElementById('t6');if(!k.classList.contains('done')){k.classList.add('done');k.innerHTML='✦ Genau: Während die Erde überholt, scheint Mars stehen zu bleiben und rückwärts zu laufen. Danach geht es wieder vorwärts.'}}}
+ function loop(){stop();const step=()=>{if(!play)return;t+=0.004;frame();raf=requestAnimationFrame(step)};step()}
+ frame();loop()}
+
+const m=location.hash.match(/^#s(\d)/);m?go(+m[1]-1):home();
+</script>
+</body>
+</html>
