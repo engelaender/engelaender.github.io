@@ -205,7 +205,7 @@ ours(){let o=`<rect width="640" height="360" fill="${C.deep}"/>`+stars(640,360,4
   w+=`<path d="${wedge(cx,cy,46,140,a1,a1+30)}" fill="${on?C.sun:(k%2?C.ultra:C.cloud)}" stroke="${C.deep}" stroke-width="2"/>`;
   const[x,y]=P(cx,cy,94,a1+15);w+=T(x,y+1,24,k+1,on?C.night:C.cream)}
   return w+T(cx,cy-160,26,title,C.peach)};
- o+=wheel(165,200,[7,11],'MIKA · AC BEI SONNENAUFGANG')+wheel(475,200,[1,8,9],'G. · AC LÖWE');
+ o+=wheel(165,200,[7,11],'MIKA · AC WAAGE')+wheel(475,200,[1,8,9],'G. · AC LÖWE');
  o+=T(320,346,16,'gelb: hier arbeiten Saturn, Neptun und Jupiter in der ersten Hälfte 2027',C.cream,'t');
  return svg('0 0 640 360',o,'Zwei Häuserräder: bei Mika sind Haus 8 und 12 gelb markiert, bei G. Haus 2 und 6')},
 
@@ -327,7 +327,7 @@ const SCREENS=[
 <p>Der Aszendent (AC) ist das Zeichen, das im Moment der Geburt am <b>östlichen Horizont</b> aufging.</p>
 <p>Weil die Erde sich dreht, steigt etwa alle zwei Stunden ein neues Zeichen auf. Deshalb braucht man für ihn die <b>Geburtszeit</b> und den <b>Geburtsort</b>.</p>
 <p>Er beschreibt, wie man auf die Welt zugeht – und er legt fest, wo das <b>1. Haus</b> beginnt. Im Horoskop liegt er links, denn so sieht man den Himmel mit Blick nach Süden: Osten links.</p>
-<div class="note"><b>Du:</b> geboren gegen 7 Uhr, plus minus eine halbe Stunde – also ungefähr bei Sonnenaufgang. Dein Aszendent liegt damit zwischen 23° Jungfrau und 3° Waage, und Deine Sonne steht in jedem Fall direkt daneben. Die Häuser-Aussagen in dieser App gelten für das ganze Zeitfenster.<br><b>G.:</b> Aszendent Löwe – sie tritt warm, strahlend und gesehen werden wollend auf, mit einer Fische-Seele darunter.</div>`},
+<div class="note"><b>Du:</b> geboren um 7:55 Uhr, eine knappe Stunde nach Sonnenaufgang. Dein Aszendent ist <b>Waage</b> (7,5°): Du gehst freundlich, ausgleichend und beziehungsorientiert auf die Welt zu. Deine Jungfrau-Sonne steht kurz über dem Horizont im 12. Haus – ein stiller, nach innen gewandter Kern hinter einem offenen Auftreten.<br><b>G.:</b> Aszendent Löwe – sie tritt warm, strahlend und gesehen werden wollend auf, mit einer Fische-Seele darunter.</div>`},
 
 {art:'houses',html:`<p class="eyebrow">Wo im Leben?</p><h2>Die zwölf Häuser</h2>
 <p>Die Häuser teilen das Horoskop in zwölf Lebensbereiche. Sie beginnen am Aszendenten und laufen gegen den Uhrzeigersinn. Die Zeichen sagen, <em>wie</em> etwas ist – die Häuser, <em>wo</em> es sich zeigt.</p>
@@ -340,14 +340,14 @@ const SCREENS=[
 <p><small>Es gibt mehrere Häusersysteme. Für Euch nutzen wir Placidus, das in Deutschland übliche.</small></p><div class="note">Gegenüberliegende Häuser bilden Achsen: 1–7 Ich und Du · 2–8 Meins und Unseres · 4–10 Zuhause und Welt · 6–12 Alltag und Rückzug.</div>`},
 
 {art:'ours',html:`<p class="eyebrow">Angewendet</p><h2>Eure Häuser gerade</h2>
-<p>Gerechnet mit dem in Deutschland üblichen Häusersystem (Placidus): bei Dir ab dem Aszendenten (späte Jungfrau oder ganz frühe Waage), bei G. ab dem Aszendenten Löwe.</p>
+<p>Gerechnet mit dem in Deutschland üblichen Häusersystem (Placidus): bei Dir ab dem Aszendenten Waage, bei G. ab dem Aszendenten Löwe.</p>
 <table><tr><th>Planet jetzt</th><th>Mika</th><th>G.</th></tr>
-<tr><td><b>Saturn</b><br>im Widder</td><td>7. Haus, ab Mai 2027 8. Haus<br><small>Partnerschaft, dann Intimität</small></td><td>9. Haus<br><small>Sinn, Lernen, Weite</small></td></tr>
-<tr><td><b>Neptun</b><br>im Widder</td><td>7. Haus<br><small>Partnerschaft</small></td><td>8. Haus<br><small>Intimität, Verschmelzung</small></td></tr>
+<tr><td><b>Saturn</b><br>im Widder</td><td>7. Haus (seit April 2026, bis April 2028)<br><small>Partnerschaft</small></td><td>9. Haus<br><small>Sinn, Lernen, Weite</small></td></tr>
+<tr><td><b>Neptun</b><br>im Widder</td><td>6. Haus<br><small>Alltag, Arbeit, Gesundheit</small></td><td>8. Haus<br><small>Intimität, Verschmelzung</small></td></tr>
 <tr><td><b>Jupiter</b> im Löwen<br><small>bis Juli 2027</small></td><td>11. Haus<br><small>Freunde, Gemeinschaft</small></td><td>über ihren Aszendenten<br><small>Ich, Ausstrahlung</small></td></tr>
-<tr><td><b>Jupiter</b> in der Jungfrau<br><small>ab Ende Juli 2027</small></td><td>12. Haus, dann über AC und Sonne<br><small>Rückzug, dann Aufbruch</small></td><td>1. und 2. Haus<br><small>Ich, Selbstwert</small></td></tr>
-<tr><td><b>Uranus</b><br>in den Zwillingen</td><td>9. Haus<br><small>Weltbild, Weite</small></td><td>10. Haus<br><small>Beruf, Lebensweg</small></td></tr>
-<tr><td><b>Pluto</b><br>im Wassermann</td><td>5. Haus<br><small>Liebe, Kreativität, Kinder</small></td><td>6. Haus, auf ihrem Geburts-Uranus<br><small>Alltag, Arbeit</small></td></tr></table>`},
+<tr><td><b>Jupiter</b> in der Jungfrau<br><small>ab Ende Juli 2027</small></td><td>11., ab Oktober 12. Haus, über Deine Sonne<br><small>Gemeinschaft, dann Innenschau</small></td><td>1. und 2. Haus<br><small>Ich, Selbstwert</small></td></tr>
+<tr><td><b>Uranus</b><br>in den Zwillingen</td><td>8. Haus bis April 2027, dann 9.<br><small>Intimität, dann Weltbild</small></td><td>10. Haus<br><small>Beruf, Lebensweg</small></td></tr>
+<tr><td><b>Pluto</b><br>im Wassermann</td><td>4. Haus<br><small>Zuhause, Familie, Wurzeln</small></td><td>6. Haus, auf ihrem Geburts-Uranus<br><small>Alltag, Arbeit</small></td></tr></table>`},
 
 {art:'aspects',html:`<p class="eyebrow">Wie Planeten miteinander sprechen</p><h2>Die Aspekte</h2>
 <p>Aspekte sind Winkel zwischen zwei Planeten, gemessen auf dem Kreis. Die Idee kommt aus der Geometrie: Ptolemäus leitete sie aus der Teilung des Kreises ab.</p>
@@ -374,7 +374,7 @@ const SCREENS=[
 {art:'storm',html:`<p class="eyebrow">Rückblick 2023 bis Anfang 2026</p><h2>Im Kern getroffen</h2>
 <p>Stell Dir ein Horoskop als Haus vor. Ein harter Aspekt zur <b>Sonne</b> ist Wetter, das aufs <b>Fundament</b> trifft. Ein Planet in einem <b>Haus</b> ist Arbeit in einem einzelnen Zimmer.</p>
 <h3>Bei Dir</h3><ul><li><b>Neptun gegenüber Deiner Sonne</b> – genau im April und September 2023 und Februar 2024: Orientierung verlieren, Sehnsucht, Erschöpfung.</li><li><b>Saturn gegenüber Deiner Sonne</b> – genau im April und Oktober 2025 und Januar 2026: Prüfung, Druck, Verantwortung.</li><li><b>Pluto auf Deinem Geburts-Saturn</b> (2024): ein tiefer Umbau von Pflicht und Verantwortung.</li></ul>
-<p>Weil Neptun lange im Orbis blieb, wirkten 2025 beide zugleich. Erlebt hast Du das über die Partnerschaft.</p>
+<p>Weil Neptun lange im Orbis blieb, wirkten 2025 beide zugleich. Eine Opposition wird immer über das Gegenüber erlebt, also über die Partnerschaft – und sie kam aus Deinem 6. Haus: Arbeit, Alltag, Kraft.</p>
 <h3>Bei G.</h3><ul><li><b>Saturn auf ihrer Sonne</b> – genau im Februar 2024: eine Reifeprüfung im Kern.</li><li><b>Saturn-Rückkehr</b> – genau im April 2026: Saturn kehrt nach etwa 29 Jahren an seinen Geburtsplatz zurück. Das klassische Erwachsenwerden: Was will ich wirklich mit meinem Leben?</li></ul>
 <div class="note">Ihr habt Euch mitten in dieser Zeit kennengelernt. Eure Beziehung ist unter Sturm gewachsen.</div>`},
 
@@ -382,12 +382,12 @@ const SCREENS=[
 <p><b>Bei Dir</b> bildet keiner der schweren Planeten einen engen Aspekt zur Sonne. Das <b>Fundament ist frei</b>, gearbeitet wird in Zimmern.</p>
 <p><b>Bei G.</b> ist 2027 bewegter: Jupiter läuft über ihren Aszendenten, und ab März steht Pluto auf ihrem Geburts-Uranus.</p>
 <table><tr><th></th><th>2023 – Anf. 2026</th><th>1. Hälfte 2027</th></tr>
-<tr><td><b>Mika</b></td><td>Neptun, dann Saturn gegenüber der Sonne<br><span class="chip c-hard">Kern</span></td><td>Saturn + Neptun im 7. Haus, Jupiter im 11.<br><span class="chip c-calm">Zimmer</span></td></tr>
+<tr><td><b>Mika</b></td><td>Neptun, dann Saturn gegenüber der Sonne<br><span class="chip c-hard">Kern</span></td><td>Saturn im 7. Haus, Uranus im 8., Jupiter im 11.<br><span class="chip c-calm">Zimmer</span></td></tr>
 <tr><td><b>G.</b></td><td>Saturn auf der Sonne, Saturn-Rückkehr<br><span class="chip c-hard">Kern</span></td><td>Jupiter über den AC, Pluto auf Uranus<br><span class="chip c-easy">Aufbruch</span></td></tr></table>
-<h3>Dein Zimmer 7 – Partnerschaft</h3><p>Saturn fragt nach Verbindlichkeit und klaren Formen. Neptun macht sehnsüchtig und idealisierend, manchmal unscharf. Gut tun: ein Rahmen, Ehrlichkeit, Langsamkeit. Ab Mai zieht Saturn weiter ins 8. Haus – dann geht es um Nähe, Sexualität und Geteiltes.</p>
+<h3>Dein Zimmer 7 – Partnerschaft</h3><p>Saturn ist im April 2026 über Deinen Deszendenten gegangen und bleibt bis April 2028 im Haus der Partnerschaft. Er fragt nach Verbindlichkeit, klaren Formen und ehrlichen Absprachen. Gut tun: ein Rahmen, Ehrlichkeit, Langsamkeit.</p><h3>Dein Zimmer 8 – Intimität</h3><p>Bis April 2027 wirbelt Uranus durch Dein Haus der Nähe und Sexualität: Überraschungen, Neugier, Unruhe. Danach zieht er weiter.</p>
 <h3>Dein Zimmer 11 – Gemeinschaft</h3><p>Jupiter stärkt Freundschaften, Gruppen und Netzwerke. Das passt zu Eurem Jahresmotto „Gemeinschaft“.</p>
 <h3>Bei G.</h3><p><b>Jupiter über ihrem Aszendenten</b> (Februar und Juni 2027): Sie blüht auf, strahlt, will mehr vom Leben. <b>Pluto auf ihrem Uranus</b> (März 2027 bis November 2028): Ein tiefer Drang nach Freiheit und Eigenständigkeit wird wach, vor allem im Alltag und in der Arbeit.</p>
-<h3>Ein Impuls im Februar</h3><p>Die Sonnenfinsternis am 6. Februar 2027 im Wassermann fällt in Dein 5. Haus (Liebe, Kreativität, Kinder) und in G.s 6. Haus (Alltag, Arbeit).</p>
+<h3>Ein Impuls im Februar</h3><p>Die Sonnenfinsternis am 6. Februar 2027 im Wassermann fällt in Dein 5. Haus (Liebe, Kreativität, Kinder) und in G.s 6. Haus (Alltag, Arbeit). Die totale Finsternis am 2. August trifft Dein 10. Haus (Beruf, Rolle).</p>
 <div class="note">Kurz gesagt: Dein Fundament ist frei, Du arbeitest an Partnerschaft und Gemeinschaft. G. ist im Aufbruch. Für Euch als Paar heißt das: Sie wird mehr Raum wollen, während Du nach Form suchst.</div>`},
 
 {art:'uranus',html:`<p class="eyebrow">Ausblick August 2027 bis Mai 2028</p><h2>G.s Uranus-Thema</h2>
@@ -403,12 +403,12 @@ const SCREENS=[
 <h3>Ihr Mondknoten auf Deiner Sonne</h3><p>Der nördliche Mondknoten zeigt die Richtung, in die ein Mensch wachsen will. Ihrer liegt fast genau auf Deiner Sonne. Klassisch gilt das als schicksalhafte Begegnung: Du verkörperst etwas, wohin sie sich entwickeln möchte – Ordnung, Klarheit, Halt.</p>
 <h3>Deine Venus auf ihrem Aszendenten</h3><p>Du findest schön, wie sie in die Welt tritt, und sie fühlt sich von Dir gesehen und begehrt. Das ist starke, ganz direkte Anziehung.</p>
 <h3>Ihre Freiheit an Deinem Gefühl</h3><p>Ihr Jupiter und Uranus stehen nahe Deinem Mond im Wassermann. Ihre Lust auf Wachstum und Freiheit berührt direkt Dein Gefühlsleben – aufregend und verunsichernd zugleich. Und ihr Mond im Skorpion, tief und intensiv, steht im Quadrat zu Deinem: Eure Gefühlswelten reiben sich.</p>
-<div class="note">Genau Euer Thema: viel Anziehung und ein gemeinsamer Weg – und eine Freiheitsfrage, die direkt an Dein Herz geht.</div>`},
+<h3>Ihr Saturn auf Deinem Deszendenten</h3><p>Ihr Saturn steht fast genau auf Deinem Deszendenten, dem Eingang zum Haus der Partnerschaft. Das gilt als Zeichen für eine ernste, verbindliche Beziehung, in der man aneinander reift. Und ihr Mars steht nahe Deinem Aszendenten: Sie weckt Deine Energie.</p><div class="note">Genau Euer Thema: viel Anziehung und ein gemeinsamer Weg – und eine Freiheitsfrage, die direkt an Dein Herz geht.</div>`},
 
 {art:'road',html:`<p class="eyebrow">Alles auf einen Blick</p><h2>Eure Zeitleiste</h2>
 <table><tr><th>Zeit</th><th>Mika</th><th>G.</th></tr>
 <tr><td><b>2023 – Anf. 2026</b></td><td>Neptun (2023/24), dann Saturn (2025) gegenüber der Sonne <span class="chip c-hard">fordernd</span></td><td>Saturn auf der Sonne (2024), Saturn-Rückkehr (April 2026) <span class="chip c-hard">fordernd</span></td></tr>
-<tr><td><b>1. Hälfte 2027</b></td><td>Saturn + Neptun im 7. Haus, Jupiter im 11. <span class="chip c-calm">unruhig</span></td><td>Jupiter über den AC, ab März Pluto auf Uranus <span class="chip c-easy">Aufbruch</span></td></tr>
+<tr><td><b>1. Hälfte 2027</b></td><td>Saturn im 7. Haus, Uranus im 8., Jupiter im 11. <span class="chip c-calm">unruhig</span></td><td>Jupiter über den AC, ab März Pluto auf Uranus <span class="chip c-easy">Aufbruch</span></td></tr>
 <tr><td><b>Aug. 2027 – Aug. 2028</b></td><td>Jupiter-Rückkehr (Aug. 2027), Jupiter über die Sonne (Dez. 2027 – Aug. 2028) <span class="chip c-easy">leicht</span></td><td>Uranus-Quadrat zur Sonne (Aug. 2027 – Mai 2028), Jupiter gegenüber (Sept. 2027) <span class="chip c-hard">bewegt</span></td></tr>
 <tr><td><b>Juli 2027 – März 2028</b></td><td>Saturn-Quincunx zur Sonne: nachjustieren <span class="chip c-calm">mild</span></td><td>Pluto auf Uranus bis Nov. 2028</td></tr>
 <tr><td><b>Mai 2030</b></td><td>Saturn-Trigon zur Sonne <span class="chip c-stable">stabil</span></td><td>–</td></tr>
@@ -419,7 +419,7 @@ const SCREENS=[
 <ul><li><b>Saturn</b> (Prüfung) im <b>7. Haus</b> (Partnerschaft) → Die Beziehung braucht klare, verbindliche Formen.</li>
 <li><b>Jupiter</b> (Wachstum) in <b>Konjunktion</b> mit Deiner Sonne (Kern) → ein Aufbruchsjahr.</li>
 <li><b>Uranus</b> (Freiheit) im <b>Quadrat</b> (Reibung) zu G.s Sonne, aus dem <b>10. Haus</b> (Lebensweg) → Bewegung im Beruf und in der Lebensrichtung.</li></ul>
-<h3>Nächste Schritte</h3><p>Mit der genauen Minute Deiner Geburt und G.s Geburtsort werden die Häuser noch genauer. Dann können wir auch Mond, Venus und Mars ausführlich lesen.</p>
+<h3>Nächste Schritte</h3><p>Mit G.s Geburtsort werden auch ihre Häuser auf ein Grad genau. Dann können wir auch Mond, Venus und Mars ausführlich lesen.</p>
 <div class="note">Gute Reise durch den Himmel ✦</div>`}
 ];
 
