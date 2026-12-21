@@ -137,6 +137,18 @@ history(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,30
  o+=T(55,248,15,'ca. 500 v. Chr.',C.peach,'t')+T(150,277,15,'ca. 150 v. Chr.',C.peach,'t')+T(250,248,15,'ca. 150 n. Chr.',C.peach,'t')+T(345,277,15,'seit 1781',C.peach,'t');
  return svg('0 0 400 300',o,'Zeitleiste: Zikkurat für Babylon, Pyramide für Alexandria, Schriftrolle für Ptolemäus, Teleskop für die Moderne')},
 
+antike(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,40,21);
+ let w='';for(let i=0;i<9;i++){for(const[s,col]of[[1,C.earth],[-1,C.green]]){const deg=s>0?150+i*13:30-i*13,a=deg*Math.PI/180,x=200+78*Math.cos(a),y=140-78*Math.sin(a);
+  w+=`<ellipse cx="${x}" cy="${y}" rx="13" ry="6" fill="${col}" transform="rotate(${-deg+90} ${x} ${y})"/>`}}
+ o+=w;
+ // Helm
+ o+=`<g transform="translate(200 150)"><path d="M-34 20 Q-36 -30 0 -36 Q36 -30 34 20 L22 20 L22 0 L8 0 L8 26 L-8 26 L-8 0 L-22 0 L-22 20Z" fill="${C.sun}"/><path d="M-6 -36 Q0 -70 40 -64 Q10 -54 6 -36Z" fill="${C.terra}"/></g>`;
+ // Sterne + Steinbock-Münze
+ o+=`<g transform="translate(330 70)"><circle r="30" fill="${C.peach}"/><circle r="25" fill="none" stroke="${C.night}" stroke-width="2"/></g>`+T(330,80,28,'♑',C.night,'h');
+ o+=`<path d="M40 60 l5 12 l12 2 l-9 8 l3 12 l-11 -6 l-11 6 l3 -12 l-9 -8 l12 -2z" fill="${C.sun}"/>`;
+ o+=T(200,262,26,'FELDHERREN UND STERNE',C.sun)+T(200,284,15,'von Alexander bis Tiberius',C.peach,'t');
+ return svg('0 0 400 300',o,'Ein goldener Feldherrenhelm im Lorbeerkranz unter Sternen, daneben eine Münze mit dem Steinbock-Zeichen des Augustus')},
+
 zodiac(){const cx=210,cy=210,ro=200,ri=100;const S=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
  const E=['fire','earth','air','water'];let o=`<rect width="420" height="420" fill="${C.deep}"/>`+stars(420,420,30,3),hl='';
  S.forEach((s,k)=>{const a1=180+30*k,m=(a1+15)%360;o+=`<path d="${wedge(cx,cy,ri,ro,a1,a1+30)}" fill="${C[E[k%4]]}" stroke="${C.deep}" stroke-width="2"/>`;
@@ -288,7 +300,7 @@ read(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,3
 const SCREENS=[
 {art:'cover',html:`<p class="eyebrow">Eine kleine Himmelsschule für Mika und G.</p><h1>Reise durch den Himmel</h1>
 <p class="lead">Tierkreis, Häuser, Aspekte – und was die Planeten gerade mit Dir und G. vorhaben.</p>
-<p>Achtzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten. Die Reise ist aus Mikas Blick erzählt, G.s Himmel ist in jeder Station dabei.</p>
+<p>Neunzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten. Die Reise ist aus Mikas Blick erzählt, G.s Himmel ist in jeder Station dabei.</p>
 <div class="note gnote" hidden>Hallo G.! Diese Reise ist aus Mikas Blick erzählt: Mit „Du“ ist hier Mika gemeint, Du bist „G.“. Dein eigenes Tageshoroskop findest Du unter „Euer Himmel heute“, Deine Planeten im Lexikon unter „Deuten lernen“.</div>
 <div class="formula"><a href="heute.html" style="background:var(--sun);color:var(--night);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">☽ Euer Himmel heute</a><a href="lernen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✎ Deuten lernen</a><a href="spielen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✋ Himmel zum Anfassen</a></div>`},
 
@@ -298,6 +310,16 @@ const SCREENS=[
 <div class="stop"><span class="k">Ptolemäus</span><span>Sein Lehrbuch „Tetrabiblos“ (2. Jh. n. Chr.) ordnet Planeten, Zeichen und Aspekte. Es prägt die Astrologie bis heute.</span></div>
 <div class="note">Wie kamen die Babylonier auf 360° und 12 Zeichen? <a href="spielen.html#s1">Spiel es selbst durch ›</a></div>
 <div class="stop"><span class="k">Heute</span><span>Uranus (1781), Neptun (1846) und Pluto (1930) werden entdeckt und aufgenommen. Im 20. Jahrhundert liest man das Horoskop psychologisch: als Landkarte innerer Themen.</span></div>`},
+
+{art:'antike',html:`<p class="eyebrow">Geschichte</p><h2>Feldherren und Sterne</h2>
+<p>In der Antike gab es zwei Arten, die Zukunft zu befragen: <b>Vorzeichen</b> (Vogelflug, Eingeweide, Blitze, Träume) und – erst ab dem 2. Jahrhundert v. Chr. – das <b>Geburtshoroskop</b>. Feldherren nutzten meist die Vorzeichen. Mächtig wurde die Astrologie erst bei den römischen Kaisern.</p>
+<div class="stop"><span class="k">Alexander</span><span>Die babylonischen Sterndeuter warnten ihn 323 v. Chr., nicht nach Babylon zu ziehen. Er zog trotzdem hinein und starb dort wenige Monate später.</span></div>
+<div class="stop"><span class="k">Hannibal</span><span>Der Skeptiker: Ob man einem Stück Kalbfleisch mehr trauen wolle als einem erfahrenen Feldherrn, spottete er über die Eingeweideschau.</span></div>
+<div class="stop"><span class="k">Sulla</span><span>Ein Chaldäer sagte ihm Größe voraus. Er nannte sich „Felix“, der Glückliche, und folgte Träumen und Zeichen.</span></div>
+<div class="stop"><span class="k">Die Drei</span><span>Pompeius, Crassus und Caesar wurde vorhergesagt, sie würden alt, zu Hause und in Ehren sterben. Alle drei starben gewaltsam. Cicero nahm das als Beweis gegen die Astrologie.</span></div>
+<div class="stop"><span class="k">Augustus</span><span>Der Astrologe Theogenes fiel vor ihm auf die Knie. Augustus veröffentlichte später sein Horoskop und ließ den Steinbock auf Münzen prägen: Seine Herrschaft sollte vom Himmel gewollt sein. Anderen verbot er, nach dem Tod eines Menschen zu fragen.</span></div>
+<div class="stop"><span class="k">Tiberius</span><span>Er prüfte Astrologen auf einer Klippe auf Rhodos. Thrasyllos erkannte die Gefahr für sich selbst, und Tiberius behielt ihn als Hofastrologen.</span></div>
+<div class="note">Das Muster: Wer siegte, „hatte“ die guten Sterne. Viele Geschichten wurden erst im Nachhinein erzählt. Übrigens: Caesar ließ mit dem Astronomen Sosigenes das Jahr auf 365 Tage mit Schaltjahr umstellen – die Richtigstellung der babylonischen 360.</div>`},
 
 {art:'zodiac',html:`<p class="eyebrow">Grundlage</p><h2>Der Tierkreis</h2>
 <p>Von der Erde aus sieht es so aus, als wandere die Sonne in einem Jahr einmal um den Himmel. Diesen Weg nennt man <b>Ekliptik</b>.</p>
