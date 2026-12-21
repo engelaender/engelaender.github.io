@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Reise durch den Himmel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbeee0;--rose:#f2a7a0;--peach:#f7c59f;--sun:#ffcc3d;--ultra:#24348a;--night:#141d4a;--deep:#0c1233;--green:#2f7d4f;--green2:#1f5c3a;
+--fire:#f0a58f;--earth:#9cc59a;--air:#f5d877;--water:#a9beeb;--terra:#e8826a;
+--head:"Bebas Neue","Oswald",Impact,"Arial Narrow",sans-serif;--body:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--cream);font:16px/1.55 var(--body);overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#app{position:fixed;inset:0;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#frame{height:100%;display:grid;grid-template-rows:40% 1fr auto;border-radius:6px;overflow:hidden;background:var(--deep);box-shadow:0 0 0 2px #e8d5c0}
+#art{position:relative;background:var(--deep);overflow:hidden}
+#art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{background:var(--night);overflow-y:auto;padding:20px 22px 26px;-webkit-overflow-scrolling:touch}
+#panel .in{max-width:620px;margin:0 auto;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.eyebrow{font:700 12px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin:0 0 6px}
+h1,h2{font-family:var(--head);font-weight:400;color:var(--sun);margin:0 0 12px;line-height:.95;letter-spacing:.01em}
+h1{font-size:54px}
+h2{font-size:42px}
+h3{font:700 15px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--peach);margin:18px 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:18px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:0 0 6px}
+b{color:var(--sun);font-weight:700}
+em{color:var(--peach)}
+.note{background:rgba(251,238,224,.08);border-left:4px solid var(--sun);padding:10px 14px;border-radius:4px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid rgba(251,238,224,.18)}
+th{font:700 12px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--peach)}
+.chip{display:inline-block;color:var(--night);font:700 12px/1 var(--body);padding:4px 7px;border-radius:20px;margin:3px 4px 0 0;white-space:nowrap}
+.c-fire{background:var(--fire)}.c-earth{background:var(--earth)}.c-air{background:var(--air)}.c-water{background:var(--water)}
+.c-hard{background:var(--terra)}.c-calm{background:var(--peach)}.c-easy{background:var(--earth)}.c-stable{background:var(--water)}
+.stop{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px}
+.stop .k{font-family:var(--head);font-size:22px;color:var(--sun);line-height:1.1;min-width:92px}
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px}
+.formula span{background:var(--ultra);border-radius:20px;padding:6px 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--sun);font-family:var(--head);font-size:22px}
+#nav{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--deep);border-top:2px solid #e8d5c0}
+#nav button{background:none;border:2px solid var(--cream);color:var(--cream);border-radius:30px;padding:6px 14px;font-family:var(--head);font-size:21px;letter-spacing:.04em;line-height:1.1}
+#nav button.next{background:var(--sun);border-color:var(--sun);color:var(--night)}
+#nav button:disabled{opacity:.3;cursor:default}
+#prog{flex:1;display:flex;flex-direction:column;gap:5px;align-items:center}
+#count{font:700 12px var(--body);letter-spacing:.14em;color:var(--peach)}
+#bar{width:100%;max-width:260px;height:4px;background:rgba(251,238,224,.18);border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;background:var(--sun);transition:width .4s}
+svg .h{font-family:var(--head)}
+svg .t{font-family:var(--body);font-weight:700}
+@media (max-width:520px){table{font-size:13.5px;table-layout:fixed}td,th{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}th,td{padding:6px 4px}th{font-size:11px;letter-spacing:.04em}}
+@media (min-width:900px){
+ #frame{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+ #art{grid-row:1;grid-column:1}
+ #panel{grid-row:1;grid-column:2;padding:40px 44px}
+ #nav{grid-column:1/3}
+ h1{font-size:72px}h2{font-size:54px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div id="frame">
+ <div id="art"></div>
+ <div id="panel" aria-live="polite"></div>
+ <div id="nav">
+  <button id="prev" aria-label="Zurück">‹ Zurück</button>
+  <div id="prog"><div id="count"></div><div id="bar"><i></i></div></div>
+  <button id="next" class="next" aria-label="Weiter">Weiter ›</button>
+ </div>
+</div></div>
+
+<script>
+const C={cream:'#fbeee0',rose:'#f2a7a0',peach:'#f7c59f',sun:'#ffcc3d',ultra:'#24348a',night:'#141d4a',deep:'#0c1233',green:'#2f7d4f',green2:'#1f5c3a',
+fire:'#f0a58f',earth:'#9cc59a',air:'#f5d877',water:'#a9beeb',terra:'#e8826a',teal:'#8fd3cf',cloud:'#2b376f'};
+const f=n=>Math.round(n*10)/10;
+function P(cx,cy,r,a){const t=a*Math.PI/180;return[f(cx+r*Math.cos(t)),f(cy-r*Math.sin(t))]}
+function wedge(cx,cy,ri,ro,a1,a2){const[a,b]=P(cx,cy,ro,a1),[c,d]=P(cx,cy,ro,a2),[e,g]=P(cx,cy,ri,a2),[h,k]=P(cx,cy,ri,a1);
+ return`M${a} ${b}A${ro} ${ro} 0 0 0 ${c} ${d}L${e} ${g}A${ri} ${ri} 0 0 1 ${h} ${k}Z`}
+function stars(w,h,n,seed=7){let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;let o='';
+ for(let i=0;i<n;i++)o+=`<circle cx="${f(r()*w)}" cy="${f(r()*h)}" r="${f(.5+r()*1.4)}" fill="${C.cream}" opacity="${f(.35+r()*.6)}"/>`;return o}
+const svg=(vb,inner,label)=>`<svg viewBox="${vb}" role="img" aria-label="${label}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+const T=(x,y,s,txt,fill=C.cream,cls='h',anchor='middle',extra='')=>`<text x="${x}" y="${y}" class="${cls}" font-size="${s}" fill="${fill}" text-anchor="${anchor}" dominant-baseline="middle" ${extra}>${txt}</text>`;
+
+/* ---------- Szenen ---------- */
+function house(x,y,opts={}){ // Haus 160 breit, Fundament unten
+ const win=opts.win||[C.deep,C.deep,C.deep,C.deep];
+ let o=`<polygon points="${x-10},${y+60} ${x+80},${y} ${x+170},${y+60}" fill="${C.terra}"/>`;
+ o+=`<rect x="${x}" y="${y+60}" width="160" height="120" fill="${C.peach}"/>`;
+ const W=[[x+22,y+80],[x+98,y+80],[x+22,y+130],[x+98,y+130]];
+ W.forEach(([a,b],i)=>{o+=`<rect x="${a}" y="${b}" width="40" height="32" rx="2" fill="${win[i]}"/>`;
+  if(opts.lab&&opts.lab[i])o+=T(a+20,b+17,20,opts.lab[i],C.night)});
+ o+=`<rect x="${x-20}" y="${y+180}" width="200" height="22" fill="${C.sun}"/>`;
+ if(opts.found)o+=T(x+80,y+192,16,opts.found,C.night);
+ return o}
+const ground=`<path d="M0 262 Q100 240 200 258 T400 252 V300 H0Z" fill="${C.green2}"/>`;
+
+const ART={
+cover(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,170,55,11);
+ o+=`<rect y="170" width="400" height="30" fill="${C.ultra}"/><rect y="200" width="400" height="22" fill="${C.rose}"/><rect y="222" width="400" height="20" fill="${C.peach}"/>`;
+ o+=`<circle cx="230" cy="236" r="78" fill="${C.sun}" opacity=".9"/>`;
+ o+=`<circle cx="320" cy="70" r="22" fill="${C.sun}"/><ellipse cx="320" cy="70" rx="40" ry="9" fill="none" stroke="${C.peach}" stroke-width="4" transform="rotate(-18 320 70)"/>`;
+ o+=`<path d="M58 52a16 16 0 1 0 14 24a13 13 0 1 1 -14 -24z" fill="${C.cream}"/>`;
+ o+=`<path d="M0 248 Q90 214 180 240 T400 232 V300 H0Z" fill="${C.green}"/><path d="M0 270 Q120 246 240 266 T400 262 V300 H0Z" fill="${C.green2}"/>`;
+ o+=`<g fill="${C.deep}"><circle cx="112" cy="232" r="5"/><path d="M106 252 q6 -16 12 0z"/><circle cx="127" cy="230" r="5.5"/><path d="M120 252 q7 -18 14 0z"/></g>`;
+ o+=`<path d="M100 300 L112 255 M114 300 L127 256" stroke="${C.deep}" stroke-width="0"/>`;
+ return svg('0 0 400 300',o,'Retro-Plakat: Nachthimmel mit Ringplanet und Mond, große Sonne am Horizont, zwei kleine Gestalten auf einem Hügel')},
+
+history(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,40,4);
+ o+=`<path d="M20 200 C80 140 120 250 200 190 S330 140 385 190" fill="none" stroke="${C.rose}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+ // Zikkurat
+ o+=`<g transform="translate(55 150)"><rect x="-30" y="30" width="60" height="14" fill="${C.peach}"/><rect x="-22" y="16" width="44" height="14" fill="${C.terra}"/><rect x="-14" y="2" width="28" height="14" fill="${C.peach}"/><rect x="-6" y="-10" width="12" height="12" fill="${C.sun}"/></g>`;
+ // Pyramide
+ o+=`<g transform="translate(150 190)"><polygon points="-34,40 0,-8 34,40" fill="${C.sun}"/><polygon points="0,-8 34,40 8,40" fill="${C.terra}"/></g>`;
+ // Schriftrolle
+ o+=`<g transform="translate(250 150)"><rect x="-26" y="-8" width="52" height="44" fill="${C.cream}"/><rect x="-32" y="-14" width="64" height="9" rx="4" fill="${C.peach}"/><rect x="-32" y="34" width="64" height="9" rx="4" fill="${C.peach}"/><g stroke="${C.night}" stroke-width="2" opacity=".5"><path d="M-16 6h32M-16 14h26M-16 22h30"/></g></g>`;
+ // Teleskop
+ o+=`<g transform="translate(345 175)"><rect x="-30" y="-8" width="56" height="14" rx="3" fill="${C.water}" transform="rotate(-28)"/><rect x="18" y="-24" width="14" height="18" rx="2" fill="${C.sun}" transform="rotate(-28)"/><path d="M-4 6 L-18 44 M-4 6 L10 44 M-4 6 L-4 44" stroke="${C.cream}" stroke-width="3"/></g>`;
+ o+=T(55,226,22,'BABYLON')+T(150,255,22,'ALEXANDRIA')+T(250,226,22,'PTOLEMÄUS')+T(345,255,22,'HEUTE');
+ o+=T(55,248,15,'ca. 500 v. Chr.',C.peach,'t')+T(150,277,15,'ca. 150 v. Chr.',C.peach,'t')+T(250,248,15,'ca. 150 n. Chr.',C.peach,'t')+T(345,277,15,'seit 1781',C.peach,'t');
+ return svg('0 0 400 300',o,'Zeitleiste: Zikkurat für Babylon, Pyramide für Alexandria, Schriftrolle für Ptolemäus, Teleskop für die Moderne')},
+
+zodiac(){const cx=210,cy=210,ro=200,ri=100;const S=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
+ const E=['fire','earth','air','water'];let o=`<rect width="420" height="420" fill="${C.deep}"/>`+stars(420,420,30,3),hl='';
+ S.forEach((s,k)=>{const a1=180+30*k,m=(a1+15)%360;o+=`<path d="${wedge(cx,cy,ri,ro,a1,a1+30)}" fill="${C[E[k%4]]}" stroke="${C.deep}" stroke-width="2"/>`;
+  const[x,y]=P(cx,cy,(ro+ri)/2,m);let r=-m;if(m>90&&m<270)r+=180;o+=T(x,y,14,s,C.night,'t','middle',`transform="rotate(${r} ${x} ${y})"`);
+  if(k==5||k==11)hl+=`<path d="${wedge(cx,cy,ri,ro,a1,a1+30)}" fill="none" stroke="${C.sun}" stroke-width="6"/>`});
+ o+=hl+`<circle cx="${cx}" cy="${cy}" r="${ri-6}" fill="${C.night}"/><circle cx="${cx}" cy="${cy}" r="24" fill="${C.sun}"/>`;
+ for(let i=0;i<12;i++){const[a,b]=P(cx,cy,32,i*30),[c,d]=P(cx,cy,44,i*30);o+=`<path d="M${a} ${b}L${c} ${d}" stroke="${C.sun}" stroke-width="3" stroke-linecap="round"/>`}
+ o+=T(cx,cy+68,18,'12 × 30° = 360°',C.peach);
+ return svg('0 0 420 420',o,'Tierkreis mit zwölf Zeichen, nach Elementen gefärbt; Jungfrau und Fische sind gelb umrandet')},
+
+blocks(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,30,5);
+ const B=[[100,80,'WAS','PLANET'],[300,80,'WIE','ZEICHEN'],[100,215,'WO','HAUS'],[300,215,'MIT WEM','ASPEKT']];
+ B.forEach(([x,y,a,b],i)=>{o+=`<circle cx="${x}" cy="${y-6}" r="44" fill="${[C.ultra,C.green,C.terra,C.cloud][i]}"/>`;
+  if(i==0)o+=`<circle cx="${x}" cy="${y-6}" r="17" fill="${C.sun}"/><ellipse cx="${x}" cy="${y-6}" rx="31" ry="7" fill="none" stroke="${C.peach}" stroke-width="3" transform="rotate(-18 ${x} ${y-6})"/>`;
+  if(i==1)o+=`<path d="${wedge(x-20,y+14,8,44,40,90)}" fill="${C.earth}"/>`;
+  if(i==2)o+=`<polygon points="${x-24},${y-10} ${x},${y-32} ${x+24},${y-10}" fill="${C.peach}"/><rect x="${x-18}" y="${y-10}" width="36" height="26" fill="${C.cream}"/><rect x="${x-5}" y="${y}" width="10" height="16" fill="${C.terra}"/>`;
+  if(i==3){const[ax,ay]=P(x,y-6,28,180),[bx,by]=P(x,y-6,28,90);o+=`<circle cx="${x}" cy="${y-6}" r="28" fill="none" stroke="${C.cream}" stroke-width="2" opacity=".5"/><path d="M${ax} ${ay}L${x} ${y-6}L${bx} ${by}" fill="none" stroke="${C.sun}" stroke-width="4"/><circle cx="${ax}" cy="${ay}" r="5" fill="${C.sun}"/><circle cx="${bx}" cy="${by}" r="5" fill="${C.sun}"/>`}
+  o+=T(x,y+52,26,a,C.sun)+T(x,y+72,15,b,C.peach,'t')});
+ return svg('0 0 400 300',o,'Vier Bausteine: Planet ist das Was, Zeichen das Wie, Haus das Wo, Aspekt das Mit wem')},
+
+planets(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,45,8);
+ const L=[[30,22,C.sun],[72,9,C.cream],[100,6,C.peach],[124,9,C.rose],[150,8,C.terra],[205,22,C.peach],[265,17,C.sun],[318,12,C.teal],[352,12,C.water],[380,5,C.rose]];
+ L.forEach(([x,r,c],i)=>{const y=150;o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  if(i==5)o+=`<path d="M${x-20} ${y-6}h40M${x-21} ${y+5}h42" stroke="${C.terra}" stroke-width="3"/>`;
+  if(i==6)o+=`<ellipse cx="${x}" cy="${y}" rx="30" ry="7" fill="none" stroke="${C.peach}" stroke-width="3" transform="rotate(-15 ${x} ${y})"/>`;
+  if(i==7)o+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="20" fill="none" stroke="${C.cream}" stroke-width="2"/>`});
+ const br=(a,b,t,c)=>`<path d="M${a} 190v8h${b-a}v-8" fill="none" stroke="${c}" stroke-width="3"/>`+T((a+b)/2,220,22,t,c);
+ o+=br(12,160,'PERSÖNLICH',C.peach)+br(180,290,'LEHRER',C.sun)+br(302,392,'LANGSAM',C.rose);
+ o+=T(86,242,14,'schnell, Tage bis Wochen',C.cream,'t')+T(235,242,14,'1 bis 2,5 Jahre',C.cream,'t')+T(347,242,14,'7 bis 30 Jahre',C.cream,'t');
+ o+=`<path d="M20 90 Q200 40 380 90" fill="none" stroke="${C.cream}" stroke-width="1.5" stroke-dasharray="3 6" opacity=".6"/>`;
+ return svg('0 0 400 300',o,'Zehn Planeten in einer Reihe, gruppiert in persönliche, Lehrer- und langsame Planeten')},
+
+elements(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,30,9);
+ // Feuer
+ o+=`<path d="M70 150 C40 120 62 95 72 70 C80 95 100 104 92 130 C104 122 106 110 104 104 C118 128 104 156 70 150Z" fill="${C.fire}"/><path d="M76 146 C64 132 72 120 76 108 C84 124 92 134 76 146Z" fill="${C.sun}"/>`;
+ // Erde
+ o+=`<polygon points="140,150 175,85 210,150" fill="${C.earth}"/><polygon points="175,85 210,150 188,150" fill="${C.green}"/><polygon points="166,102 175,85 184,102" fill="${C.cream}"/>`;
+ // Luft
+ o+=`<g fill="none" stroke="${C.air}" stroke-width="6" stroke-linecap="round"><path d="M240 100 h46 a12 12 0 1 0 -12 -12"/><path d="M240 120 h62 a14 14 0 1 1 -14 14"/><path d="M250 140 h28"/></g>`;
+ // Wasser
+ o+=`<g fill="none" stroke="${C.water}" stroke-width="6" stroke-linecap="round"><path d="M320 100 q10 -10 20 0 t20 0 t20 0"/><path d="M320 122 q10 -10 20 0 t20 0 t20 0"/><path d="M320 144 q10 -10 20 0 t20 0 t20 0"/></g>`;
+ o+=T(76,180,24,'FEUER',C.fire)+T(175,180,24,'ERDE',C.earth)+T(272,180,24,'LUFT',C.air)+T(350,180,24,'WASSER',C.water);
+ o+=`<rect x="20" y="214" width="360" height="56" rx="28" fill="${C.ultra}"/>`+T(200,233,18,'VERÄNDERLICH:',C.peach)+T(200,254,18,'ZWILLINGE · JUNGFRAU · SCHÜTZE · FISCHE',C.sun);
+ return svg('0 0 400 300',o,'Die vier Elemente als Symbole: Flamme, Berg, Wind, Wellen; darunter die veränderlichen Zeichen')},
+
+asc(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,200,40,12);
+ o+=`<path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="${C.rose}" stroke-width="18" opacity=".85"/>`;
+ for(let i=0;i<=6;i++){const[a,b]=P(200,200,150,180-i*30),[c,d]=P(200,200,170,180-i*30);o+=`<path d="M${a} ${b}L${c} ${d}" stroke="${C.deep}" stroke-width="3"/>`}
+ o+=`<path d="${wedge(200,200,150,170,180,210)}" fill="${C.sun}"/>`;
+ o+=`<circle cx="52" cy="200" r="26" fill="${C.sun}"/>`;
+ o+=`<rect y="200" width="400" height="100" fill="${C.green2}"/><path d="M0 200 H400" stroke="${C.peach}" stroke-width="3"/>`;
+ o+=`<path d="M86 120 A120 120 0 0 1 150 86" fill="none" stroke="${C.cream}" stroke-width="3" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.cream}"/></marker></defs>`;
+ o+=T(44,226,22,'OSTEN')+T(356,226,22,'WESTEN')+T(60,258,26,'AC · JUNGFRAU',C.sun,'h','start')+T(200,150,18,'TIERKREIS',C.peach);
+ o+=T(110,170,15,'steigt auf',C.cream,'t');
+ return svg('0 0 400 300',o,'Horizont mit Tierkreisband; im Osten geht die Jungfrau auf, das ist der Aszendent')},
+
+houses(){const cx=210,cy=210,ro=196,ri=86;let o=`<rect width="420" height="420" fill="${C.deep}"/>`+stars(420,420,25,6);
+ for(let k=0;k<12;k++){const a1=180+30*k;o+=`<path d="${wedge(cx,cy,ri,ro,a1,a1+30)}" fill="${k%2?C.peach:C.rose}" stroke="${C.deep}" stroke-width="2"/>`;
+  const[x,y]=P(cx,cy,(ro+ri)/2,a1+15);o+=T(x,y+2,34,k+1,C.night)}
+ o+=`<circle cx="${cx}" cy="${cy}" r="${ri-4}" fill="${C.night}"/>`;
+ o+=`<path d="M2 ${cy}H${cx-ri+4}" stroke="${C.sun}" stroke-width="5"/><path d="M${cx+ri-4} ${cy}H418" stroke="${C.sun}" stroke-width="3" opacity=".6"/>`;
+ o+=T(cx,cy-20,22,'AC LINKS',C.sun)+T(cx,cy+6,14,'gegen den',C.cream,'t')+T(cx,cy+24,14,'Uhrzeiger',C.cream,'t');
+ return svg('0 0 420 420',o,'Rad der zwölf Häuser, Haus 1 beginnt links am Aszendenten und die Nummern laufen gegen den Uhrzeigersinn')},
+
+ours(){let o=`<rect width="640" height="360" fill="${C.deep}"/>`+stars(640,360,40,14);
+ const wheel=(cx,cy,hl,title)=>{let w='';for(let k=0;k<12;k++){const a1=180+30*k,on=hl.includes(k+1);
+  w+=`<path d="${wedge(cx,cy,46,140,a1,a1+30)}" fill="${on?C.sun:(k%2?C.ultra:C.cloud)}" stroke="${C.deep}" stroke-width="2"/>`;
+  const[x,y]=P(cx,cy,94,a1+15);w+=T(x,y+1,24,k+1,on?C.night:C.cream)}
+  return w+T(cx,cy-160,26,title,C.peach)};
+ o+=wheel(165,200,[8,12],'MIKA · AC JUNGFRAU')+wheel(475,200,[2,6],'G. · AB FISCHE');
+ o+=T(320,346,16,'gelb: hier arbeiten Saturn, Neptun und Jupiter in der ersten Hälfte 2027',C.cream,'t');
+ return svg('0 0 640 360',o,'Zwei Häuserräder: bei Mika sind Haus 8 und 12 gelb markiert, bei G. Haus 2 und 6')},
+
+aspects(){let o=`<rect width="600" height="430" fill="${C.deep}"/>`+stars(600,430,30,15);
+ const A=[['KONJUNKTION 0°',0,C.sun],['SEXTIL 60°',60,C.earth],['QUADRAT 90°',90,C.terra],['TRIGON 120°',120,C.earth],['QUINCUNX 150°',150,C.rose],['OPPOSITION 180°',180,C.terra]];
+ A.forEach(([n,d,c],i)=>{const cx=100+200*(i%3),cy=92+210*Math.floor(i/3);const[ax,ay]=P(cx,cy,62,180),[bx,by]=P(cx,cy,62,180-(d||9));
+  o+=`<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="${C.cream}" stroke-width="2" opacity=".35"/><path d="M${ax} ${ay}L${bx} ${by}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${ax}" cy="${ay}" r="8" fill="${C.cream}"/><circle cx="${bx}" cy="${by}" r="8" fill="${c}"/>`;
+  o+=T(cx,cy+92,26,n,c)});
+ return svg('0 0 600 430',o,'Sechs Kreise mit je zwei Punkten im Winkel von 0, 60, 90, 120, 150 und 180 Grad')},
+
+tsquare(){const cx=210,cy=210,r=150;let o=`<rect width="420" height="420" fill="${C.deep}"/>`+stars(420,420,35,16);
+ o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.cream}" stroke-width="2" opacity=".3"/>`;
+ for(let i=0;i<12;i++){const[a,b]=P(cx,cy,r-6,180+30*i),[c,d]=P(cx,cy,r+6,180+30*i);o+=`<path d="M${a} ${b}L${c} ${d}" stroke="${C.cream}" stroke-width="2" opacity=".4"/>`}
+ const Z=P(cx,cy,r,255),J=P(cx,cy,r,345),F=P(cx,cy,r,165);
+ o+=`<path d="M${J[0]} ${J[1]}L${F[0]} ${F[1]}" stroke="${C.rose}" stroke-width="6"/>`;
+ o+=`<path d="M${Z[0]} ${Z[1]}L${J[0]} ${J[1]}M${Z[0]} ${Z[1]}L${F[0]} ${F[1]}" stroke="${C.terra}" stroke-width="5" stroke-dasharray="12 8"/>`;
+ o+=`<circle cx="${J[0]}" cy="${J[1]}" r="15" fill="${C.earth}"/><circle cx="${F[0]}" cy="${F[1]}" r="15" fill="${C.water}"/><circle cx="${Z[0]}" cy="${Z[1]}" r="16" fill="${C.teal}"/><ellipse cx="${Z[0]}" cy="${Z[1]}" rx="5" ry="26" fill="none" stroke="${C.cream}" stroke-width="3"/>`;
+ o+=T(J[0]-6,J[1]+36,24,'MIKA · JUNGFRAU',C.earth,'h','end')+T(F[0]+6,F[1]-30,24,'G. · FISCHE',C.water,'h','start')+T(Z[0]+28,Z[1]+6,24,'URANUS · ZWILLINGE',C.teal,'h','start');
+ o+=T(cx+20,cy-18,22,'180°',C.rose)+T(150,300,22,'90°',C.terra)+T(320,320,22,'90°',C.terra);
+ return svg('0 0 420 420',o,'T-Quadrat: Jungfrau und Fische liegen sich gegenüber, Uranus in den Zwillingen steht zu beiden im rechten Winkel')},
+
+transit(){const cx=200,cy=150;let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,40,17);
+ o+=`<circle cx="${cx}" cy="${cy}" r="120" fill="none" stroke="${C.peach}" stroke-width="3" stroke-dasharray="6 8"/>`;
+ o+=`<circle cx="${cx}" cy="${cy}" r="66" fill="${C.ultra}"/><circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="${C.sun}" stroke-width="3"/>`;
+ const S=P(cx,cy,66,345);o+=`<circle cx="${S[0]}" cy="${S[1]}" r="11" fill="${C.sun}"/>`;
+ const N=P(cx,cy,120,120);o+=`<circle cx="${N[0]}" cy="${N[1]}" r="13" fill="${C.sun}"/><ellipse cx="${N[0]}" cy="${N[1]}" rx="24" ry="6" fill="none" stroke="${C.peach}" stroke-width="3" transform="rotate(-15 ${N[0]} ${N[1]})"/>`;
+ o+=`<path d="M${S[0]} ${S[1]}L${N[0]} ${N[1]}" stroke="${C.terra}" stroke-width="3" stroke-dasharray="5 6"/>`;
+ o+=`<path d="M${P(cx,cy,138,100).join(' ')}A138 138 0 0 0 ${P(cx,cy,138,62).join(' ')}" fill="none" stroke="${C.cream}" stroke-width="3" marker-end="url(#ah2)"/><defs><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.cream}"/></marker></defs>`;
+ o+=T(cx,cy-12,22,'GEBURT',C.sun)+T(cx,cy+12,14,'bleibt fest',C.cream,'t')+T(cx,cy-134,22,'HEUTE',C.peach)+T(cx,cy+142,14,'der Himmel wandert weiter',C.peach,'t');
+ return svg('0 0 400 300',o,'Innerer Kreis: Geburtshoroskop, fest. Äußerer gestrichelter Kreis: der Himmel von heute, ein Planet wandert darauf und bildet einen Winkel zur Sonne')},
+
+storm(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+ground;
+ o+=`<g fill="${C.cloud}"><ellipse cx="200" cy="40" rx="120" ry="30"/><ellipse cx="150" cy="30" rx="60" ry="26"/><ellipse cx="250" cy="28" rx="66" ry="28"/></g>`;
+ o+=`<g stroke="${C.water}" stroke-width="2" opacity=".7">`;for(let i=0;i<16;i++)o+=`<path d="M${90+i*14} ${70+(i%3)*6}l-6 ${18+(i%2)*8}"/>`;o+=`</g>`;
+ o+=house(120,62,{found:'FUNDAMENT · SONNE'});
+ o+=`<polygon points="214,50 190,120 206,120 186,200 236,108 216,108 236,50" fill="${C.sun}" transform="translate(-6 40) scale(1 1.05)"/>`;
+ return svg('0 0 400 300',o,'Ein Haus im Sturm: der Blitz trifft das Fundament mit der Aufschrift Sonne')},
+
+calm(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,170,45,18)+ground;
+ o+=`<path d="M338 34a20 20 0 1 0 16 32a16 16 0 1 1 -16 -32z" fill="${C.cream}"/>`;
+ o+=house(120,62,{win:[C.deep,C.sun,C.deep,C.sun],lab:['','8','','12'],found:'FUNDAMENT FREI'});
+ o+=`<g stroke="${C.cream}" stroke-width="3" opacity=".8"><path d="M296 110V262M318 110V262M296 140h22M296 175h22M296 210h22M296 245h22"/></g>`;
+ return svg('0 0 400 300',o,'Ein Haus in ruhiger Nacht: das Fundament ist frei, zwei Zimmer mit den Nummern 8 und 12 sind erleuchtet, daneben ein Gerüst')},
+
+uranus(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,180,45,19)+ground;
+ o+=`<circle cx="320" cy="72" r="26" fill="${C.teal}"/><ellipse cx="320" cy="72" rx="7" ry="40" fill="none" stroke="${C.cream}" stroke-width="3"/>`;
+ o+=house(100,62,{win:[C.sun,C.sun,C.deep,C.sun],found:'4. HAUS · ZUHAUSE'});
+ o+=`<g fill="none" stroke="${C.rose}" stroke-width="4" stroke-linecap="round"><path d="M262 158 q30 -20 54 -6 q18 10 8 24"/><path d="M262 210 q40 0 60 -24"/><path d="M80 158 q-30 -14 -46 4 q-10 14 6 22"/></g>`;
+ o+=`<polygon points="300,112 288,140 298,140 290,166 312,132 302,132 310,112" fill="${C.sun}"/>`;
+ return svg('0 0 400 300',o,'Ein Haus mit offenen, erleuchteten Fenstern, Wind weht hinaus; darüber der Planet Uranus mit senkrechtem Ring und ein kleiner Blitz')},
+
+road(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,140,40,20);
+ o+=`<path d="M0 170 Q100 140 200 162 T400 150 V300 H0Z" fill="${C.green}"/><path d="M0 220 Q120 196 240 214 T400 206 V300 H0Z" fill="${C.green2}"/>`;
+ o+=`<path d="M30 300 C80 250 60 220 140 210 S240 200 250 175 S330 150 380 140" fill="none" stroke="${C.peach}" stroke-width="14" stroke-linecap="round"/>`;
+ const sign=(x,y,t,c)=>`<path d="M${x} ${y}v-34" stroke="${C.cream}" stroke-width="3"/><rect x="${x-26}" y="${y-56}" width="52" height="24" rx="3" fill="${c}"/>`+T(x,y-43,20,t,C.night);
+ o+=sign(60,262,'2023',C.terra)+sign(140,206,'2026',C.peach)+sign(222,196,'2027',C.earth)+sign(282,166,'2028',C.water)+sign(366,140,'2031',C.terra);
+ return svg('0 0 400 300',o,'Eine Straße durch Hügel mit Wegweisern 2023, 2026, 2027, 2028 und 2031')},
+
+read(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,35,21);
+ const b=(x,c,t)=>`<circle cx="${x}" cy="120" r="40" fill="${c}"/>`+T(x,182,20,t,C.peach);
+ o+=b(60,C.ultra,'PLANET')+`<circle cx="60" cy="120" r="15" fill="${C.sun}"/><ellipse cx="60" cy="120" rx="27" ry="6" fill="none" stroke="${C.peach}" stroke-width="3" transform="rotate(-18 60 120)"/>`;
+ o+=T(112,120,34,'+',C.sun)+b(165,C.terra,'HAUS')+`<polygon points="145,122 165,104 185,122" fill="${C.peach}"/><rect x="150" y="122" width="30" height="20" fill="${C.cream}"/>`;
+ o+=T(217,120,34,'+',C.sun)+b(270,C.cloud,'ASPEKT')+`<path d="M246 120H270V96" fill="none" stroke="${C.sun}" stroke-width="4"/>`;
+ o+=T(322,120,34,'=',C.sun)+`<path d="M340 88h52a8 8 0 0 1 8 8v40a8 8 0 0 1 -8 8h-30l-12 12v-12h-10a8 8 0 0 1 -8 -8v-40a8 8 0 0 1 8 -8z" fill="${C.sun}" transform="translate(-6 0)"/>`+T(360,117,20,'SATZ',C.night);
+ return svg('0 0 400 300',o,'Planet plus Haus plus Aspekt ergibt einen Satz')}
+};
+
+/* ---------- Inhalte ---------- */
+const SCREENS=[
+{art:'cover',html:`<p class="eyebrow">Eine kleine Himmelsschule für Mika</p><h1>Reise durch den Himmel</h1>
+<p class="lead">Tierkreis, Häuser, Aspekte – und was die Planeten gerade mit Dir und G. vorhaben.</p>
+<p>Siebzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten.</p>`},
+
+{art:'history',html:`<p class="eyebrow">Woher das kommt</p><h2>2.500 Jahre Himmelsbeobachtung</h2>
+<div class="stop"><span class="k">Babylon</span><span>Um 500 v. Chr. teilen die Babylonier den Weg der Sonne in zwölf gleiche Abschnitte zu je 30°. Der Tierkreis entsteht.</span></div>
+<div class="stop"><span class="k">Alexandria</span><span>Ägyptische und griechische Gelehrte verbinden ihn mit der Geburtsstunde. Aszendent, Häuser und das persönliche Horoskop kommen dazu.</span></div>
+<div class="stop"><span class="k">Ptolemäus</span><span>Sein Lehrbuch „Tetrabiblos“ (2. Jh. n. Chr.) ordnet Planeten, Zeichen und Aspekte. Es prägt die Astrologie bis heute.</span></div>
+<div class="stop"><span class="k">Heute</span><span>Uranus (1781), Neptun (1846) und Pluto (1930) werden entdeckt und aufgenommen. Im 20. Jahrhundert liest man das Horoskop psychologisch: als Landkarte innerer Themen.</span></div>`},
+
+{art:'zodiac',html:`<p class="eyebrow">Grundlage</p><h2>Der Tierkreis</h2>
+<p>Von der Erde aus sieht es so aus, als wandere die Sonne in einem Jahr einmal um den Himmel. Diesen Weg nennt man <b>Ekliptik</b>.</p>
+<p>Er ist in zwölf Zeichen zu je 30° geteilt. Dein <b>Sonnenzeichen</b> ist das Zeichen, in dem die Sonne bei Deiner Geburt stand: bei Dir die Jungfrau, bei G. die Fische. Im Rad sind beide gelb umrandet – sie liegen sich genau gegenüber.</p>
+<p>Die Farben zeigen die Elemente:<br><span class="chip c-fire">Feuer</span><span class="chip c-earth">Erde</span><span class="chip c-air">Luft</span><span class="chip c-water">Wasser</span></p>`},
+
+{art:'blocks',html:`<p class="eyebrow">Das Handwerkszeug</p><h2>Vier Bausteine</h2>
+<h3>Planet = Was</h3><p>Eine Kraft oder ein Thema. Saturn prüft, Jupiter lässt wachsen.</p>
+<h3>Zeichen = Wie</h3><p>Der Stil, in dem die Kraft wirkt. Jungfrau ordnet, Fische fließen.</p>
+<h3>Haus = Wo</h3><p>Der Lebensbereich, in dem es sich zeigt. Das 7. Haus ist die Partnerschaft.</p>
+<h3>Aspekt = Mit wem</h3><p>Der Winkel zwischen zwei Planeten: leicht, spannend oder fordernd.</p>
+<div class="note">Merksatz: Jeder Planet steht in einem Zeichen, in einem Haus – und bildet Aspekte zu anderen Planeten.</div>`},
+
+{art:'planets',html:`<p class="eyebrow">Wer spricht?</p><h2>Die Planeten</h2>
+<h3>Persönlich und schnell</h3>
+<ul><li><b>Sonne</b> – Kern, Identität, Lebenskraft</li><li><b>Mond</b> – Gefühl, Bedürfnisse, Geborgenheit</li><li><b>Merkur</b> – Denken, Sprechen</li><li><b>Venus</b> – Liebe, Genuss, Werte</li><li><b>Mars</b> – Antrieb, Begehren, Mut</li></ul>
+<h3>Die großen Lehrer</h3>
+<ul><li><b>Jupiter</b> – Wachstum, Vertrauen, Glück · etwa 1 Jahr pro Zeichen</li><li><b>Saturn</b> – Prüfung, Struktur, Reife · etwa 2½ Jahre pro Zeichen</li></ul>
+<h3>Langsam und tief</h3>
+<ul><li><b>Uranus</b> – Umbruch, Freiheit, Erwachen · etwa 7 Jahre</li><li><b>Neptun</b> – Auflösung, Sehnsucht, Hingabe · etwa 14 Jahre</li><li><b>Pluto</b> – Tiefe, Macht, Wandlung · 12 bis 30 Jahre</li></ul>
+<div class="note">Je langsamer ein Planet, desto länger und tiefer die Phasen, die er auslöst.</div>`},
+
+{art:'elements',html:`<p class="eyebrow">Temperament der Zeichen</p><h2>Elemente und Qualitäten</h2>
+<p>Jedes Zeichen hat ein <b>Element</b> und eine <b>Qualität</b>.</p>
+<table><tr><th></th><th>Feuer</th><th>Erde</th><th>Luft</th><th>Wasser</th></tr>
+<tr><th>Kardinal<br><small>beginnt</small></th><td>Widder</td><td>Steinbock</td><td>Waage</td><td>Krebs</td></tr>
+<tr><th>Fix<br><small>hält fest</small></th><td>Löwe</td><td>Stier</td><td>Wassermann</td><td>Skorpion</td></tr>
+<tr><th>Veränderlich<br><small>passt sich an</small></th><td>Schütze</td><td><b>Jungfrau</b><br><small>Mika</small></td><td>Zwillinge</td><td><b>Fische</b><br><small>G.</small></td></tr></table>
+<p>Zeichen der gleichen Qualität bilden ein Kreuz: Sie stehen zueinander im <b>Quadrat</b> (90°) oder in <b>Opposition</b> (180°).</p>
+<div class="note">Jungfrau und Fische sind beide veränderlich. Deshalb trifft Uranus, der gerade durch die Zwillinge läuft, Euch beide.</div>`},
+
+{art:'asc',html:`<p class="eyebrow">Der Startpunkt</p><h2>Der Aszendent</h2>
+<p>Der Aszendent (AC) ist das Zeichen, das im Moment Deiner Geburt am <b>östlichen Horizont</b> aufging.</p>
+<p>Weil die Erde sich dreht, steigt etwa alle zwei Stunden ein neues Zeichen auf. Deshalb braucht man für ihn die <b>Geburtszeit</b> und den <b>Geburtsort</b>.</p>
+<p>Er beschreibt, wie Du auf die Welt zugehst – und er legt fest, wo das <b>1. Haus</b> beginnt. Im Horoskop liegt er links, denn so sieht man den Himmel mit Blick nach Süden: Osten links.</p>
+<div class="note">Du bist kurz nach Sonnenaufgang geboren. Um 7:00 Uhr stand der Aszendent bei etwa 28° Jungfrau, direkt neben Deiner Sonne: doppelt Jungfrau, die Sonne gerade aufgegangen. Ab etwa 7:12 Uhr wäre es schon Waage. Die genaue Minute aus der Geburtsurkunde entscheidet.</div>`},
+
+{art:'houses',html:`<p class="eyebrow">Wo im Leben?</p><h2>Die zwölf Häuser</h2>
+<p>Die Häuser teilen das Horoskop in zwölf Lebensbereiche. Sie beginnen am Aszendenten und laufen gegen den Uhrzeigersinn. Die Zeichen sagen, <em>wie</em> etwas ist – die Häuser, <em>wo</em> es sich zeigt.</p>
+<table><tr><td><b>1</b> Ich, Auftreten</td><td><b>7</b> Partnerschaft, das Du</td></tr>
+<tr><td><b>2</b> Selbstwert, Besitz</td><td><b>8</b> Intimität, Verschmelzung, Geteiltes</td></tr>
+<tr><td><b>3</b> Sprache, Alltagswege</td><td><b>9</b> Sinn, Weite, Reisen</td></tr>
+<tr><td><b>4</b> Zuhause, Familie, Wurzeln</td><td><b>10</b> Beruf, Rolle</td></tr>
+<tr><td><b>5</b> Liebe, Spiel, Kinder</td><td><b>11</b> Freunde, Gemeinschaft</td></tr>
+<tr><td><b>6</b> Arbeit, Alltag, Gesundheit</td><td><b>12</b> Rückzug, Unbewusstes</td></tr></table>
+<div class="note">Gegenüberliegende Häuser bilden Achsen: 1–7 Ich und Du · 2–8 Meins und Unseres · 4–10 Zuhause und Welt · 6–12 Alltag und Rückzug.</div>`},
+
+{art:'ours',html:`<p class="eyebrow">Angewendet</p><h2>Eure Häuser gerade</h2>
+<p>Bei Dir zählen die Häuser ab dem Aszendenten Jungfrau. Bei G. nehmen wir die Fische als 1. Haus, bis wir ihre Geburtszeit kennen.</p>
+<table><tr><th>Planet jetzt</th><th>Mika</th><th>G.</th></tr>
+<tr><td><b>Saturn + Neptun</b><br>im Widder</td><td>8. Haus<br><small>Intimität, Geteiltes</small></td><td>2. Haus<br><small>Selbstwert, eigener Boden</small></td></tr>
+<tr><td><b>Jupiter</b> im Löwen<br><small>bis Juli 2027</small></td><td>12. Haus<br><small>Rückzug, Auftanken</small></td><td>6. Haus<br><small>Arbeit, Alltag</small></td></tr>
+<tr><td><b>Jupiter</b> in der Jungfrau<br><small>ab Ende Juli 2027</small></td><td>1. Haus<br><small>Ich, Aufbruch</small></td><td>7. Haus<br><small>Partnerschaft</small></td></tr>
+<tr><td><b>Uranus</b><br>in den Zwillingen</td><td>10. Haus<br><small>Beruf, Rolle</small></td><td>4. Haus<br><small>Zuhause, Familie</small></td></tr>
+<tr><td><b>Pluto</b><br>im Wassermann</td><td>6. Haus<br><small>Arbeit, Gesundheit</small></td><td>12. Haus<br><small>Inneres, Unbewusstes</small></td></tr></table>`},
+
+{art:'aspects',html:`<p class="eyebrow">Wie Planeten miteinander sprechen</p><h2>Die Aspekte</h2>
+<p>Aspekte sind Winkel zwischen zwei Planeten, gemessen auf dem Kreis. Die Idee kommt aus der Geometrie: Ptolemäus leitete sie aus der Teilung des Kreises ab.</p>
+<table><tr><td><b>Konjunktion 0°</b></td><td>verschmelzen, verstärken</td><td><span class="chip c-calm">je nach Planet</span></td></tr>
+<tr><td><b>Sextil 60°</b></td><td>Chance, Anregung</td><td><span class="chip c-easy">leicht</span></td></tr>
+<tr><td><b>Quadrat 90°</b></td><td>Reibung, Handlungsdruck</td><td><span class="chip c-hard">fordernd</span></td></tr>
+<tr><td><b>Trigon 120°</b></td><td>Fluss, Leichtigkeit</td><td><span class="chip c-easy">leicht</span></td></tr>
+<tr><td><b>Quincunx 150°</b></td><td>Nachjustieren, Unbehagen</td><td><span class="chip c-calm">unruhig</span></td></tr>
+<tr><td><b>Opposition 180°</b></td><td>Spiegel, Spannung, Ausgleich</td><td><span class="chip c-hard">fordernd</span></td></tr></table>
+<div class="note"><b>Orbis:</b> Ein Aspekt wirkt schon einige Grad vorher und nachher. Je genauer der Winkel, desto stärker.</div>`},
+
+{art:'tsquare',html:`<p class="eyebrow">Genauer hingeschaut</p><h2>Das Quadrat – und Euer T-Quadrat</h2>
+<p>Ein <b>Quadrat</b> ist ein 90°-Winkel: drei Zeichen Abstand. Die beiden Zeichen haben dieselbe Qualität, aber verschiedene Elemente. Sie wollen Verschiedenes – das reibt und drängt zum Handeln. Kein Unglück, eher ein Motor.</p>
+<p>Jungfrau und Fische stehen sich gegenüber, in <b>Opposition</b>. Kommt Uranus in den Zwillingen dazu, entsteht ein <b>T-Quadrat</b>: Er drückt auf Eure gemeinsame Achse.</p>
+<ul><li>Jungfrau (Erde): Ordnung, Sicherheit, Klarheit</li><li>Fische (Wasser): Hingabe, Weite, Gefühl</li><li>Uranus in den Zwillingen (Luft) ruft dazwischen: Freiheit, Neues, Bewegung!</li></ul>
+<div class="note">Genau wird es bei G. etwa 2028 bis Anfang 2029, bei Dir erst um 2031/32. Ihr kommt also nicht gleichzeitig ins Schwimmen.</div>`},
+
+{art:'transit',html:`<p class="eyebrow">Wie Zeit ins Horoskop kommt</p><h2>Transite</h2>
+<p>Dein Geburtshoroskop ist eine Momentaufnahme. Es bleibt fest – der Himmel aber dreht sich weiter.</p>
+<p>Wenn ein heutiger Planet einen Winkel zu einem Planeten in Deinem Geburtshoroskop bildet, heißt das <b>Transit</b>.</p>
+<p>Langsame Planeten bleiben lange. Und weil sie von der Erde aus zeitweise rückwärts zu laufen scheinen (<em>rückläufig</em>), berühren sie einen Punkt oft dreimal.</p>
+<div class="note">Beispiel: Saturn lief von 2023 bis Anfang 2026 durch die Fische – über G.s Sonne und gegenüber Deiner.</div>`},
+
+{art:'storm',html:`<p class="eyebrow">Rückblick 2023 bis Anfang 2026</p><h2>Im Kern getroffen</h2>
+<p>Stell Dir Dein Horoskop als Haus vor. Ein harter Aspekt zur <b>Sonne</b> ist Wetter, das aufs <b>Fundament</b> trifft. Ein Planet in einem <b>Haus</b> ist Arbeit in einem einzelnen Zimmer.</p>
+<h3>Bei Dir</h3><p>Saturn und Neptun standen gleichzeitig gegenüber Deiner Sonne, 2025 beide auf einmal. Prüfung und Orientierungsverlust zusammen – erlebt über die Partnerschaft, Dein 7. Haus. Dazu kam Pluto im 6. Haus: Umbau von Arbeit und Alltag.</p>
+<h3>Bei G.</h3><p>Saturn stand direkt auf ihrer Sonne: eine Reifeprüfung im Kern. Was trägt? Wer bin ich?</p>
+<div class="note">Ihr habt Euch mitten in dieser Zeit kennengelernt. Eure Beziehung ist unter Sturm gewachsen.</div>`},
+
+{art:'calm',html:`<p class="eyebrow">Erste Hälfte 2027</p><h2>Umbau in zwei Zimmern</h2>
+<p>Keiner der schweren Planeten bildet einen engen Aspekt zu Euren Sonnen. Das <b>Fundament ist frei</b>. Gearbeitet wird in einzelnen Zimmern.</p>
+<table><tr><th></th><th>2023 – Anf. 2026</th><th>1. Hälfte 2027</th></tr>
+<tr><td><b>Mika</b></td><td>Saturn + Neptun gegenüber der Sonne<br><span class="chip c-hard">Kern</span></td><td>Saturn + Neptun im 8. Haus, Jupiter im 12.<br><span class="chip c-calm">Zimmer</span></td></tr>
+<tr><td></td><td>Druck, Prüfung, Nebel</td><td>Ordnen, Nähe neu regeln, auftanken</td></tr>
+<tr><td><b>G.</b></td><td>Saturn auf der Sonne<br><span class="chip c-hard">Kern</span></td><td>Saturn + Neptun im 2. Haus, Jupiter im 6.<br><span class="chip c-calm">Zimmer</span></td></tr>
+<tr><td></td><td>Reifeprüfung</td><td>eigener Boden, Arbeit, Selbstwert</td></tr></table>
+<h3>Dein Zimmer 8</h3><p>Saturn fragt nach klaren Formen und Absprachen in der Nähe. Neptun macht sehnsüchtig und manchmal unscharf. Gut tun: ein Rahmen, Ehrlichkeit, Langsamkeit.</p>
+<h3>Dein Zimmer 12</h3><p>Jupiter im Rückzugshaus: Stille, Schlaf, Innenschau tun gut. Es ist die Vorbereitung auf Deinen Aufbruch im Sommer.</p>
+<h3>Ein Impuls im Februar</h3><p>Die Sonnenfinsternis am 6. Februar 2027 im Wassermann fällt in Dein 6. Haus: ein Neustart im Alltag, bei Arbeit und Gesundheit.</p>
+<div class="note">Kurz gesagt: Davor Sturm aufs Fundament. Jetzt Baustelle in zwei Zimmern – und ab Ende Juli geht das Licht im ganzen Haus an.</div>`},
+
+{art:'uranus',html:`<p class="eyebrow">Ausblick 2028 bis Anfang 2029</p><h2>G.s Uranus-Thema</h2>
+<p><b>Uranus</b> ist der Planet des Erwachens: Freiheit, Eigenständigkeit, Plötzliches, alles Neue. Wo er hinkommt, wird es unruhig, und was eng ist, will aufgebrochen werden.</p>
+<p>Im <b>Quadrat zur Fische-Sonne</b> fragt er: Wer bin ich, wenn ich mich nicht anpasse? Typisch sind ein starkes Bedürfnis nach Freiraum, Lust auf Neues, Ungeduld mit Routinen und manchmal überraschende Entscheidungen.</p>
+<p>Er kommt bei G. aus dem <b>4. Haus</b>: Zuhause, Familie, Wurzeln. Bewegung ist dort am wahrscheinlichsten – ein Umzug, die Familiengründung, ein neuer Blick auf die eigene Herkunft.</p>
+<p>Weil Uranus rückläufig wird, kommt das Thema in bis zu drei Wellen, verteilt über etwa ein Jahr.</p>
+<h3>Was Dir hilft</h3><ul><li>Uranus lässt sich nicht festhalten, aber gut begleiten.</li><li>Feste Rituale für Euch zwei und echte Experimentierfelder für sie.</li><li>Raum geben, ohne Dich selbst aufzugeben.</li></ul>
+<div class="note">2028 steht Dir Saturn im Trigon bei. Du kannst der ruhende Pol sein – und um 2031/32, bei Deinem eigenen Uranus-Quadrat, ist sie dran.</div>`},
+
+{art:'road',html:`<p class="eyebrow">Alles auf einen Blick</p><h2>Eure Zeitleiste</h2>
+<table><tr><th>Zeit</th><th>Mika</th><th>G.</th></tr>
+<tr><td><b>2023 – Anf. 2026</b></td><td>Saturn + Neptun gegenüber <span class="chip c-hard">fordernd</span></td><td>Saturn auf der Sonne <span class="chip c-hard">fordernd</span></td></tr>
+<tr><td><b>2026 – Mitte 2027</b></td><td>8. + 12. Haus: ordnen, auftanken <span class="chip c-calm">unruhig</span></td><td>2. Haus: eigener Boden <span class="chip c-calm">ruhiger</span></td></tr>
+<tr><td><b>Aug. 2027 – Aug. 2028</b></td><td>Jupiter über der Sonne: Aufbruch <span class="chip c-easy">leicht</span></td><td>Jupiter gegenüber: Rückenwind für die Partnerschaft <span class="chip c-easy">leicht</span></td></tr>
+<tr><td><b>ab April 2028</b></td><td>Saturn im Trigon <span class="chip c-stable">stabil</span></td><td>Saturn im Sextil <span class="chip c-stable">stabil</span></td></tr>
+<tr><td><b>2028 – Anf. 2029</b></td><td>ruhender Pol</td><td>Uranus-Quadrat: Freiheit, Umbruch <span class="chip c-hard">bewegt</span></td></tr>
+<tr><td><b>um 2031/32</b></td><td>Uranus-Quadrat <span class="chip c-hard">bewegt</span></td><td>–</td></tr></table>`},
+
+{art:'read',html:`<p class="eyebrow">Zum Mitnehmen</p><h2>So liest Du einen Satz am Himmel</h2>
+<div class="formula"><span>Planet</span><i>+</i><span>Haus</span><i>+</i><span>Aspekt</span><i>=</i><span>Satz</span></div>
+<ul><li><b>Saturn</b> (Prüfung) im <b>8. Haus</b> (Nähe) → Nähe braucht klare, ehrliche Formen.</li>
+<li><b>Jupiter</b> (Wachstum) in <b>Konjunktion</b> mit Deiner Sonne (Kern) → ein Aufbruchsjahr.</li>
+<li><b>Uranus</b> (Freiheit) im <b>Quadrat</b> (Reibung) zu G.s Sonne, aus dem <b>4. Haus</b> (Zuhause) → Bewegung rund ums Zuhause.</li></ul>
+<h3>Nächste Schritte</h3><p>Mit Euren genauen Geburtszeiten kommen Mond, Venus und Mars dazu, die genauen Häuser und ein Vergleich Eurer beiden Horoskope.</p>
+<div class="note">Gute Reise durch den Himmel ✦</div>`}
+];
+
+/* ---------- Steuerung ---------- */
+const art=document.getElementById('art'),panel=document.getElementById('panel'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),bar=document.querySelector('#bar i');
+let i=Math.min(Math.max(parseInt(location.hash.slice(1))-1||0,0),SCREENS.length-1);
+function show(n){i=Math.min(Math.max(n,0),SCREENS.length-1);const s=SCREENS[i];
+ art.innerHTML=ART[s.art]();panel.innerHTML=`<div class="in">${s.html}</div>`;panel.scrollTop=0;
+ count.textContent=`${i+1} / ${SCREENS.length}`;bar.style.width=`${(i+1)/SCREENS.length*100}%`;
+ prev.disabled=i==0;next.textContent=i==SCREENS.length-1?'Von vorn ›':'Weiter ›';
+ history.replaceState(null,'',`#${i+1}`)}
+prev.onclick=()=>show(i-1);
+next.onclick=()=>show(i==SCREENS.length-1?0:i+1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+let x0=null,y0=null;
+art.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+art.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1));x0=null});
+show(i);
+</script>
+</body>
+</html>
