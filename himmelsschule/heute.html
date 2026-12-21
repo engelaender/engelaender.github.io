@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script src="astronomy.min.js"></script>
+<script src="wer.js"></script>
 <style>
 :root{--cream:#fbeee0;--rose:#f2a7a0;--peach:#f7c59f;--sun:#ffcc3d;--ultra:#24348a;--night:#141d4a;--deep:#0c1233;--earth:#9cc59a;--terra:#e8826a;--water:#a9beeb;--air:#f5d877;--fire:#f0a58f;
 --head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:dark}
@@ -76,13 +77,15 @@ const SIGNS=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Sk
 const GLYPH=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
 const ELEM=['Feuer','Erde','Luft','Wasser'];
 const MOONSIGN=['mutig, spontan, ungeduldig','gemütlich, sinnlich, genussvoll','neugierig, gesprächig, zerstreut','weich, fürsorglich, häuslich','warm, verspielt, will strahlen','ordnend, praktisch, genau','harmoniebedürftig, gesellig, ästhetisch','tief, intensiv, ehrlich','abenteuerlustig, optimistisch, frei','konzentriert, ernst, zielstrebig','eigenwillig, freundschaftlich, originell','verträumt, einfühlsam, durchlässig'];
-const HOUSE=['Dich selbst, Dein Auftreten und Deinen Körper','Geld, Besitz und Deinen Selbstwert','Gespräche, Nachrichten und kurze Wege','Zuhause, Familie und Rückzug','Liebe, Spiel, Kreativität und Freude','Alltag, Arbeit und Deine Kraft','Partnerschaft und das Gegenüber','Nähe, Intimität und Geteiltes','Lernen, Reisen und große Fragen','Beruf, Rolle und Deinen Weg','Freunde, Gemeinschaft und Zukunftspläne','Ruhe, Innenschau und Träume'];
-const MOONHOUSE=['Du stehst heute selbst im Mittelpunkt. Achte auf Deinen Körper und zeig Dich.','Gönn Dir etwas Gutes und schau, was Dir wirklich Wert gibt.','Ein guter Tag für Gespräche, Nachrichten und kleine Wege.','Zuhause tanken: kochen, aufräumen, gemütlich sein.','Spiel, Liebe und Kreativität haben heute Vorfahrt.','Ordnung im Alltag tut gut. Erledige eins nach dem anderen.','Das Gegenüber ist wichtig: Zeit zu zweit, zuhören, verhandeln.','Ein Tag für Tiefe, Ehrlichkeit und Nähe.','Weite tut gut: lernen, lesen, raus, Pläne schmieden.','Deine Rolle und Deine Ziele stehen im Licht.','Freunde, Gruppe, Netzwerk: Gemeinschaft nährt Dich.','Rückzug erlaubt: träumen, schlafen, nach innen hören.'];
+const HOUSE=['Ich, Auftreten und Körper','Geld, Besitz und Selbstwert','Gespräche, Nachrichten und kurze Wege','Zuhause, Familie und Rückzug','Liebe, Spiel, Kreativität und Freude','Alltag, Arbeit und Kraft','Partnerschaft und das Gegenüber','Nähe, Intimität und Geteiltes','Lernen, Reisen und große Fragen','Beruf, Rolle und Lebensweg','Freunde, Gemeinschaft und Zukunftspläne','Ruhe, Innenschau und Träume'];
+const MOONHOUSE=['Im Mittelpunkt: Auftreten und Körper. Ein guter Tag, sich zu zeigen.','Sich etwas Gutes gönnen und spüren, was wirklich Wert hat.','Ein guter Tag für Gespräche, Nachrichten und kleine Wege.','Zuhause tanken: kochen, aufräumen, gemütlich sein.','Spiel, Liebe und Kreativität haben heute Vorfahrt.','Ordnung im Alltag tut gut: eins nach dem anderen.','Das Gegenüber ist wichtig: Zeit zu zweit, zuhören, verhandeln.','Ein Tag für Tiefe, Ehrlichkeit und Nähe.','Weite tut gut: lernen, lesen, raus, Pläne schmieden.','Rolle und Ziele stehen im Licht.','Freunde, Gruppe, Netzwerk: Gemeinschaft nährt.','Rückzug erlaubt: träumen, schlafen, nach innen hören.'];
 const PL={Sonne:'die Sonne',Mond:'der Mond',Merkur:'Merkur',Venus:'Venus',Mars:'Mars',Jupiter:'Jupiter',Saturn:'Saturn',Uranus:'Uranus',Neptun:'Neptun',Pluto:'Pluto'};
 const GOOD={Sonne:'Energie und Sichtbarkeit',Mond:'gute Stimmung und Verbundenheit',Merkur:'klare Gespräche und gute Ideen',Venus:'Zärtlichkeit, Schönes und Versöhnung',Mars:'Schwung, Mut und Lust',Jupiter:'Zuversicht, Glück und Großzügigkeit',Saturn:'Festigkeit, Verlässlichkeit und Ordnung',Uranus:'frische Ideen und befreiende Überraschungen',Neptun:'Fantasie, Musik, Kunst und Mitgefühl',Pluto:'Tiefe, Ehrlichkeit und innere Kraft'};
 const HARD={Sonne:'Reibung ums Ego',Mond:'Launen und Empfindlichkeit',Merkur:'Missverständnisse, also lieber zweimal nachfragen',Venus:'Empfindlichkeit in Liebe oder Geld',Mars:'Gereiztheit und Ungeduld',Jupiter:'die Neigung zu übertreiben',Saturn:'Druck, Pflicht und Müdigkeit',Uranus:'Unruhe und plötzliche Wendungen',Neptun:'Unschärfe und Tagträume',Pluto:'Machtfragen und starke Gefühle'};
-const TIPHARD={Sonne:'Lass anderen auch Raum.',Mond:'Sei sanft mit Dir.',Merkur:'Wichtiges schriftlich festhalten.',Venus:'Nicht alles persönlich nehmen.',Mars:'Bewegung statt Streit.',Jupiter:'Maß halten.',Saturn:'Pausen einplanen, eins nach dem anderen.',Uranus:'Flexibel bleiben, nichts erzwingen.',Neptun:'Nichts Wichtiges unterschreiben, viel trinken, früh schlafen.',Pluto:'Ehrlich sein, ohne zu drängen.'};
-const POINT={Sonne:'Deinen Kern',Mond:'Dein Gefühl',Merkur:'Dein Denken',Venus:'Deine Liebe',Mars:'Deinen Antrieb',Jupiter:'Dein Vertrauen',Saturn:'Deine Struktur',AC:'Dein Auftreten',MC:'Deinen Lebensweg'};
+const TIPHARD={Sonne:'Anderen auch Raum lassen.',Mond:'Sanft mit sich sein.',Merkur:'Wichtiges schriftlich festhalten.',Venus:'Nicht alles persönlich nehmen.',Mars:'Bewegung statt Streit.',Jupiter:'Maß halten.',Saturn:'Pausen einplanen, eins nach dem anderen.',Uranus:'Flexibel bleiben, nichts erzwingen.',Neptun:'Nichts Wichtiges unterschreiben, früh schlafen.',Pluto:'Ehrlich sein, ohne zu drängen.'};
+const POINT={Sonne:['Kern','m'],Mond:['Gefühl','n'],Merkur:['Denken','n'],Venus:['Liebe','f'],Mars:['Antrieb','m'],Jupiter:['Vertrauen','n'],Saturn:['Struktur','f'],AC:['Auftreten','n'],MC:['Lebensweg','m']};
+function poss(key,g){const me=key==window.WER;const st=me?'Dein':key=='greta'?'ihr':'sein';return st+({m:'en',n:'',f:'e'}[g])}
+const ptxt=(key,pt)=>poss(key,POINT[pt][1])+' '+POINT[pt][0];
 const ASP=[[0,'☌','Konjunktion','mix'],[60,'⚹','Sextil','easy'],[90,'□','Quadrat','hard'],[120,'△','Trigon','easy'],[180,'☍','Opposition','hard']];
 const VERB={0:'trifft',60:'unterstützt',90:'reibt sich an',120:'beschenkt',180:'spiegelt'};
 const ORB={Mond:4,Sonne:1.5,Merkur:1.5,Venus:1.5,Mars:1.5,Jupiter:1.5,Saturn:1.5,Uranus:1.2,Neptun:1.2,Pluto:1.2};
@@ -108,13 +111,14 @@ function moonPhase(d){const p=A.MoonPhase(d);const names=[[22.5,'🌑','Neumond:
 function weather(as){let s=0;for(const x of as){const w=SLOW.includes(x.tp)?.5:x.tp=='Mond'?1:1.5;s+=x.q=='easy'?w:-w}return s>2?['☀','sonnig']:s>0.5?['🌤','heiter']:s>-0.5?['⛅','gemischt']:s>-2?['🌥','wolkig']:['🌧','bewegt']}
 
 /* ===== Texte ===== */
-function line(x,you=true){const g=x.q=='easy';
+function line(x,key){const g=x.q=='easy';
  const head=`${x.tp} ${x.g} ${x.pt=='AC'||x.pt=='MC'?x.pt:x.pt}`;
- const body=`${PL[x.tp][0].toUpperCase()+PL[x.tp].slice(1)} ${VERB[x.a]} ${POINT[x.pt]}${x.tp!='Mond'?', aus dem Bereich '+HOUSE[x.h-1]:''}. ${g?'Das bringt '+GOOD[x.tp]+'.':'Achte auf '+HARD[x.tp]+'. '+TIPHARD[x.tp]}`;
+ const body=`${PL[x.tp][0].toUpperCase()+PL[x.tp].slice(1)} ${VERB[x.a]} ${ptxt(key,x.pt)}${x.tp!='Mond'?', aus dem Bereich '+HOUSE[x.h-1]:''}. ${g?'Das bringt '+GOOD[x.tp]+'.':'Achte auf '+HARD[x.tp]+'. '+TIPHARD[x.tp]}`;
  return `<div class="card"><div class="h">${head}<span class="tag t-${x.q}">${g?'leicht':'fordernd'}</span></div><p style="margin:0">${body}</p><small>${x.name} · Orbis ${x.orb.toFixed(1)}° · ${x.app?'wird stärker':'klingt ab'}</small></div>`}
 
 /* ===== Anzeige ===== */
-let tab='wir';let D=startDate();
+let tab=window.WER||'wir';
+document.addEventListener('wer',e=>{tab=e.detail;render()});let D=startDate();
 function startDate(){const h=location.hash.match(/(\d{4})-(\d\d)-(\d\d)/);const t=h?new Date(+h[1],h[2]-1,+h[3],12):new Date();t.setHours(12,0,0,0);return t}
 const fmt=d=>d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -130,10 +134,10 @@ function topArt(S){const m=sign(S.Mond.lon),ph=moonPhase(D);let st='';for(let k=
 
 function personView(key,S,S2){const p=PEOPLE[key],as=aspects(S,S2,p),mh=house(S.Mond.lon,p.cusps),w=weather(as);
  const slow=as.filter(x=>SLOW.includes(x.tp)),fast=as.filter(x=>!SLOW.includes(x.tp));
- return `<h2>${p.name} · Tageshoroskop</h2><p class="weather">${w[0]} ${w[1]}</p>
+ return `<h2>${key==window.WER?'Dein Tageshoroskop':(key=='greta'?'G.s':'Mikas')+' Tageshoroskop'}</h2><p class="weather">${w[0]} ${w[1]}</p>
  <div class="card"><div class="h">Mond im ${mh}. Haus</div><p style="margin:0">${MOONHOUSE[mh-1]}</p><small>Er berührt heute ${HOUSE[mh-1]}.</small></div>
- <h3>Was heute wirkt</h3>${fast.length?fast.map(x=>line(x)).join(''):'<p>Ein ruhiger Tag ohne enge Tagesaspekte. Gut, um einfach da zu sein.</p>'}
- <h3>Großwetterlage</h3>${slow.length?slow.map(x=>line(x)).join(''):'<p>Gerade kein langsamer Planet in engem Kontakt. Der Hintergrund ist ruhig.</p>'}`}
+ <h3>Was heute wirkt</h3>${fast.length?fast.map(x=>line(x,key)).join(''):'<p>Ein ruhiger Tag ohne enge Tagesaspekte. Gut, um einfach da zu sein.</p>'}
+ <h3>Großwetterlage</h3>${slow.length?slow.map(x=>line(x,key)).join(''):'<p>Gerade kein langsamer Planet in engem Kontakt. Der Hintergrund ist ruhig.</p>'}`}
 
 function pairView(S,S2){const am=aspects(S,S2,PEOPLE.mika),ag=aspects(S,S2,PEOPLE.greta),wm=weather(am),wg=weather(ag),w=weather(am.concat(ag));
  const hm=house(S.Mond.lon,PEOPLE.mika.cusps),hg=house(S.Mond.lon,PEOPLE.greta.cusps);
@@ -141,7 +145,7 @@ function pairView(S,S2){const am=aspects(S,S2,PEOPLE.mika),ag=aspects(S,S2,PEOPL
  const bonds=[];for(const[n]of BODIES){for(const b of BOND){const dist=Math.abs(((S[n].lon-b.lon+540)%360)-180);for(const[a,g,name,q]of ASP){if(Math.abs(dist-a)<=Math.min(ORB[n],2)){bonds.push({n,g,name,q,b,qq:q=='mix'?(['Saturn','Pluto','Neptun','Uranus','Mars'].includes(n)?'hard':'easy'):q})}}}}
  const me=sign(S.Mond.lon)%4;const elemTip=['Etwas zusammen unternehmen: raus, bewegen, lachen.','Zusammen kochen, genießen, kuscheln.','Reden, spielen, Ideen spinnen, Freunde treffen.','Nähe und Gefühl: ehrlich miteinander sein, zuhören, Musik.'][me];
  return `<h2>Ihr zwei · Paarhoroskop</h2><p class="weather">${w[0]} Paarwetter: ${w[1]}</p>
- <div class="card"><div class="h">Der Mond verbindet Euch</div><p>Für Mika steht er im <b>${hm}. Haus</b>: ${MOONHOUSE[hm-1].replace(/\bDu\b/g,'Er').replace(/\bDich\b/g,'sich').replace(/\bDir\b/g,'ihm').replace(/\bDein(e|en|em|er)?\b/g,(m,s)=>'Sein'+(s||''))}</p><p style="margin:0">Für G. im <b>${hg}. Haus</b>: ${MOONHOUSE[hg-1]}</p></div>
+ <div class="card"><div class="h">Der Mond verbindet Euch</div><p>Für Mika steht er im <b>${hm}. Haus</b>: ${MOONHOUSE[hm-1]}</p><p style="margin:0">Für G. im <b>${hg}. Haus</b>: ${MOONHOUSE[hg-1]}</p></div>
  <div class="card"><div class="h">Euer Tipp für heute</div><p style="margin:0">Mond im ${ELEM[me]}zeichen ${SIGNS[sign(S.Mond.lon)]}: ${elemTip}</p></div>
  <h3>Eure Verbindungspunkte</h3>${bonds.length?bonds.map(x=>`<div class="card"><div class="h">${x.n} ${x.g} Euer Punkt<span class="tag t-${x.qq}">${x.name}</span></div><p style="margin:0">${PL[x.n][0].toUpperCase()+PL[x.n].slice(1)} berührt <b>${x.b.name}</b>. ${x.b.txt}. ${x.qq=='hard'?'Gut, behutsam miteinander zu sein.':'Ein schöner Moment, das zu feiern.'}</p></div>`).join(''):'<p>Heute keine engen Kontakte zu Euren gemeinsamen Punkten.</p>'}
  <h3>Liebe und Lust</h3>${love.length?love.map(x=>`<p>${x.who?'<b>G.</b>':'<b>Mika</b>'}: ${x.tp} ${x.g} ${x.pt} – ${x.q=='easy'?GOOD[x.tp]:HARD[x.tp]}.</p>`).join(''):'<p>Kein enger Planetenkontakt zu Venus, Mars oder Mond. Eure Liebe läuft im eigenen Rhythmus.</p>'}
@@ -155,7 +159,7 @@ function render(){const S=sky(D),S2=sky(addDays(D,1));history.replaceState(null,
  document.getElementById('main').innerHTML=`<p class="eyebrow">Himmelsschule · Tageshoroskop</p><h1>${fmt(D)}</h1>
  <div class="datebar"><button onclick="D=addDays(D,-1);render()" aria-label="Vortag">‹</button><button class="today" onclick="D=startToday();render()">Heute</button><button onclick="D=addDays(D,1);render()" aria-label="Nächster Tag">›</button>
  <input type="date" value="${iso(D)}" min="1900-01-01" max="2100-12-31" onchange="if(this.value){const[a,b,c]=this.value.split('-');D=new Date(+a,b-1,+c,12);render()}"></div>
- <div class="tabs"><button class="${tab=='wir'?'on':''}" onclick="tab='wir';render()">Wir</button><button class="${tab=='mika'?'on':''}" onclick="tab='mika';render()">Mika</button><button class="${tab=='greta'?'on':''}" onclick="tab='greta';render()">G.</button></div>
+ <div class="tabs">${[window.WER||'mika','wir',window.WER=='greta'?'mika':'greta'].map(k=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()">${k=='wir'?'Wir':k==window.WER?'Ich':(k=='greta'?'G.':'Mika')}</button>`).join('')}</div>
  <div class="week">${wk}</div>
  <h3>Der Himmel heute</h3><p>${ph[1]} ${ph[2]}. Der Mond ist ${MOONSIGN[sign(S.Mond.lon)]}.${rx.length?' Rückläufig: '+rx.join(', ')+'.':''}</p>
  <div class="sky">${BODIES.map(([n])=>`<div>${n}<br><b>${deg(S[n].lon)}° ${GLYPH[sign(S[n].lon)]} ${SIGNS[sign(S[n].lon)]}</b>${S[n].rx?' ℞':''}</div>`).join('')}</div>

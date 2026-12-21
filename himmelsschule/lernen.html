@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="wer.js"></script>
 <style>
 :root{--cream:#fbeee0;--rose:#f2a7a0;--peach:#f7c59f;--sun:#ffcc3d;--ultra:#24348a;--night:#141d4a;--deep:#0c1233;--earth:#9cc59a;--terra:#e8826a;--water:#a9beeb;
 --head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:dark}
@@ -171,6 +172,19 @@ const LEX=[
 {g:'♅',n:'Uranus',c:'#9cc59a',r:13,orb:3,per:'84 Jahre, etwa 7 Jahre pro Zeichen',sec:30687,rul:'Wassermann',key:'Freiheit, Umbruch, Überraschung, Erfindung',ch:'modern meist Stirn-Chakra (nicht klassisch)',sh:'Wo will ich frei sein?',mika:'Steinbock, 3. Haus',greta:'Wassermann, 6. Haus',tip:'Uranus wurde 1781 entdeckt, im Zeitalter der Revolutionen. Darum steht er für Umbruch.'},
 {g:'♆',n:'Neptun',c:'#a9beeb',r:13,orb:3,per:'165 Jahre, etwa 14 Jahre pro Zeichen',sec:60190,rul:'Fische',key:'Sehnsucht, Traum, Auflösung, Intuition, Kunst',ch:'modern meist Kronen-Chakra (nicht klassisch)',sh:'Wonach sehne ich mich?',mika:'Steinbock, 4. Haus',greta:'Steinbock, 6. Haus',tip:'Neptun macht weich und durchlässig: Kunst und Musik sind seine besten Ventile.'},
 {g:'♇',n:'Pluto',c:'#f2a7a0',r:7,orb:3,per:'248 Jahre, 12 bis 30 Jahre pro Zeichen',sec:90560,rul:'Skorpion',key:'Tiefe, Macht, Verwandlung, Tod und Neugeburt',ch:'modern meist Wurzel-Chakra (nicht klassisch)',sh:'Was will in mir sterben, damit Neues wachsen kann?',mika:'Skorpion, 2. Haus',greta:'Schütze, 4. Haus',tip:'Astronomisch ist Pluto seit 2006 ein Zwergplanet. Astrologisch bleibt er ein Großer.'}];
+
+function chakra(){const CH=[['Krone','Sahasrara','#b79ce8','☉','Sonne','–'],['Stirn','Ajna','#7f8fe0','☽','Mond','♅ Uranus'],['Hals','Vishuddha','#7fc4e8','☿','Merkur','☿ Merkur'],['Herz','Anahata','#9cc59a','♀','Venus','♀ Venus'],['Solarplexus','Manipura','#ffcc3d','♂','Mars','☉ Sonne'],['Sakral','Svadhisthana','#f7a86a','♃','Jupiter','☽ Mond'],['Wurzel','Muladhara','#e8826a','♄','Saturn','♂ Mars · ♇ Pluto']];
+ let st='';for(let k=0;k<40;k++){st+=`<circle cx="${(k*97)%400}" cy="${(k*53)%170}" r="${k%5?1:1.8}" fill="#fbeee0" opacity="${.3+(k%4)/6}"/>`}
+ let fig=`<g transform="translate(200 0)"><circle cx="0" cy="30" r="14" fill="#24348a"/><path d="M-26 165 Q-30 70 0 52 Q30 70 26 165Z" fill="#24348a"/><path d="M-22 70 Q-60 110 -70 150 M22 70 Q60 110 70 150" stroke="#24348a" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+ const ys=[16,31,58,82,104,126,150];CH.forEach((c,k)=>{fig+=`<circle cy="${ys[k]}" r="7" fill="${c[2]}"><animate attributeName="r" values="6;8.5;6" dur="3s" begin="${k*.35}s" repeatCount="indefinite"/></circle><text x="${k%2?-48:48}" y="${ys[k]+6}" text-anchor="middle" font-size="18" fill="${c[2]}" font-family="serif">${c[3]}</text>`});fig+='</g>';
+ top_.innerHTML=`<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Figur mit sieben leuchtenden Chakren von der Wurzel bis zur Krone, daneben die zugeordneten Planetensymbole"><rect width="400" height="170" fill="#0c1233"/>${st}${fig}</svg>`;
+ main.innerHTML=`<div class="in"><p class="eyebrow">Planeten-Lexikon · Extra</p><h2>Planeten und Chakren</h2>
+ <p>Viele verbinden die sieben klassischen Planeten mit den sieben Chakren, den Energiezentren des Körpers aus der indischen Yoga-Lehre. Von unten nach oben: vom langsamsten Planeten (Saturn) zum hellsten Licht (Sonne).</p>
+ <table style="width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px"><tr><th style="text-align:left;padding:6px;color:var(--peach)">Chakra</th><th style="text-align:left;padding:6px;color:var(--peach)">klassisch</th><th style="text-align:left;padding:6px;color:var(--peach)">modern oft</th></tr>
+ ${CH.map(c=>`<tr style="border-top:1px solid rgba(251,238,224,.18)"><td style="padding:6px"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${c[2]};margin-right:6px"></span><b>${c[0]}</b><br><small>${c[1]}</small></td><td style="padding:6px">${c[3]} ${c[4]}</td><td style="padding:6px">${c[5]}</td></tr>`).join('')}</table>
+ <div class="note"><b>Hinweis:</b> Diese Zuordnung ist <em>keine</em> alte astrologische Lehre. Sie entstand erst im 19. und 20. Jahrhundert, als westliche Esoterik (vor allem die Theosophie) indische Chakren-Lehre und Astrologie verband. Es gibt mehrere, teils widersprüchliche Systeme. In der klassischen Astrologie und in der indischen Astrologie (Jyotish) spielt sie kaum eine Rolle. Nimm sie als schönes Bild zum Nachspüren, nicht als feste Regel.</div>
+ <h3>So kannst Du damit spielen</h3><p>Steht ein Planet gerade unter Druck (etwa Saturn im Quadrat), kannst Du in das zugehörige Chakra hineinspüren: Bei Saturn die Wurzel, also Boden, Sicherheit, Körper. Bei Venus das Herz.</p>
+ <div class="row"><button class="btn" onclick="lex()">‹ Zum Lexikon</button><button class="btn ghost" onclick="home()">Übersicht</button></div></div>`;scrollTo(0,0)}
 function planetArt(L){const per=Math.max(4,Math.min(40,4+Math.log10(L.sec)*8));const R=[0,62,70,70][L.orb]||62;
  let st='';for(let k=0;k<40;k++){st+=`<circle cx="${(k*97)%400}" cy="${(k*53)%170}" r="${k%5?1:1.8}" fill="#fbeee0" opacity="${.3+(k%4)/6}"/>`}
  const body=`<circle r="${L.r}" fill="${L.c}"/>${L.ring?`<ellipse rx="${L.r*1.9}" ry="${L.r*.45}" fill="none" stroke="#f7c59f" stroke-width="3" transform="rotate(-18)"/>`:''}`;
@@ -181,20 +195,20 @@ function planetArt(L){const per=Math.max(4,Math.min(40,4+Math.log10(L.sec)*8));c
  <text x="40" y="60" font-size="44" fill="${L.c}" font-family="serif">${L.g}</text><text x="360" y="150" text-anchor="end" font-family="'Bebas Neue',Impact" font-size="30" fill="#ffcc3d">${L.n.toUpperCase()}</text></svg>`}
 function lex(){top_.innerHTML=topArt('☉','Planeten-Lexikon');
  main.innerHTML=`<div class="in"><p class="eyebrow">Lernmodus</p><h2>Planeten-Lexikon</h2><p>Tippe auf einen Planeten: Bild, Bedeutung, Chakra, wo er bei Euch steht, und drei Fragen zum Vertiefen.</p>
- <div class="levels">${LEX.map((L,k)=>`<button class="lv" onclick="planet(${k})"><span class="g" style="color:${L.c}">${L.g}</span><span><span class="t">${L.n}</span><small>${L.key.split(',').slice(0,3).join(',')}</small></span><span class="st">${(S.lex||{})[k]?'✦':''}</span></button>`).join('')}</div>
+ <div class="levels"><button class="lv" onclick="chakra()"><span class="g" style="color:#b79ce8">❂</span><span><span class="t">Planeten und Chakren</span><small>Übersicht mit Hinweis zur Herkunft</small></span><span class="st"></span></button>${LEX.map((L,k)=>`<button class="lv" onclick="planet(${k})"><span class="g" style="color:${L.c}">${L.g}</span><span><span class="t">${L.n}</span><small>${L.key.split(',').slice(0,3).join(',')}</small></span><span class="st">${(S.lex||{})[k]?'✦':''}</span></button>`).join('')}</div>
  <div class="row"><button class="btn ghost" onclick="home()">Übersicht</button></div></div>`;scrollTo(0,0)}
 function planet(k){const L=LEX[k];top_.innerHTML=planetArt(L);
  main.innerHTML=`<div class="in"><p class="eyebrow">Planeten-Lexikon · ${k+1} von ${LEX.length}</p><h2>${L.g} ${L.n}</h2>
  <p class="lead" style="font-size:18px"><em>${L.sh}</em></p>
  <div class="card"><p style="margin:0"><b>Steht für:</b> ${L.key}</p></div>
- <div class="card"><p style="margin:0 0 6px"><b>Umlauf:</b> ${L.per}</p><p style="margin:0 0 6px"><b>Herrscht über:</b> ${L.rul}</p><p style="margin:0"><b>Chakra:</b> ${L.ch}</p></div>
- <div class="card"><p style="margin:0 0 6px"><b>Bei Mika:</b> ${L.mika}</p><p style="margin:0"><b>Bei G.:</b> ${L.greta}</p></div>
+ <div class="card"><p style="margin:0 0 6px"><b>Umlauf:</b> ${L.per}</p><p style="margin:0 0 6px"><b>Herrscht über:</b> ${L.rul}</p><p style="margin:0"><b>Chakra:</b> ${L.ch} <a href="#" onclick="chakra();return false" style="font-size:14px">Was heißt das? ›</a></p></div>
+ <div class="card"><p style="margin:0 0 6px"><b>Bei Dir:</b> ${L[window.WER||'mika']}</p><p style="margin:0"><b>Bei ${window.WER=='greta'?'Mika':'G.'}:</b> ${L[window.WER=='greta'?'mika':'greta']}</p></div>
  <div class="note">${L.tip}</div>
  <div class="row"><button class="btn" onclick="pquiz(${k})">3 Fragen ›</button>${k>0?`<button class="btn ghost" onclick="planet(${k-1})">‹</button>`:''}${k<LEX.length-1?`<button class="btn ghost" onclick="planet(${k+1})">›</button>`:''}<button class="btn ghost" onclick="lex()">Alle</button></div></div>`;scrollTo(0,0)}
 function pquiz(k){const L=LEX[k],o=LEX.filter((_,j)=>j!=k);const w=f=>pick(o,3).map(f);
  const qs=[{q:`Wofür steht <b>${L.g} ${L.n}</b>?`,a:L.key,w:w(x=>x.key)},{q:`Über welches Zeichen herrscht <b>${L.n}</b>?`,a:L.rul,w:w(x=>x.rul)},
- {q:`Wie lange braucht <b>${L.n}</b> für eine Runde?`,a:L.per,w:w(x=>x.per)},{q:`Wo steht <b>${L.n}</b> bei ${Math.random()<.5?'Mika':'G.'}?`,a:null,w:null},{q:`Welches Chakra wird <b>${L.n}</b> zugeordnet?`,a:L.ch,w:w(x=>x.ch)}];
- const who=qs[3].q.includes('Mika')?'mika':'greta';qs[3].a=L[who];qs[3].w=pick(o.map(x=>x[who]).filter(x=>x!=L[who]),3);
+ {q:`Wie lange braucht <b>${L.n}</b> für eine Runde?`,a:L.per,w:w(x=>x.per)},{q:`Wo steht <b>${L.n}</b> bei ${Math.random()<.5?'Dir':'Deinem Gegenüber'}?`,a:null,w:null},{q:`Welches Chakra wird <b>${L.n}</b> zugeordnet?`,a:L.ch,w:w(x=>x.ch)}];
+ const me=window.WER||'mika';const who=qs[3].q.includes('bei Dir')?me:(me=='greta'?'mika':'greta');qs[3].q=qs[3].q.replace('Deinem Gegenüber',who=='greta'?'G.':'Mika');qs[3].a=L[who];qs[3].w=pick(o.map(x=>x[who]).filter(x=>x!=L[who]),3);
  cur='lex'+k;Q=pick(qs,3).filter(x=>new Set([x.a,...x.w]).size==4);if(Q.length<3)Q=qs.slice(0,3);qi=0;ok=0;ask()}
 
 /* ---------- Bilder ---------- */

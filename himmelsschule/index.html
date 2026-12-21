@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="wer.js"></script>
 <meta name="apple-mobile-web-app-title" content="Himmelsschule">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -288,6 +289,7 @@ const SCREENS=[
 {art:'cover',html:`<p class="eyebrow">Eine kleine Himmelsschule für Mika und G.</p><h1>Reise durch den Himmel</h1>
 <p class="lead">Tierkreis, Häuser, Aspekte – und was die Planeten gerade mit Dir und G. vorhaben.</p>
 <p>Achtzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten. Die Reise ist aus Mikas Blick erzählt, G.s Himmel ist in jeder Station dabei.</p>
+<div class="note gnote" hidden>Hallo G.! Diese Reise ist aus Mikas Blick erzählt: Mit „Du“ ist hier Mika gemeint, Du bist „G.“. Dein eigenes Tageshoroskop findest Du unter „Euer Himmel heute“, Deine Planeten im Lexikon unter „Deuten lernen“.</div>
 <div class="formula"><a href="heute.html" style="background:var(--sun);color:var(--night);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">☽ Euer Himmel heute</a><a href="lernen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✎ Deuten lernen</a><a href="spielen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✋ Himmel zum Anfassen</a></div>`},
 
 {art:'history',html:`<p class="eyebrow">Woher das kommt</p><h2>2.500 Jahre Himmelsbeobachtung</h2>
@@ -443,7 +445,8 @@ function show(n){i=Math.min(Math.max(n,0),SCREENS.length-1);const s=SCREENS[i];
  art.innerHTML=ART[s.art]();panel.innerHTML=`<div class="in">${s.html}</div>`;panel.scrollTop=0;
  count.textContent=`${i+1} / ${SCREENS.length}`;bar.style.width=`${(i+1)/SCREENS.length*100}%`;
  prev.disabled=i==0;next.textContent=i==SCREENS.length-1?'Von vorn ›':'Weiter ›';
- history.replaceState(null,'',`#${i+1}`)}
+ history.replaceState(null,'',`#${i+1}`);panel.querySelectorAll('.gnote').forEach(n=>n.hidden=window.WER!='greta')}
+document.addEventListener('wer',()=>show(i));
 prev.onclick=()=>show(i-1);
 next.onclick=()=>show(i==SCREENS.length-1?0:i+1);
 addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
