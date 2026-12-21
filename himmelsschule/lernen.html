@@ -108,7 +108,7 @@ make:()=>fromList(PLANETS,p=>`Wofür steht <b>${p[0]} ${p[1]}</b>?`,p=>p[2]).con
 <div class="note">Elemente: <b>Feuer</b> handelt, <b>Erde</b> baut, <b>Luft</b> denkt und verbindet, <b>Wasser</b> fühlt.</div>`,
 make:()=>fromList(SIGNS,s=>`Welche Eigenschaften passen zu <b>${s[0]} ${s[1]}</b>?`,s=>s[3],4).concat(
 fromList(SIGNS,s=>`Zu welchem Element gehört <b>${s[1]}</b>?`,s=>s[2],2).map(x=>({q:x.q,a:x.a,w:['Feuer','Erde','Luft','Wasser'].filter(e=>e!==x.a)}))).concat([
-{q:'Mikas Sonne steht in der Jungfrau, G.s in den Fischen. Wie liegen die beiden Zeichen?',a:'Genau gegenüber: Erde und Wasser ergänzen sich',w:['Direkt nebeneinander','Im Quadrat, also in Reibung','Im selben Element']}])},
+{q:'Mikas Sonne steht in der Jungfrau, Gretas in den Fischen. Wie liegen die beiden Zeichen?',a:'Genau gegenüber: Erde und Wasser ergänzen sich',w:['Direkt nebeneinander','Im Quadrat, also in Reibung','Im selben Element']}])},
 {g:'⌂',t:'Häuser',s:'Wo im Leben?',lesson:`<p>Die zwölf Häuser sind die <b>Bühnenbilder</b>, also die Lebensbereiche. Sie hängen von der Geburtszeit ab und beginnen am Aszendenten.</p>
 <ul class="lesson">${HOUSES.map((h,k)=>`<li><b>${k+1}. Haus</b>: ${h}</li>`).join('')}</ul>
 <div class="note">Die vier Ecken: <b>AC</b> (1. Haus, Ich), <b>IC</b> (4., Wurzeln), <b>DC</b> (7., Du), <b>MC</b> (10., Lebensweg).</div>`,
@@ -145,18 +145,18 @@ make:()=>[
 {q:'<b>Saturn △ Sonne</b>. Welches Gefühl passt?',a:'Angekommen, gefestigt, Dinge setzen sich',w:['Chaos und Aufbruch','Verwirrung','Wut und Streit']}]},
 {g:'✦',t:'Euer Himmel',s:'Lest Eure eigenen Horoskope',lesson:`<p>Zum Abschluss Eure beiden Himmel:</p>
 <h3>Mika</h3><ul class="lesson"><li><b>Sonne</b> Jungfrau im <b>12. Haus</b>, <b>Aszendent</b> Waage</li><li><b>Mond</b> Wassermann im <b>4. Haus</b></li><li><b>Venus</b> Löwe im <b>11. Haus</b>, <b>Mars</b> Waage im <b>1. Haus</b></li></ul>
-<h3>G.</h3><ul class="lesson"><li><b>Sonne</b> Fische im <b>7. Haus</b>, <b>Aszendent</b> Löwe</li><li><b>Mond</b> Skorpion im <b>3. Haus</b></li><li><b>Venus</b> Fische, <b>Mars</b> Waage, <b>Saturn</b> Widder</li></ul>
-<h3>Zusammen</h3><ul class="lesson"><li>G.s Mondknoten auf Mikas Sonne</li><li>Mikas Venus auf G.s Aszendent</li><li>G.s Saturn auf Mikas Deszendent</li></ul>`,
+<h3>Greta</h3><ul class="lesson"><li><b>Sonne</b> Fische im <b>7. Haus</b>, <b>Aszendent</b> Löwe</li><li><b>Mond</b> Skorpion im <b>3. Haus</b></li><li><b>Venus</b> Fische, <b>Mars</b> Waage, <b>Saturn</b> Widder</li></ul>
+<h3>Zusammen</h3><ul class="lesson"><li>Gretas Mondknoten auf Mikas Sonne</li><li>Mikas Venus auf Gretas Aszendent</li><li>Gretas Saturn auf Mikas Deszendent</li></ul>`,
 make:()=>[
 {q:'Was zeigt Mikas <b>Aszendent Waage</b>?',a:'Er tritt freundlich, ausgleichend und beziehungsorientiert auf',w:['Er tritt laut und kämpferisch auf','Er wirkt kühl und abweisend','Er zeigt sich nur ungern']},
 {q:'Mikas Sonne steht im <b>12. Haus</b>. Was heißt das?',a:'Ein stiller, nach innen gewandter Kern',w:['Er steht gern auf der Bühne','Geld ist Dein Lebensthema','Du bist ständig unterwegs']},
 {q:'Mikas <b>Mond im Wassermann im 4. Haus</b>. Was braucht sein Gefühl?',a:'Ein Zuhause mit Freiraum und Eigenständigkeit',w:['Ständige Nähe ohne Pause','Viel Lärm und Party','Strenge Regeln']},
 {q:'Mikas <b>Venus im Löwen im 11. Haus</b>. Wie liebt er?',a:'Warm, großzügig, mit Freude an Gemeinschaft',w:['Heimlich und zurückhaltend','Rein vernünftig','Nur aus Pflicht']},
-{q:'G.s Saturn steht auf Mikas <b>Deszendenten</b>. Was bedeutet das?',a:'Eine ernste, verbindliche Beziehung, in der man reift',w:['Eine flüchtige Begegnung','Streit ums Geld','Gar nichts Besonderes']},
-{q:'G. hat den <b>Aszendenten Löwe</b>. Wie tritt sie auf?',a:'Warm, strahlend, gern gesehen',w:['Scheu und unsichtbar','Kühl und sachlich','Hektisch und zerstreut']},
-{q:'G.s <b>Sonne in den Fischen im 7. Haus</b>. Was ist ihr Kern?',a:'Einfühlsam, hingebungsvoll, im Du lebendig',w:['Ehrgeizig und karrierefixiert','Streng und kontrollierend','Am liebsten allein']},
-{q:'G.s <b>Mond im Skorpion</b>. Was braucht ihr Gefühl?',a:'Tiefe, Ehrlichkeit und Intensität',w:['Oberflächlichen Small Talk','Viel Abstand','Strenge Routinen']},
-{q:'Mikas Venus liegt auf G.s <b>Aszendenten</b>. Was zeigt das?',a:'Mika findet schön, wie G. in die Welt tritt: starke Anziehung',w:['Ein Konflikt ums Geld','Ein gemeinsamer Beruf','Eine Geschwisterbeziehung']}]}
+{q:'Gretas Saturn steht auf Mikas <b>Deszendenten</b>. Was bedeutet das?',a:'Eine ernste, verbindliche Beziehung, in der man reift',w:['Eine flüchtige Begegnung','Streit ums Geld','Gar nichts Besonderes']},
+{q:'Greta hat den <b>Aszendenten Löwe</b>. Wie tritt sie auf?',a:'Warm, strahlend, gern gesehen',w:['Scheu und unsichtbar','Kühl und sachlich','Hektisch und zerstreut']},
+{q:'Gretas <b>Sonne in den Fischen im 7. Haus</b>. Was ist ihr Kern?',a:'Einfühlsam, hingebungsvoll, im Du lebendig',w:['Ehrgeizig und karrierefixiert','Streng und kontrollierend','Am liebsten allein']},
+{q:'Gretas <b>Mond im Skorpion</b>. Was braucht ihr Gefühl?',a:'Tiefe, Ehrlichkeit und Intensität',w:['Oberflächlichen Small Talk','Viel Abstand','Strenge Routinen']},
+{q:'Mikas Venus liegt auf Gretas <b>Aszendenten</b>. Was zeigt das?',a:'Mika findet schön, wie Greta in die Welt tritt: starke Anziehung',w:['Ein Konflikt ums Geld','Ein gemeinsamer Beruf','Eine Geschwisterbeziehung']}]}
 ];
 
 
@@ -202,13 +202,13 @@ function planet(k){const L=LEX[k];top_.innerHTML=planetArt(L);
  <p class="lead" style="font-size:18px"><em>${L.sh}</em></p>
  <div class="card"><p style="margin:0"><b>Steht für:</b> ${L.key}</p></div>
  <div class="card"><p style="margin:0 0 6px"><b>Umlauf:</b> ${L.per}</p><p style="margin:0 0 6px"><b>Herrscht über:</b> ${L.rul}</p><p style="margin:0"><b>Chakra:</b> ${L.ch} <a href="#" onclick="chakra();return false" style="font-size:14px">Was heißt das? ›</a></p></div>
- <div class="card"><p style="margin:0 0 6px"><b>Bei Dir:</b> ${L[window.WER||'mika']}</p><p style="margin:0"><b>Bei ${window.WER=='greta'?'Mika':'G.'}:</b> ${L[window.WER=='greta'?'mika':'greta']}</p></div>
+ <div class="card"><p style="margin:0 0 6px"><b>Bei Dir:</b> ${L[window.WER||'mika']}</p><p style="margin:0"><b>Bei ${window.WER=='greta'?'Mika':'Greta'}:</b> ${L[window.WER=='greta'?'mika':'greta']}</p></div>
  <div class="note">${L.tip}</div>
  <div class="row"><button class="btn" onclick="pquiz(${k})">3 Fragen ›</button>${k>0?`<button class="btn ghost" onclick="planet(${k-1})">‹</button>`:''}${k<LEX.length-1?`<button class="btn ghost" onclick="planet(${k+1})">›</button>`:''}<button class="btn ghost" onclick="lex()">Alle</button></div></div>`;scrollTo(0,0)}
 function pquiz(k){const L=LEX[k],o=LEX.filter((_,j)=>j!=k);const w=f=>pick(o,3).map(f);
  const qs=[{q:`Wofür steht <b>${L.g} ${L.n}</b>?`,a:L.key,w:w(x=>x.key)},{q:`Über welches Zeichen herrscht <b>${L.n}</b>?`,a:L.rul,w:w(x=>x.rul)},
  {q:`Wie lange braucht <b>${L.n}</b> für eine Runde?`,a:L.per,w:w(x=>x.per)},{q:`Wo steht <b>${L.n}</b> bei ${Math.random()<.5?'Dir':'Deinem Gegenüber'}?`,a:null,w:null},{q:`Welches Chakra wird <b>${L.n}</b> zugeordnet?`,a:L.ch,w:w(x=>x.ch)}];
- const me=window.WER||'mika';const who=qs[3].q.includes('bei Dir')?me:(me=='greta'?'mika':'greta');qs[3].q=qs[3].q.replace('Deinem Gegenüber',who=='greta'?'G.':'Mika');qs[3].a=L[who];qs[3].w=pick(o.map(x=>x[who]).filter(x=>x!=L[who]),3);
+ const me=window.WER||'mika';const who=qs[3].q.includes('bei Dir')?me:(me=='greta'?'mika':'greta');qs[3].q=qs[3].q.replace('Deinem Gegenüber',who=='greta'?'Greta':'Mika');qs[3].a=L[who];qs[3].w=pick(o.map(x=>x[who]).filter(x=>x!=L[who]),3);
  cur='lex'+k;Q=pick(qs,3).filter(x=>new Set([x.a,...x.w]).size==4);if(Q.length<3)Q=qs.slice(0,3);qi=0;ok=0;ask()}
 
 /* ---------- Bilder ---------- */
@@ -228,7 +228,7 @@ function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
 
 function home(){top_.innerHTML=topArt('✦','Himmelsschule');
  const max=LEVELS.length*3;
- main.innerHTML=`<div class="in"><p class="eyebrow">Himmelsschule für Mika und G. · Lernpfad</p><h1>Deuten lernen</h1>
+ main.innerHTML=`<div class="in"><p class="eyebrow">Himmelsschule für Mika und Greta · Lernpfad</p><h1>Deuten lernen</h1>
  <p>Sieben Stufen, vom ersten Planeten bis zu Euren eigenen Himmeln. Jede*r lernt auf dem eigenen Handy, der Fortschritt bleibt auf dem Gerät. Jede Stufe: kurz lesen, dann ein kleines Quiz. Ab 1 Stern öffnet sich die nächste Stufe.</p>
  <div class="bar"><i style="width:${total()/max*100}%"></i></div><p style="margin-top:-10px;color:var(--peach)">${total()} von ${max} Sternen</p>
  <div class="levels">${LEVELS.map((L,k)=>`<button class="lv ${unlocked(k)?'':'locked'}" ${unlocked(k)?`onclick="lesson(${k})"`:'disabled'}>

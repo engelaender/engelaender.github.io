@@ -87,7 +87,7 @@ const ST=[
 function home(){stop();
  stage.innerHTML=`<svg viewBox="0 0 400 220">${stars(400,220)}${wheel(200,250,120,175,0,true)}<circle cx="200" cy="250" r="118" fill="${C.ultra}"/>
  <path d="M0 190 Q100 170 200 188 T400 182 V220 H0Z" fill="${C.green}"/>${T(200,60,40,'HIMMEL ZUM ANFASSEN',C.sun)}${T(200,88,14,'SECHS SPIELSTATIONEN',C.peach,'middle','Karla,sans-serif')}</svg>`;
- main.innerHTML=`<p class="eyebrow">Himmelsschule für Mika und G.</p><h1>Himmel zum Anfassen</h1>
+ main.innerHTML=`<p class="eyebrow">Himmelsschule für Mika und Greta</p><h1>Himmel zum Anfassen</h1>
  <p>Hier spielt Ihr die Ideen selbst durch: erst so, wie man es damals dachte, dann <b>richtiggestellt</b>, so wie wir es heute wissen.</p>
  <div class="list">${ST.map((s,k)=>`<button class="st" onclick="go(${k})"><span class="g">${s[0]}</span><span><span class="t">${k+1}. ${s[1]}</span><small>${s[2]}</small></span></button>`).join('')}</div>
  <div class="nav"><a class="ghost" href="./">‹ Zur Reise</a><a href="lernen.html">Deuten lernen</a><a href="heute.html">Euer Himmel heute</a></div>`;scrollTo(0,0);location.hash=''}

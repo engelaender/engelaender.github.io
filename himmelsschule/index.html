@@ -220,9 +220,9 @@ ours(){let o=`<rect width="640" height="360" fill="${C.deep}"/>`+stars(640,360,4
   w+=`<path d="${wedge(cx,cy,46,140,a1,a1+30)}" fill="${on?C.sun:(k%2?C.ultra:C.cloud)}" stroke="${C.deep}" stroke-width="2"/>`;
   const[x,y]=P(cx,cy,94,a1+15);w+=T(x,y+1,24,k+1,on?C.night:C.cream)}
   return w+T(cx,cy-160,26,title,C.peach)};
- o+=wheel(165,200,[7,11],'MIKA · AC WAAGE')+wheel(475,200,[1,8,9],'G. · AC LÖWE');
+ o+=wheel(165,200,[7,11],'MIKA · AC WAAGE')+wheel(475,200,[1,8,9],'GRETA · AC LÖWE');
  o+=T(320,346,16,'gelb: hier arbeiten Saturn, Neptun und Jupiter in der ersten Hälfte 2027',C.cream,'t');
- return svg('0 0 640 360',o,'Zwei Häuserräder: bei Mika sind Haus 8 und 12 gelb markiert, bei G. Haus 2 und 6')},
+ return svg('0 0 640 360',o,'Zwei Häuserräder: bei Mika sind Haus 7 und 11 gelb markiert, bei Greta Haus 1, 8 und 9')},
 
 aspects(){let o=`<rect width="600" height="430" fill="${C.deep}"/>`+stars(600,430,30,15);
  const A=[['KONJUNKTION 0°',0,C.sun],['SEXTIL 60°',60,C.earth],['QUADRAT 90°',90,C.terra],['TRIGON 120°',120,C.earth],['QUINCUNX 150°',150,C.rose],['OPPOSITION 180°',180,C.terra]];
@@ -238,7 +238,7 @@ tsquare(){const cx=210,cy=210,r=150;let o=`<rect width="420" height="420" fill="
  o+=`<path d="M${J[0]} ${J[1]}L${F[0]} ${F[1]}" stroke="${C.rose}" stroke-width="6"/>`;
  o+=`<path d="M${Z[0]} ${Z[1]}L${J[0]} ${J[1]}M${Z[0]} ${Z[1]}L${F[0]} ${F[1]}" stroke="${C.terra}" stroke-width="5" stroke-dasharray="12 8"/>`;
  o+=`<circle cx="${J[0]}" cy="${J[1]}" r="15" fill="${C.earth}"/><circle cx="${F[0]}" cy="${F[1]}" r="15" fill="${C.water}"/><circle cx="${Z[0]}" cy="${Z[1]}" r="16" fill="${C.teal}"/><ellipse cx="${Z[0]}" cy="${Z[1]}" rx="5" ry="26" fill="none" stroke="${C.cream}" stroke-width="3"/>`;
- o+=T(J[0]-6,J[1]+36,24,'MIKA · JUNGFRAU',C.earth,'h','end')+T(F[0]+6,F[1]-30,24,'G. · FISCHE',C.water,'h','start')+T(Z[0]+28,Z[1]+6,24,'URANUS · ZWILLINGE',C.teal,'h','start');
+ o+=T(J[0]-6,J[1]+36,24,'MIKA · JUNGFRAU',C.earth,'h','end')+T(F[0]+6,F[1]-30,24,'GRETA · FISCHE',C.water,'h','start')+T(Z[0]+28,Z[1]+6,24,'URANUS · ZWILLINGE',C.teal,'h','start');
  o+=T(cx+20,cy-18,22,'180°',C.rose)+T(150,300,22,'90°',C.terra)+T(320,320,22,'90°',C.terra);
  return svg('0 0 420 420',o,'T-Quadrat: Jungfrau und Fische liegen sich gegenüber, Uranus in den Zwillingen steht zu beiden im rechten Winkel')},
 
@@ -282,10 +282,10 @@ road(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,140,4
 pair(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,45,22);
  o+=`<circle cx="160" cy="140" r="92" fill="${C.earth}" opacity=".9"/><circle cx="240" cy="140" r="92" fill="${C.water}" opacity=".85"/>`;
  o+=`<path d="M200 66 A92 92 0 0 1 200 214 A92 92 0 0 1 200 66Z" fill="${C.sun}" opacity=".9"/>`;
- o+=T(118,140,30,'MIKA',C.night)+T(282,140,30,'G.',C.night);
+ o+=T(118,140,30,'MIKA',C.night)+T(282,140,30,'GRETA',C.night);
  o+=`<path d="M200 98 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="${C.night}"/><path d="M200 158 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="${C.night}"/>`;
  o+=T(80,262,17,'KNOTEN · SONNE',C.peach)+T(200,262,17,'VENUS · AC',C.peach)+T(322,262,17,'MOND · URANUS',C.peach);
- return svg('0 0 400 300',o,'Zwei überlappende Kreise für Mika und G., in der Schnittmenge Sterne; darunter die drei Verbindungen')},
+ return svg('0 0 400 300',o,'Zwei überlappende Kreise für Mika und Greta, in der Schnittmenge Sterne; darunter die drei Verbindungen')},
 
 read(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,35,21);
  const b=(x,c,t)=>`<circle cx="${x}" cy="120" r="40" fill="${c}"/>`+T(x,182,20,t,C.peach);
@@ -298,10 +298,10 @@ read(){let o=`<rect width="400" height="300" fill="${C.deep}"/>`+stars(400,300,3
 
 /* ---------- Inhalte ---------- */
 const SCREENS=[
-{art:'cover',html:`<p class="eyebrow">Eine kleine Himmelsschule für Mika und G.</p><h1>Reise durch den Himmel</h1>
-<p class="lead">Tierkreis, Häuser, Aspekte – und was die Planeten gerade mit Dir und G. vorhaben.</p>
-<p>Neunzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten. Die Reise ist aus Mikas Blick erzählt, G.s Himmel ist in jeder Station dabei.</p>
-<div class="note gnote" hidden>Hallo G.! Diese Reise ist aus Mikas Blick erzählt: Mit „Du“ ist hier Mika gemeint, Du bist „G.“. Dein eigenes Tageshoroskop findest Du unter „Euer Himmel heute“, Deine Planeten im Lexikon unter „Deuten lernen“.</div>
+{art:'cover',html:`<p class="eyebrow">Eine kleine Himmelsschule für Mika und Greta</p><h1>Reise durch den Himmel</h1>
+<p class="lead">Tierkreis, Häuser, Aspekte – und was die Planeten gerade mit Dir und Greta vorhaben.</p>
+<p>Neunzehn Stationen, vom alten Babylon bis zu Eurem Jahr 2027. Tippe auf „Weiter“, wische oder nutze die Pfeiltasten. Die Reise ist aus Mikas Blick erzählt, Gretas Himmel ist in jeder Station dabei.</p>
+<div class="note gnote" hidden>Hallo Greta! Diese Reise ist aus Mikas Blick erzählt: Mit „Du“ ist hier Mika gemeint, Du bist „Greta“. Dein eigenes Tageshoroskop findest Du unter „Euer Himmel heute“, Deine Planeten im Lexikon unter „Deuten lernen“.</div>
 <div class="formula"><a href="heute.html" style="background:var(--sun);color:var(--night);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">☽ Euer Himmel heute</a><a href="lernen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✎ Deuten lernen</a><a href="spielen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✋ Himmel zum Anfassen</a></div>`},
 
 {art:'history',html:`<p class="eyebrow">Woher das kommt</p><h2>2.500 Jahre Himmelsbeobachtung</h2>
@@ -323,7 +323,7 @@ const SCREENS=[
 
 {art:'zodiac',html:`<p class="eyebrow">Grundlage</p><h2>Der Tierkreis</h2>
 <p>Von der Erde aus sieht es so aus, als wandere die Sonne in einem Jahr einmal um den Himmel. Diesen Weg nennt man <b>Ekliptik</b>.</p>
-<p>Er ist in zwölf Zeichen zu je 30° geteilt. Dein <b>Sonnenzeichen</b> ist das Zeichen, in dem die Sonne bei Deiner Geburt stand: bei Dir die Jungfrau, bei G. die Fische. Im Rad sind beide gelb umrandet – sie liegen sich genau gegenüber.</p>
+<p>Er ist in zwölf Zeichen zu je 30° geteilt. Dein <b>Sonnenzeichen</b> ist das Zeichen, in dem die Sonne bei Deiner Geburt stand: bei Dir die Jungfrau, bei Greta die Fische. Im Rad sind beide gelb umrandet – sie liegen sich genau gegenüber.</p>
 <p>Die Farben zeigen die Elemente:<br><span class="chip c-fire">Feuer</span><span class="chip c-earth">Erde</span><span class="chip c-air">Luft</span><span class="chip c-water">Wasser</span></p>`},
 
 {art:'blocks',html:`<p class="eyebrow">Das Handwerkszeug</p><h2>Vier Bausteine</h2>
@@ -347,7 +347,7 @@ const SCREENS=[
 <table><tr><th></th><th>Feuer</th><th>Erde</th><th>Luft</th><th>Wasser</th></tr>
 <tr><th>Kardinal<br><small>beginnt</small></th><td>Widder</td><td>Steinbock</td><td>Waage</td><td>Krebs</td></tr>
 <tr><th>Fix<br><small>hält fest</small></th><td>Löwe</td><td>Stier</td><td>Wassermann</td><td>Skorpion</td></tr>
-<tr><th>Veränderlich<br><small>passt sich an</small></th><td>Schütze</td><td><b>Jungfrau</b><br><small>Mika</small></td><td>Zwillinge</td><td><b>Fische</b><br><small>G.</small></td></tr></table>
+<tr><th>Veränderlich<br><small>passt sich an</small></th><td>Schütze</td><td><b>Jungfrau</b><br><small>Mika</small></td><td>Zwillinge</td><td><b>Fische</b><br><small>Greta</small></td></tr></table>
 <h3>Was die Qualitäten bedeuten</h3>
 <p>Die Qualitäten kommen aus den <b>Jahreszeiten</b>. Jede Jahreszeit hat drei Zeichen: einen Anfang, eine Mitte und ein Ende.</p>
 <ul><li><b>Kardinal</b> = der Anfang einer Jahreszeit. Widder beginnt mit dem Frühling, Krebs mit dem Sommer, Waage mit dem Herbst, Steinbock mit dem Winter. Kardinale Zeichen <em>stoßen etwas an</em>, ergreifen die Initiative und wollen loslegen.</li>
@@ -361,7 +361,7 @@ const SCREENS=[
 <p>Der Aszendent (AC) ist das Zeichen, das im Moment der Geburt am <b>östlichen Horizont</b> aufging.</p>
 <p>Weil die Erde sich dreht, steigt etwa alle zwei Stunden ein neues Zeichen auf. Deshalb braucht man für ihn die <b>Geburtszeit</b> und den <b>Geburtsort</b>.</p>
 <p>Er beschreibt, wie man auf die Welt zugeht – und er legt fest, wo das <b>1. Haus</b> beginnt. Im Horoskop liegt er links. Das wirkt erst verdreht, weil auf Landkarten Osten rechts ist. Aber eine Karte schaut von oben auf die Erde, das Horoskop dagegen <b>von der Erde hinauf in den Himmel</b>: Stell Dich hin und schau nach <b>Süden</b>, wo die Sonne mittags steht. Dann geht sie links im Osten auf und rechts im Westen unter. Genau so ist das Horoskop gezeichnet.</p>
-<div class="note"><b>Du:</b> geboren eine knappe Stunde nach Sonnenaufgang. Dein Aszendent ist <b>Waage</b> (7,5°): Du gehst freundlich, ausgleichend und beziehungsorientiert auf die Welt zu. Deine Jungfrau-Sonne steht kurz über dem Horizont im 12. Haus – ein stiller, nach innen gewandter Kern hinter einem offenen Auftreten.<br><b>G.:</b> Aszendent Löwe – sie tritt warm, strahlend und gesehen werden wollend auf, mit einer Fische-Seele darunter.</div>`},
+<div class="note"><b>Du:</b> geboren eine knappe Stunde nach Sonnenaufgang. Dein Aszendent ist <b>Waage</b> (7,5°): Du gehst freundlich, ausgleichend und beziehungsorientiert auf die Welt zu. Deine Jungfrau-Sonne steht kurz über dem Horizont im 12. Haus – ein stiller, nach innen gewandter Kern hinter einem offenen Auftreten.<br><b>Greta:</b> Aszendent Löwe – sie tritt warm, strahlend und gesehen werden wollend auf, mit einer Fische-Seele darunter.</div>`},
 
 {art:'houses',html:`<p class="eyebrow">Wo im Leben?</p><h2>Die zwölf Häuser</h2>
 <p>Die Häuser teilen das Horoskop in zwölf Lebensbereiche. Sie beginnen am Aszendenten und laufen gegen den Uhrzeigersinn. Die Zeichen sagen, <em>wie</em> etwas ist – die Häuser, <em>wo</em> es sich zeigt.</p>
@@ -374,8 +374,8 @@ const SCREENS=[
 <p><small>Es gibt mehrere Häusersysteme. Für Euch nutzen wir Placidus, das in Deutschland übliche.</small></p><div class="note">Gegenüberliegende Häuser bilden Achsen: 1–7 Ich und Du · 2–8 Meins und Unseres · 4–10 Zuhause und Welt · 6–12 Alltag und Rückzug.</div>`},
 
 {art:'ours',html:`<p class="eyebrow">Angewendet</p><h2>Eure Häuser gerade</h2>
-<p>Gerechnet mit dem in Deutschland üblichen Häusersystem (Placidus): bei Dir ab dem Aszendenten Waage, bei G. ab dem Aszendenten Löwe.</p>
-<table><tr><th>Planet jetzt</th><th>Mika</th><th>G.</th></tr>
+<p>Gerechnet mit dem in Deutschland üblichen Häusersystem (Placidus): bei Dir ab dem Aszendenten Waage, bei Greta ab dem Aszendenten Löwe.</p>
+<table><tr><th>Planet jetzt</th><th>Mika</th><th>Greta</th></tr>
 <tr><td><b>Saturn</b><br>im Widder</td><td>7. Haus (seit April 2026, bis April 2028)<br><small>Partnerschaft</small></td><td>9. Haus<br><small>Sinn, Lernen, Weite</small></td></tr>
 <tr><td><b>Neptun</b><br>im Widder</td><td>6. Haus<br><small>Alltag, Arbeit, Gesundheit</small></td><td>8. Haus<br><small>Intimität, Verschmelzung</small></td></tr>
 <tr><td><b>Jupiter</b> im Löwen<br><small>bis Juli 2027</small></td><td>11. Haus<br><small>Freunde, Gemeinschaft</small></td><td>über ihren Aszendenten<br><small>Ich, Ausstrahlung</small></td></tr>
@@ -397,37 +397,37 @@ const SCREENS=[
 <p>Ein <b>Quadrat</b> ist ein 90°-Winkel: drei Zeichen Abstand. Die beiden Zeichen haben dieselbe Qualität, aber verschiedene Elemente. Sie wollen Verschiedenes – das reibt und drängt zum Handeln. Kein Unglück, eher ein Motor.</p>
 <p>Jungfrau und Fische stehen sich gegenüber, in <b>Opposition</b>. Kommt Uranus in den Zwillingen dazu, entsteht ein <b>T-Quadrat</b>: Er drückt auf Eure gemeinsame Achse.</p>
 <ul><li>Jungfrau (Erde): Ordnung, Sicherheit, Klarheit</li><li>Fische (Wasser): Hingabe, Weite, Gefühl</li><li>Uranus in den Zwillingen (Luft) ruft dazwischen: Freiheit, Neues, Bewegung!</li></ul>
-<div class="note">Genau wird es bei G. von August 2027 bis Mai 2028, bei Dir erst 2031/32. Ihr kommt also nicht gleichzeitig ins Schwimmen.</div>`},
+<div class="note">Genau wird es bei Greta von August 2027 bis Mai 2028, bei Dir erst 2031/32. Ihr kommt also nicht gleichzeitig ins Schwimmen.</div>`},
 
 {art:'transit',html:`<p class="eyebrow">Wie Zeit ins Horoskop kommt</p><h2>Transite</h2>
 <p>Dein Geburtshoroskop ist eine Momentaufnahme. Es bleibt fest – der Himmel aber dreht sich weiter.</p>
 <p>Wenn ein heutiger Planet einen Winkel zu einem Planeten in Deinem Geburtshoroskop bildet, heißt das <b>Transit</b>.</p>
 <p>Langsame Planeten bleiben lange. Und weil sie von der Erde aus zeitweise rückwärts zu laufen scheinen (<em>rückläufig</em>), berühren sie einen Punkt oft dreimal.</p>
-<div class="note">Beispiel: Saturn lief von 2023 bis Anfang 2026 durch die Fische – über G.s Sonne und gegenüber Deiner.</div>`},
+<div class="note">Beispiel: Saturn lief von 2023 bis Anfang 2026 durch die Fische – über Gretas Sonne und gegenüber Deiner.</div>`},
 
 {art:'storm',html:`<p class="eyebrow">Rückblick 2023 bis Anfang 2026</p><h2>Im Kern getroffen</h2>
 <p>Ein laufender Planet kann Dich auf zwei Arten betreffen:</p><ul><li><b>Er trifft Deine Sonne</b> (Konjunktion, Quadrat, Opposition): Dann geht es um <em>Dich selbst</em>, um Deine Kraft, Dein Lebensgefühl, wer Du bist. Das spürt man in allen Bereichen zugleich. Darum der Blitz im Bild.</li><li><b>Er wandert nur durch ein Haus</b>, ohne einen Geburtsplaneten eng zu treffen: Dann färbt er <em>einen Lebensbereich</em>, etwa Partnerschaft oder Arbeit. Das ist spürbar, aber es erschüttert Dich nicht im Kern.</li></ul><p>Eselsbrücke: <b>Aspekt zur Sonne = es geht um mich.</b> <b>Planet im Haus = es geht um ein Thema in meinem Leben.</b></p>
 <h3>Bei Dir</h3><ul><li><b>Neptun gegenüber Deiner Sonne</b> – genau im April und September 2023 und Februar 2024: Orientierung verlieren, Sehnsucht, Erschöpfung.</li><li><b>Saturn gegenüber Deiner Sonne</b> – genau im April und Oktober 2025 und Januar 2026: Prüfung, Druck, Verantwortung.</li><li><b>Pluto auf Deinem Geburts-Saturn</b> (2024): ein tiefer Umbau von Pflicht und Verantwortung.</li></ul>
 <p>Weil Neptun lange im Orbis blieb, wirkten 2025 beide zugleich. Eine Opposition wird immer über das Gegenüber erlebt, also über die Partnerschaft – und sie kam aus Deinem 6. Haus: Arbeit, Alltag, Kraft.</p>
-<h3>Bei G.</h3><ul><li><b>Saturn auf ihrer Sonne</b> – genau im Februar 2024: eine Reifeprüfung im Kern.</li><li><b>Saturn-Rückkehr</b> – genau im April 2026: Saturn kehrt nach etwa 29 Jahren an seinen Geburtsplatz zurück. Das klassische Erwachsenwerden: Was will ich wirklich mit meinem Leben?</li></ul>
+<h3>Bei Greta</h3><ul><li><b>Saturn auf ihrer Sonne</b> – genau im Februar 2024: eine Reifeprüfung im Kern.</li><li><b>Saturn-Rückkehr</b> – genau im April 2026: Saturn kehrt nach etwa 29 Jahren an seinen Geburtsplatz zurück. Das klassische Erwachsenwerden: Was will ich wirklich mit meinem Leben?</li></ul>
 <div class="note">Ihr habt Euch mitten in dieser Zeit kennengelernt. Eure Beziehung ist unter Sturm gewachsen.</div>`},
 
-{art:'calm',html:`<p class="eyebrow">Erste Hälfte 2027</p><h2>Ruhiger bei Dir, Aufbruch bei G.</h2>
+{art:'calm',html:`<p class="eyebrow">Erste Hälfte 2027</p><h2>Ruhiger bei Dir, Aufbruch bei Greta</h2>
 <p><b>Bei Dir</b> bildet keiner der schweren Planeten einen engen Aspekt zur Sonne. Dein <b>Kern ist frei</b>. Die Planeten färben einzelne Lebensbereiche.</p>
-<p><b>Bei G.</b> ist 2027 bewegter: Jupiter läuft über ihren Aszendenten, und ab März steht Pluto auf ihrem Geburts-Uranus.</p>
+<p><b>Bei Greta</b> ist 2027 bewegter: Jupiter läuft über ihren Aszendenten, und ab März steht Pluto auf ihrem Geburts-Uranus.</p>
 <table><tr><th></th><th>2023 – Anf. 2026</th><th>1. Hälfte 2027</th></tr>
 <tr><td><b>Mika</b></td><td>Neptun, dann Saturn gegenüber der Sonne<br><span class="chip c-hard">Kern</span></td><td>Saturn im 7. Haus, Uranus im 8., Jupiter im 11.<br><span class="chip c-calm">Lebensbereiche</span></td></tr>
-<tr><td><b>G.</b></td><td>Saturn auf der Sonne, Saturn-Rückkehr<br><span class="chip c-hard">Kern</span></td><td>Jupiter über den AC, Pluto auf Uranus<br><span class="chip c-easy">Aufbruch</span></td></tr></table>
+<tr><td><b>Greta</b></td><td>Saturn auf der Sonne, Saturn-Rückkehr<br><span class="chip c-hard">Kern</span></td><td>Jupiter über den AC, Pluto auf Uranus<br><span class="chip c-easy">Aufbruch</span></td></tr></table>
 <h3>Dein 7. Haus – Partnerschaft</h3><p>Saturn ist im April 2026 über Deinen Deszendenten gegangen und bleibt bis April 2028 im Haus der Partnerschaft. Er fragt nach Verbindlichkeit, klaren Formen und ehrlichen Absprachen. Gut tun: ein Rahmen, Ehrlichkeit, Langsamkeit.</p><h3>Dein 8. Haus – Intimität</h3><p>Bis April 2027 wirbelt Uranus durch Dein Haus der Nähe und Sexualität: Überraschungen, Neugier, Unruhe. Danach zieht er weiter.</p>
 <h3>Dein 11. Haus – Gemeinschaft</h3><p>Jupiter stärkt Freundschaften, Gruppen und Netzwerke. Das passt zu Eurem Jahresmotto „Gemeinschaft“.</p>
-<h3>Bei G.</h3><p><b>Jupiter über ihrem Aszendenten</b> (Februar und Juni 2027): Sie blüht auf, strahlt, will mehr vom Leben. <b>Pluto auf ihrem Uranus</b> (März 2027 bis November 2028): Ein tiefer Drang nach Freiheit und Eigenständigkeit wird wach, vor allem im Alltag und in der Arbeit.</p>
-<h3>Ein Impuls im Februar</h3><p>Die Sonnenfinsternis am 6. Februar 2027 im Wassermann fällt in Dein 5. Haus (Liebe, Kreativität, Kinder) und in G.s 6. Haus (Alltag, Arbeit). Die totale Finsternis am 2. August trifft Dein 10. Haus (Beruf, Rolle).</p>
-<div class="note">Kurz gesagt: Dein Kern ist frei, es geht um Partnerschaft und Gemeinschaft. G. ist im Aufbruch. Für Euch als Paar heißt das: Sie wird mehr Raum wollen, während Du nach Form suchst.</div>`},
+<h3>Bei Greta</h3><p><b>Jupiter über ihrem Aszendenten</b> (Februar und Juni 2027): Sie blüht auf, strahlt, will mehr vom Leben. <b>Pluto auf ihrem Uranus</b> (März 2027 bis November 2028): Ein tiefer Drang nach Freiheit und Eigenständigkeit wird wach, vor allem im Alltag und in der Arbeit.</p>
+<h3>Ein Impuls im Februar</h3><p>Die Sonnenfinsternis am 6. Februar 2027 im Wassermann fällt in Dein 5. Haus (Liebe, Kreativität, Kinder) und in Gretas 6. Haus (Alltag, Arbeit). Die totale Finsternis am 2. August trifft Dein 10. Haus (Beruf, Rolle).</p>
+<div class="note">Kurz gesagt: Dein Kern ist frei, es geht um Partnerschaft und Gemeinschaft. Greta ist im Aufbruch. Für Euch als Paar heißt das: Sie wird mehr Raum wollen, während Du nach Form suchst.</div>`},
 
-{art:'uranus',html:`<p class="eyebrow">Ausblick August 2027 bis Mai 2028</p><h2>G.s Uranus-Thema</h2>
+{art:'uranus',html:`<p class="eyebrow">Ausblick August 2027 bis Mai 2028</p><h2>Gretas Uranus-Thema</h2>
 <p><b>Uranus</b> ist der Planet des Erwachens: Freiheit, Eigenständigkeit, Plötzliches, alles Neue. Wo er hinkommt, wird es unruhig, und was eng ist, will aufgebrochen werden.</p>
 <p>Im <b>Quadrat zur Fische-Sonne</b> fragt er: Wer bin ich, wenn ich mich nicht anpasse? Typisch sind ein starkes Bedürfnis nach Freiraum, Lust auf Neues, Ungeduld mit Routinen und manchmal überraschende Entscheidungen.</p>
-<p>Genau wird es in drei Wellen: <b>1. August 2027, 1. November 2027 und 15. Mai 2028</b>. Er kommt bei G. aus dem <b>10. Haus</b>: Beruf, Lebensweg, ihre Rolle in der Welt. Dort ist Bewegung am wahrscheinlichsten.</p>
+<p>Genau wird es in drei Wellen: <b>1. August 2027, 1. November 2027 und 15. Mai 2028</b>. Er kommt bei Greta aus dem <b>10. Haus</b>: Beruf, Lebensweg, ihre Rolle in der Welt. Dort ist Bewegung am wahrscheinlichsten.</p>
 <p>Verstärkt wird das durch <b>Pluto auf ihrem Geburts-Uranus</b> (März 2027 bis November 2028): Der Freiheitswunsch geht tief, er will gelebt werden.</p>
 <h3>Was Dir hilft</h3><ul><li>Uranus lässt sich nicht festhalten, aber gut begleiten.</li><li>Feste Rituale für Euch zwei und echte Experimentierfelder für sie.</li><li>Raum geben, ohne Dich selbst aufzugeben.</li></ul>
 <div class="note">Genau in dieser Zeit bist Du stark: Im August 2027 kehrt Jupiter an seinen Geburtsplatz zurück, und von Dezember 2027 bis August 2028 läuft er über Deine Sonne. Du kannst der ruhende, warme Pol sein. Und um 2031/32, bei Deinem eigenen Uranus-Quadrat, ist sie dran.</div>`},
@@ -440,7 +440,7 @@ const SCREENS=[
 <h3>Ihr Saturn auf Deinem Deszendenten</h3><p>Ihr Saturn steht fast genau auf Deinem Deszendenten, dem Eingang zum Haus der Partnerschaft. Das gilt als Zeichen für eine ernste, verbindliche Beziehung, in der man aneinander reift. Und ihr Mars steht nahe Deinem Aszendenten: Sie weckt Deine Energie.</p><div class="note">Genau Euer Thema: viel Anziehung und ein gemeinsamer Weg – und eine Freiheitsfrage, die direkt an Dein Herz geht.</div>`},
 
 {art:'road',html:`<p class="eyebrow">Alles auf einen Blick</p><h2>Eure Zeitleiste</h2>
-<table><tr><th>Zeit</th><th>Mika</th><th>G.</th></tr>
+<table><tr><th>Zeit</th><th>Mika</th><th>Greta</th></tr>
 <tr><td><b>2023 – Anf. 2026</b></td><td>Neptun (2023/24), dann Saturn (2025) gegenüber der Sonne <span class="chip c-hard">fordernd</span></td><td>Saturn auf der Sonne (2024), Saturn-Rückkehr (April 2026) <span class="chip c-hard">fordernd</span></td></tr>
 <tr><td><b>1. Hälfte 2027</b></td><td>Saturn im 7. Haus, Uranus im 8., Jupiter im 11. <span class="chip c-calm">unruhig</span></td><td>Jupiter über den AC, ab März Pluto auf Uranus <span class="chip c-easy">Aufbruch</span></td></tr>
 <tr><td><b>Aug. 2027 – Aug. 2028</b></td><td>Jupiter-Rückkehr (Aug. 2027), Jupiter über die Sonne (Dez. 2027 – Aug. 2028) <span class="chip c-easy">leicht</span></td><td>Uranus-Quadrat zur Sonne (Aug. 2027 – Mai 2028), Jupiter gegenüber (Sept. 2027) <span class="chip c-hard">bewegt</span></td></tr>
@@ -454,8 +454,8 @@ const SCREENS=[
 <div class="formula"><span>Planet</span><i>+</i><span>Haus</span><i>+</i><span>Aspekt</span><i>=</i><span>Satz</span></div>
 <ul><li><b>Saturn</b> (Prüfung) im <b>7. Haus</b> (Partnerschaft) → Die Beziehung braucht klare, verbindliche Formen.</li>
 <li><b>Jupiter</b> (Wachstum) in <b>Konjunktion</b> mit Deiner Sonne (Kern) → ein Aufbruchsjahr.</li>
-<li><b>Uranus</b> (Freiheit) im <b>Quadrat</b> (Reibung) zu G.s Sonne, aus dem <b>10. Haus</b> (Lebensweg) → Bewegung im Beruf und in der Lebensrichtung.</li></ul>
-<h3>Nächste Schritte</h3><p>Mit G.s Geburtsort werden auch ihre Häuser auf ein Grad genau. Dann können wir auch Mond, Venus und Mars ausführlich lesen.</p>
+<li><b>Uranus</b> (Freiheit) im <b>Quadrat</b> (Reibung) zu Gretas Sonne, aus dem <b>10. Haus</b> (Lebensweg) → Bewegung im Beruf und in der Lebensrichtung.</li></ul>
+<h3>Nächste Schritte</h3><p>Mit Gretas Geburtsort werden auch ihre Häuser auf ein Grad genau. Dann können wir auch Mond, Venus und Mars ausführlich lesen.</p>
 <div class="formula"><a href="heute.html" style="background:var(--sun);color:var(--night);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">☽ Euer Himmel heute</a><a href="lernen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✎ Deuten lernen</a><a href="spielen.html" style="background:var(--ultra);color:var(--cream);border-radius:20px;padding:8px 14px;font-weight:700;text-decoration:none">✋ Himmel zum Anfassen</a></div>
 <div class="note">Gute Reise durch den Himmel ✦</div>`}
 ];

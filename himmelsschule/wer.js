@@ -1,10 +1,10 @@
-/* Himmelsschule: Wer spielt? Mika oder G. – gespeichert pro Gerät */
+/* Himmelsschule: Wer spielt? Mika oder Greta – gespeichert pro Gerät */
 (function(){
  var KEY='himmelsschule_wer';
  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}window.WER=v;document.dispatchEvent(new CustomEvent('wer',{detail:v}));chip()}
  window.WER=get();
- window.WERNAME=function(k){return (k||window.WER)=='greta'?'G.':'Mika'};
+ window.WERNAME=function(k){return (k||window.WER)=='greta'?'Greta':'Mika'};
  window.ANDERE=function(){return window.WER=='greta'?'mika':'greta'};
  var css=document.createElement('style');
  css.textContent='#wer-ov{position:fixed;inset:0;z-index:99;background:rgba(12,18,51,.96);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Karla,system-ui,sans-serif;color:#fbeee0}'+
@@ -15,10 +15,10 @@
  document.head.appendChild(css);
  function ask(){var o=document.createElement('div');o.id='wer-ov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Wer spielt?');
   o.innerHTML='<div class="box"><h2>Wer bist Du?</h2><p>Die Himmelsschule spricht Dich dann direkt an: Dein Tageshoroskop, Deine Planeten.</p>'+
-  '<button class="m" data-v="mika">♍ Ich bin Mika<small>Jungfrau · Aszendent Waage</small></button><button class="g" data-v="greta">♓ Ich bin G.<small>Fische · Aszendent Löwe</small></button></div>';
+  '<button class="m" data-v="mika">♍ Ich bin Mika<small>Jungfrau · Aszendent Waage</small></button><button class="g" data-v="greta">♓ Ich bin Greta<small>Fische · Aszendent Löwe</small></button></div>';
   o.querySelectorAll('button').forEach(function(b){b.onclick=function(){o.remove();set(b.dataset.v)}});document.body.appendChild(o)}
  function chip(){var c=document.getElementById('wer-chip');if(!c){c=document.createElement('button');c.id='wer-chip';c.onclick=ask;document.body.appendChild(c)}
-  c.textContent=(window.WER=='greta'?'♓ G.':'♍ Mika')+' ⇄';c.setAttribute('aria-label','Spielerin oder Spieler wechseln')}
+  c.textContent=(window.WER=='greta'?'♓ Greta':'♍ Mika')+' ⇄';c.setAttribute('aria-label','Spielerin oder Spieler wechseln')}
  function init(){if(!window.WER)ask();else chip()}
  if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
