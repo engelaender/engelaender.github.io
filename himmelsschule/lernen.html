@@ -58,6 +58,8 @@ p{margin:0 0 12px}b{color:var(--sun)}em{color:var(--peach)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .lesson li{margin-bottom:6px}
 .fig svg{display:block;width:100%;max-width:440px;height:auto;margin:10px auto 14px}
+.mlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px;margin:0 auto 12px}.mlgrid div{background:var(--deep);border-radius:10px;padding:8px 12px}.mlgrid small{display:block;color:var(--peach);font-size:12px}.mlgrid b{font-size:17px}
+.mlctl{display:flex;gap:12px;align-items:center;max-width:440px;margin:0 auto}.mlctl .btn{min-width:112px;min-height:44px}.mlctl input{flex:1;min-height:44px;accent-color:var(--sun)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .chip{background:var(--deep);border:2px solid rgba(251,238,224,.3);color:var(--cream);border-radius:20px;padding:6px 12px;font-size:15px}
 .chip.on{background:var(--sun);color:var(--night);border-color:var(--sun);font-weight:700}
@@ -127,6 +129,45 @@ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fbeee0" stro
 <text x="${cx}" y="${cy+r+22}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffcc3d">${a[0]} ${a[1]}</text>
 <text x="${cx}" y="${cy+r+40}" text-anchor="middle" font-size="12" fill="#fbeee0">${a[2]}</text>`}).join('');
 return `<div class="fig"><svg viewBox="0 0 380 304" role="img" aria-label="Fünf Kreise zeigen die Aspekte als Winkel zwischen zwei Planeten: Konjunktion 0 Grad, Sextil 60, Quadrat 90, Trigon 120, Opposition 180 Grad. Grün fließt, Rot fordert, Gelb bündelt.">${o}</svg></div>`}
+/* Mondlauf: echtes Tempo von Sonne und Mond durchs Jahr (astronomy.min.js wird erst hier geladen) */
+function figMoon(){const cx=190,cy=165;let o='';
+SIGNS.forEach((z,k)=>{const a=_P(cx,cy,k*30,120),b=_P(cx,cy,k*30+30,120),c=_P(cx,cy,k*30+30,96),d=_P(cx,cy,k*30,96),t=_P(cx,cy,k*30+15,136);
+const an=t[0]<170?'end':t[0]>210?'start':'middle';
+o+=`<path d="M${a[0]} ${a[1]} A120 120 0 0 0 ${b[0]} ${b[1]} L${c[0]} ${c[1]} A96 96 0 0 1 ${d[0]} ${d[1]} Z" fill="${_EL[z[2]]}" fill-opacity=".28" stroke="#fbeee0" stroke-width=".6"/>
+<text x="${t[0]}" y="${t[1]}" text-anchor="${an}" dominant-baseline="central" font-size="12" fill="#fbeee0">${z[1]}</text>`});
+return `<h3>Tempo: Mond und Sonne im Jahr</h3><div class="fig" id="mondlauf"><svg viewBox="0 0 380 330" role="img" aria-label="Animation: Der Mond umrundet den Tierkreis gut dreizehnmal im Jahr, die Sonne einmal.">${o}
+<path id="ml-trail" fill="none" stroke="#a9beeb" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<line id="ml-opp" x1="190" y1="165" x2="190" y2="165" stroke="#ffcc3d" stroke-width="1" stroke-dasharray="3 4" opacity="0"/>
+<circle cx="190" cy="165" r="9" fill="#24348a" stroke="#fbeee0" stroke-width=".8"/><text x="190" y="190" text-anchor="middle" font-size="11" fill="#f7c59f">Erde</text>
+<circle id="ml-sun" cx="190" cy="57" r="10" fill="#ffcc3d"/><circle id="ml-moon" cx="190" cy="57" r="6.5" fill="#fbeee0" stroke="#141d4a" stroke-width="1"/>
+<text id="ml-ev" x="190" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ffcc3d"></text></svg>
+<div class="mlgrid"><div><small>Datum</small><b id="ml-date">–</b></div><div><small>Mondrunden</small><b id="ml-rounds">–</b></div><div><small>Mond in</small><b id="ml-sign">–</b></div><div><small>Mond heute</small><b id="ml-speed">–</b></div></div>
+<div class="mlctl"><button class="btn" id="ml-play" type="button">Start</button><input id="ml-day" type="range" min="0" max="365" step="0.25" value="0" aria-label="Tag im Jahr"></div>
+<p style="margin-top:10px"><span style="color:#ffcc3d">●</span> Sonne: etwa 1° am Tag, eine Runde im Jahr. <span style="color:#fbeee0">●</span> Mond: 12 bis 15° am Tag, eine Runde in 27,3 Tagen. Holt der Mond die Sonne ein, ist <b>Neumond</b>, steht er ihr gegenüber, ist <b>Vollmond</b>.</p></div>`}
+let _ml=0;
+function startMond(){const box=document.getElementById('mondlauf');if(!box)return;
+const go=()=>{const A=window.Astronomy,$=id=>document.getElementById(id),cx=190,cy=165,yr=new Date().getFullYear(),t0=Date.UTC(yr,0,1,12);
+const at=d=>{const dt=new Date(t0+d*864e5);return{dt,s:A.SunPosition(dt).elon,m:A.EclipticGeoMoon(dt).lon}};
+const cum=[0];for(let k=1;k<=366;k++){const a=at(k-1).m,b=at(k).m;cum.push(cum[k-1]+((b-a+360)%360))}
+let d=0,run=false,last=0,evT=-9;const id=++_ml,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{const{dt,s,m}=at(d),ps=_P(cx,cy,s,108),pm=_P(cx,cy,m,108);
+$('ml-sun').setAttribute('cx',ps[0]);$('ml-sun').setAttribute('cy',ps[1]);$('ml-moon').setAttribute('cx',pm[0]);$('ml-moon').setAttribute('cy',pm[1]);
+let tr='';for(let k=0;k<=13;k++){const q=_P(cx,cy,m-k,108);tr+=(k?'L':'M')+q[0]+' '+q[1]+' '}$('ml-trail').setAttribute('d',tr);
+const el=(m-s+360)%360,full=Math.abs(el-180)<7,neu=el<7||el>353,o=$('ml-opp');
+if(full||neu){o.setAttribute('x1',ps[0]);o.setAttribute('y1',ps[1]);o.setAttribute('x2',pm[0]);o.setAttribute('y2',pm[1]);o.setAttribute('opacity','.9');$('ml-ev').textContent=full?'Vollmond':'Neumond';evT=d}
+else if(d-evT>1.2||d<evT){o.setAttribute('opacity','0');$('ml-ev').textContent=''}
+const i=Math.min(365,Math.floor(d)),f=d-i,c=cum[i]+(cum[Math.min(366,i+1)]-cum[i])*f;
+$('ml-date').textContent=dt.toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+$('ml-rounds').textContent=(c/360).toFixed(1).replace('.',',');
+$('ml-sign').textContent=SIGNS[Math.floor(m/30)%12][1];
+$('ml-speed').textContent=(cum[Math.min(366,i+1)]-cum[i]).toFixed(1).replace('.',',')+'°';
+$('ml-day').value=d;$('ml-play').textContent=run?'Pause':(d>=365?'Nochmal':'Start')};
+const tick=t=>{if(id!==_ml||!document.getElementById('mondlauf'))return;
+if(run){if(last){d+=Math.min(60,t-last)/110;if(d>=365){d=365;run=false}}last=t;draw()}else last=0;requestAnimationFrame(tick)};
+$('ml-play').onclick=()=>{if(d>=365)d=0;run=!run;draw()};
+$('ml-day').oninput=e=>{d=+e.target.value;run=false;evT=-9;draw()};
+run=!still;draw();requestAnimationFrame(tick)};
+if(window.Astronomy)go();else{const sc=document.createElement('script');sc.src='astronomy.min.js';sc.onload=go;sc.onerror=()=>{box.insertAdjacentHTML('beforeend','<p>Die Animation braucht einmal Internet.</p>')};document.head.appendChild(sc)}}
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const pick=(a,n)=>shuffle(a).slice(0,n);
 
@@ -166,7 +207,8 @@ fromList(ASPECTS,a=>`Wie groß ist der Winkel beim <b>${a[1]}</b>?`,a=>a[2],2)).
 <ul class="lesson"><li><b>Langsame Planeten</b> (Saturn, Uranus, Neptun, Pluto) wirken monatelang bis Jahre.</li>
 <li>Wegen der <b>Rückläufigkeit</b> trifft ein Planet einen Punkt oft <b>dreimal</b>: hin, zurück, wieder hin. Darum stehen in Deinem Kalender „(1/3)“, „(2/3)“, „(3/3)“.</li>
 <li>Der <b>erste Durchgang</b> weckt das Thema, der <b>mittlere</b> ist die Auseinandersetzung, der <b>letzte</b> bringt den Abschluss.</li>
-<li><b>Jupiter</b> kehrt alle 12 Jahre zurück, <b>Saturn</b> alle 29,5 Jahre.</li></ul>`,
+<li><b>Jupiter</b> kehrt alle 12 Jahre zurück, <b>Saturn</b> alle 29,5 Jahre.</li></ul>
+${figMoon()}`,
 make:()=>[
 {q:'Warum trifft ein langsamer Planet einen Punkt oft <b>dreimal</b>?',a:'Weil er scheinbar rückläufig wird',w:['Weil das Horoskop dreimal gezeichnet wird','Weil es drei Häuser gibt','Weil sich der Geburtsort ändert']},
 {q:'Was bringt meist der <b>letzte</b> Durchgang?',a:'Den Abschluss, das Thema setzt sich',w:['Den ersten Anstoß','Gar nichts mehr','Den Beginn eines Streits']},
@@ -282,7 +324,7 @@ function home(){top_.innerHTML=topArt('✦','Himmelsschule');
 
 function lesson(k){const L=LEVELS[k];top_.innerHTML=topArt(L.g,L.t);
  main.innerHTML=`<div class="in"><p class="eyebrow">Stufe ${k+1} · ${L.s}</p><h2>${L.t}</h2>${L.lesson}
- <div class="row"><button class="btn" onclick="quiz(${k})">Quiz starten ›</button><button class="btn ghost" onclick="home()">Übersicht</button></div></div>`;scrollTo(0,0)}
+ <div class="row"><button class="btn" onclick="quiz(${k})">Quiz starten ›</button><button class="btn ghost" onclick="home()">Übersicht</button></div></div>`;scrollTo(0,0);startMond()}
 
 let Q=[],qi=0,ok=0,cur=0;
 function quiz(k){cur=k;Q=shuffle(LEVELS[k].make()).slice(0,6);qi=0;ok=0;ask()}
