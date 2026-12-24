@@ -57,6 +57,7 @@ p{margin:0 0 12px}b{color:var(--sun)}em{color:var(--peach)}
 .btn.ghost{background:none;color:var(--cream);border:2px solid var(--cream)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .lesson li{margin-bottom:6px}
+.fig svg{display:block;width:100%;max-width:440px;height:auto;margin:10px auto 14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .chip{background:var(--deep);border:2px solid rgba(251,238,224,.3);color:var(--cream);border-radius:20px;padding:6px 12px;font-size:15px}
 .chip.on{background:var(--sun);color:var(--night);border-color:var(--sun);font-weight:700}
@@ -89,6 +90,43 @@ const HOUSES=['Ich, Auftreten, Körper','Geld, Besitz, Selbstwert','Kommunikatio
 'Partnerschaft, das Gegenüber','Intimität, Sexualität, Geteiltes, Krisen','Sinn, Reisen, Lernen, Weltbild','Beruf, Rolle, Lebensweg','Freunde, Gemeinschaft, Zukunft','Innenschau, Rückzug, Unbewusstes'];
 const ASPECTS=[['☌','Konjunktion','0°','verschmelzen, verstärken'],['⚹','Sextil','60°','Chance, leichte Hilfe'],['□','Quadrat','90°','Reibung, Druck, Wachstum durch Spannung'],
 ['△','Trigon','120°','Fluss, Leichtigkeit, Glück'],['☍','Opposition','180°','Spiegel, Gegenüber, Ausgleich finden']];
+/* Lernbilder: Tierkreis, Achsenkreuz, Aspekte */
+const _P=(cx,cy,l,r)=>{const t=(180+l)*Math.PI/180;return[(cx+r*Math.cos(t)).toFixed(1),(cy-r*Math.sin(t)).toFixed(1)]};
+const _EL={Feuer:'#e8826a',Erde:'#9cc59a',Luft:'#f7c59f',Wasser:'#a9beeb'};
+function figWheel(){const cx=190,cy=165;let o='';
+SIGNS.forEach((z,k)=>{const a=_P(cx,cy,k*30,120),b=_P(cx,cy,k*30+30,120),c=_P(cx,cy,k*30+30,96),d=_P(cx,cy,k*30,96),m=_P(cx,cy,k*30+15,108),t=_P(cx,cy,k*30+15,136);
+const an=t[0]<170?'end':t[0]>210?'start':'middle';
+o+=`<path d="M${a[0]} ${a[1]} A120 120 0 0 0 ${b[0]} ${b[1]} L${c[0]} ${c[1]} A96 96 0 0 1 ${d[0]} ${d[1]} Z" fill="${_EL[z[2]]}" fill-opacity=".35" stroke="#fbeee0" stroke-width=".6"/>
+<text x="${m[0]}" y="${m[1]}" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#fbeee0" font-family="serif">${z[0]}\uFE0E</text>
+<text x="${t[0]}" y="${t[1]}" text-anchor="${an}" dominant-baseline="central" font-size="12" fill="#fbeee0">${z[1]}</text>`});
+const leg=Object.entries(_EL).map(([n,c],k)=>`<circle cx="${52+k*82}" cy="330" r="6" fill="${c}"/><text x="${63+k*82}" y="330" dominant-baseline="central" font-size="12" fill="#fbeee0">${n}</text>`).join('');
+return `<div class="fig"><svg viewBox="0 0 380 348" role="img" aria-label="Der Tierkreis: zwölf Zeichen zu je 30 Grad, beginnend links bei 0 Grad Widder, gegen den Uhrzeigersinn. Farben zeigen die vier Elemente.">${o}
+<text x="62" y="165" text-anchor="end" dominant-baseline="central" font-size="12" fill="#ffcc3d">0°</text>
+<text x="190" y="156" text-anchor="middle" font-size="13" fill="#ffcc3d">360° = 12 × 30°</text>
+<text x="190" y="176" text-anchor="middle" font-size="12" fill="#f7c59f">gezählt gegen die Uhr</text>${leg}</svg></div>`}
+function figAxes(){return `<div class="fig"><svg viewBox="0 0 380 372" role="img" aria-label="Das Achsenkreuz: links der Aszendent, an dem die Sonne aufgeht, oben der MC als höchster Punkt, rechts der Deszendent, unten der IC. Die untere Hälfte liegt unter dem Horizont.">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#f7c59f" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<path d="M80 180 A110 110 0 0 0 300 180 Z" fill="#0c1233"/>
+<circle cx="190" cy="180" r="110" fill="none" stroke="#fbeee0" stroke-width=".8"/>
+<line x1="86" y1="180" x2="294" y2="180" stroke="#fbeee0" stroke-width="1.2"/>
+<line x1="190" y1="180" x2="190" y2="284" stroke="#fbeee0" stroke-width=".8" stroke-dasharray="4 4"/>
+<line x1="190" y1="180" x2="190" y2="77" stroke="#ffcc3d" stroke-width="2.5"/>
+<path d="M73.5 137.6 A124 124 0 0 1 137.6 67.6" fill="none" stroke="#f7c59f" stroke-width="1.5" marker-end="url(#fa)"/>
+<path d="M242.4 67.6 A124 124 0 0 1 306.5 137.6" fill="none" stroke="#f7c59f" stroke-width="1.5" marker-end="url(#fa)"/>
+<circle cx="190" cy="180" r="3" fill="#fbeee0"/>
+<circle cx="80" cy="180" r="6" fill="#f7c59f"/><circle cx="190" cy="70" r="8" fill="#ffcc3d"/><circle cx="300" cy="180" r="6" fill="#f7c59f"/><circle cx="190" cy="290" r="6" fill="#a9beeb"/>
+<g font-size="15" font-weight="700" fill="#ffcc3d"><text x="190" y="30" text-anchor="middle">MC · Himmelsmitte</text><text x="68" y="177" text-anchor="end">AC</text><text x="312" y="177">DC</text><text x="190" y="318" text-anchor="middle">IC · Himmelstiefe</text></g>
+<g font-size="12" fill="#fbeee0"><text x="190" y="48" text-anchor="middle">Mittag, höchster Stand</text><text x="68" y="194" text-anchor="end">Aufgang</text><text x="312" y="194">Untergang</text><text x="190" y="336" text-anchor="middle">Mitternacht, Wurzeln</text>
+<text x="180" y="116" text-anchor="end">10. Haus</text><text x="96" y="172">Horizont</text><text x="96" y="198">1. Haus</text><text x="284" y="172" text-anchor="end">7. Haus</text><text x="200" y="246">4. Haus</text><text x="180" y="246" text-anchor="end">unter der Erde</text></g></svg></div>`}
+function figAspects(){const r=40,col={'☌':'#ffcc3d','⚹':'#9cc59a','□':'#e8826a','△':'#9cc59a','☍':'#e8826a'},pos=[[70,62],[190,62],[310,62],[130,212],[250,212]];
+const o=ASPECTS.map((a,k)=>{const [cx,cy]=pos[k],d=parseInt(a[2]),c=col[a[0]],rad=x=>x*Math.PI/180;
+const A=d?[cx-r,cy]:[cx-r*Math.cos(rad(6)),cy-r*Math.sin(rad(6))],B=d?[cx-r*Math.cos(rad(d)),cy+r*Math.sin(rad(d))]:[cx-r*Math.cos(rad(6)),cy+r*Math.sin(rad(6))];
+return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fbeee0" stroke-width=".7" stroke-opacity=".7"/>
+<line x1="${cx}" y1="${cy}" x2="${A[0].toFixed(1)}" y2="${A[1].toFixed(1)}" stroke="${c}" stroke-width="2"/><line x1="${cx}" y1="${cy}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="${c}" stroke-width="2"/>
+<circle cx="${A[0].toFixed(1)}" cy="${A[1].toFixed(1)}" r="5" fill="#fbeee0"/><circle cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" r="5" fill="#fbeee0"/>
+<text x="${cx}" y="${cy+r+22}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffcc3d">${a[0]} ${a[1]}</text>
+<text x="${cx}" y="${cy+r+40}" text-anchor="middle" font-size="12" fill="#fbeee0">${a[2]}</text>`}).join('');
+return `<div class="fig"><svg viewBox="0 0 380 304" role="img" aria-label="Fünf Kreise zeigen die Aspekte als Winkel zwischen zwei Planeten: Konjunktion 0 Grad, Sextil 60, Quadrat 90, Trigon 120, Opposition 180 Grad. Grün fließt, Rot fordert, Gelb bündelt.">${o}</svg></div>`}
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const pick=(a,n)=>shuffle(a).slice(0,n);
 
@@ -105,19 +143,22 @@ make:()=>fromList(PLANETS,p=>`Wofür steht <b>${p[0]} ${p[1]}</b>?`,p=>p[2]).con
 {q:'Welche Planeten gelten als <b>langsam</b> und prägen ganze Lebensphasen?',a:'Uranus, Neptun, Pluto',w:['Sonne, Mond, Merkur','Venus, Mars, Jupiter','Merkur, Venus, Saturn']}])},
 {g:'♍',t:'Zeichen',s:'Wie wirkt es?',lesson:`<p>Das Zeichen ist das <b>Kostüm</b>, also die Art und Weise. Venus im Skorpion liebt anders als Venus in den Zwillingen.</p>
 <ul class="lesson">${SIGNS.map(s=>`<li><b>${s[0]} ${s[1]}</b> (${s[2]}): ${s[3]}</li>`).join('')}</ul>
-<div class="note">Elemente: <b>Feuer</b> handelt, <b>Erde</b> baut, <b>Luft</b> denkt und verbindet, <b>Wasser</b> fühlt.</div>`,
+<div class="note">Elemente: <b>Feuer</b> handelt, <b>Erde</b> baut, <b>Luft</b> denkt und verbindet, <b>Wasser</b> fühlt.</div>
+${figWheel()}<p>Der <b>Tierkreis</b> ist ein Kreis von 360°, geteilt in zwölf Zeichen zu je 30°. Er beginnt bei <b>0° Widder</b> und wird gegen den Uhrzeigersinn gezählt. Jeder Planet hat darauf zu jeder Zeit einen Platz, zum Beispiel „7° Krebs“.</p>`,
 make:()=>fromList(SIGNS,s=>`Welche Eigenschaften passen zu <b>${s[0]} ${s[1]}</b>?`,s=>s[3],4).concat(
 fromList(SIGNS,s=>`Zu welchem Element gehört <b>${s[1]}</b>?`,s=>s[2],2).map(x=>({q:x.q,a:x.a,w:['Feuer','Erde','Luft','Wasser'].filter(e=>e!==x.a)}))).concat([
 {q:'Mikas Sonne steht in der Jungfrau, Gretas in den Fischen. Wie liegen die beiden Zeichen?',a:'Genau gegenüber: Erde und Wasser ergänzen sich',w:['Direkt nebeneinander','Im Quadrat, also in Reibung','Im selben Element']}])},
 {g:'⌂',t:'Häuser',s:'Wo im Leben?',lesson:`<p>Die zwölf Häuser sind die <b>Bühnenbilder</b>, also die Lebensbereiche. Sie hängen von der Geburtszeit ab und beginnen am Aszendenten.</p>
 <ul class="lesson">${HOUSES.map((h,k)=>`<li><b>${k+1}. Haus</b>: ${h}</li>`).join('')}</ul>
-<div class="note">Die vier Ecken: <b>AC</b> (1. Haus, Ich), <b>IC</b> (4., Wurzeln), <b>DC</b> (7., Du), <b>MC</b> (10., Lebensweg).</div>`,
+<div class="note">Die vier Ecken: <b>AC</b> (1. Haus, Ich), <b>IC</b> (4., Wurzeln), <b>DC</b> (7., Du), <b>MC</b> (10., Lebensweg).</div>
+<h3>Das Achsenkreuz</h3>${figAxes()}<p>Vier Punkte tragen das Horoskop. Sie hängen von Geburtszeit und Geburtsort ab:</p><ul class="lesson"><li><b>AC, Aszendent:</b> das Zeichen, das bei der Geburt im Osten aufging. Beginn des 1. Hauses: Auftreten, Körper.</li><li><b>MC, Medium Coeli (Himmelsmitte):</b> der höchste Punkt, dort steht die Sonne mittags. Beginn des 10. Hauses: Beruf, Berufung, sichtbare Rolle.</li><li><b>DC, Deszendent:</b> gegenüber vom AC, im Westen. Beginn des 7. Hauses: Partnerschaft.</li><li><b>IC, Himmelstiefe:</b> gegenüber vom MC. Beginn des 4. Hauses: Wurzeln, Zuhause.</li></ul>`,
 make:()=>fromList(HOUSES.map((h,k)=>[k+1,h]),x=>`Wofür steht das <b>${x[0]}. Haus</b>?`,x=>x[1],5).concat([
 {q:'Welches Haus beginnt am <b>Deszendenten</b>?',a:'7. Haus: Partnerschaft',w:['1. Haus: Ich','4. Haus: Zuhause','10. Haus: Beruf']},
 {q:'Ein Planet läuft durch Dein <b>8. Haus</b>. Welche Themen werden berührt?',a:'Nähe, Sexualität, Geteiltes',w:['Beruf und Rolle','Geschwister und Gespräche','Freunde und Gemeinschaft']}])},
 {g:'□',t:'Aspekte',s:'Wie verbunden?',lesson:`<p>Aspekte sind die <b>Winkel</b> zwischen zwei Planeten, also wie sie miteinander sprechen.</p>
 <ul class="lesson">${ASPECTS.map(a=>`<li><b>${a[0]} ${a[1]}</b> (${a[2]}): ${a[3]}</li>`).join('')}</ul>
-<div class="note">Faustregel: <b>Quadrat und Opposition</b> fordern, <b>Trigon und Sextil</b> schenken, die <b>Konjunktion</b> verstärkt, was die Planeten ohnehin sind.</div>`,
+<div class="note">Faustregel: <b>Quadrat und Opposition</b> fordern, <b>Trigon und Sextil</b> schenken, die <b>Konjunktion</b> verstärkt, was die Planeten ohnehin sind.</div>
+${figAspects()}<p>Gemessen wird der Winkel von der Erde aus, also vom Mittelpunkt des Kreises. <b>Merkhilfe über die Zeichen:</b> zwei Zeichen Abstand ergeben ein Sextil, drei ein Quadrat, vier ein Trigon, sechs eine Opposition.</p><ul class="lesson"><li><b>Exakt</b> heißt: Der Winkel stimmt auf den Grad genau. Davor und danach wirkt er schon und noch, nur schwächer.</li><li><b>Vollmond</b> ist die Opposition von Sonne und Mond, <b>Neumond</b> ihre Konjunktion. Das Zeichen, in dem der Mond dabei steht, gibt das Thema.</li><li>Der <b>Mond</b> läuft etwa 13° am Tag, ein Mond-Aspekt dauert darum nur Stunden. <b>Saturn</b> braucht 29 Jahre für eine Runde, seine Aspekte wirken wochenlang.</li></ul>`,
 make:()=>fromList(ASPECTS,a=>`Was bedeutet ein <b>${a[0]} ${a[1]}</b>?`,a=>a[3],4).concat(
 fromList(ASPECTS,a=>`Wie groß ist der Winkel beim <b>${a[1]}</b>?`,a=>a[2],2)).concat([
 {q:'Welcher Aspekt gilt als der leichteste, glücklichste?',a:'△ Trigon',w:['□ Quadrat','☍ Opposition','☌ Konjunktion']}])},
