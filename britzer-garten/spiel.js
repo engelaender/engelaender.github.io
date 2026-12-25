@@ -144,7 +144,7 @@ class VM {
   updateExtRam() {
     if (!emulator) return;
     const extram = emulator.getExtRam();
-    localStorage.setItem("britzer-garten-stand-7f4a0281", JSON.stringify(Array.from(extram)));
+    localStorage.setItem("britzer-garten-stand-7314756c", JSON.stringify(Array.from(extram)));
   }
 }
 
@@ -155,9 +155,9 @@ const vm = new VM();
   webConfig = DEFAULT_WEB_CONFIG;
   const knopf = $("#start"), balken = $("#balken");
   try {
-    const r = await fetch("spiel.gb.gz?v=7f4a0281");
+    const r = await fetch("spiel.gb.gz?v=7314756c");
     if (!r.ok) throw new Error(r.status);
-    const ganz = 2794731, teile = [];
+    const ganz = 2793605, teile = [];
     let da = 0;
     const leser = r.body.getReader();
     for (;;) {
@@ -178,7 +178,7 @@ const vm = new VM();
     knopf.focus();
     knopf.addEventListener("click", () => {
       let stand = null;
-      try { stand = JSON.parse(localStorage.getItem("britzer-garten-stand-7f4a0281")); } catch (e) {}
+      try { stand = JSON.parse(localStorage.getItem("britzer-garten-stand-7314756c")); } catch (e) {}
       $("#deckel").remove();
       document.body.classList.add("laeuft");
       Emulator.start(module, daten, new Uint8Array(stand));
