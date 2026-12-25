@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#182830">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Britzer Garten</title>
+<meta property="og:title" content="Britzer Garten">
+<meta property="og:description" content="Ein Spaziergang durch den Britzer Garten in Berlin, als Game-Boy-Spiel.">
+<meta property="og:image" content="https://engelaender.github.io/britzer-garten/vorschau.png">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="spiel.css?v=7f4a0281">
+</head>
+<body>
+<div id="game"><canvas id="mainCanvas" width="160" height="144"></canvas></div>
+<div id="controller">
+  <div id="controller_dpad"><div id="controller_left"></div><div id="controller_right"></div><div id="controller_up"></div><div id="controller_down"></div></div>
+  <div id="controller_select" class="capsuleBtn">Select</div>
+  <div id="controller_start" class="capsuleBtn">Start</div>
+  <div id="controller_b" class="roundBtn">B</div>
+  <div id="controller_a" class="roundBtn">A</div>
+</div>
+<div id="deckel">
+  <img src="titel.png?v=7f4a0281" alt="Startbild: Britzer Garten">
+  <button id="start" disabled>Lädt …<i id="balken"></i></button>
+  <p class="tasten">Pfeiltasten laufen, <b>X</b> ist A, <b>Z</b> oder <b>Y</b> ist B, <b>Enter</b> ist Start.</p>
+  <p class="fuss">Fassung V10. Dein Spielstand bleibt in diesem Browser.<br><a href="hinweise.html">Bildnachweis und Hinweise</a></p>
+</div>
+<script src="binjgb.js"></script>
+<script src="spiel.js?v=7f4a0281"></script>
+</body>
+</html>
